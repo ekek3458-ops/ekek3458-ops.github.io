@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2D7BDF">
+<title>효효간병 · 간병인 등록 접수</title>
+<style>
+  :root{
+    --blue:#2D7BDF; --blue-deep:#1A5CB8; --blue-pale:#F2F7FD;
+    --ink:#0A0A0B; --sub:#525A66; --line:#E4E7EC;
+    --cream:#FEFCF6; --yellow:#FCE287; --green:#1E9E6A;
+    --pad:clamp(16px,4.2vw,28px);
+    --shadow:0 10px 30px rgba(16,42,77,.07);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#F6F8FB;color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;line-height:1.55;letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;word-break:keep-all;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  h1,h2,h3,p{margin:0}
+  .wrap{max-width:760px;margin:0 auto;padding:0 var(--pad)}
+  .wrap-wide{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+
+  /* ---------- header ---------- */
+  .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:saturate(180%) blur(8px)}
+  .top-in{max-width:1120px;margin:0 auto;padding:0 var(--pad);height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand b{font-size:21px;font-weight:800;letter-spacing:-0.04em}
+  .brand .dot{width:9px;height:9px;background:var(--blue);flex:none}
+  .brand .dot::after{content:"";display:block;width:4px;height:4px;background:var(--yellow);margin:2px 0 0 7px}
+  .badge{font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);padding:4px 8px;white-space:nowrap}
+  .tabs-desktop{display:none;align-items:center;gap:4px}
+  .tabs-desktop button,.tabs-desktop a{background:none;border:0;padding:10px 16px;font-size:15px;font-weight:700;color:var(--sub);position:relative;display:inline-block}
+  .tabs-desktop button.on,.tabs-desktop a.on{color:var(--ink)}
+  .tabs-desktop button.on::after,.tabs-desktop a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;background:var(--blue)}
+  .demo-strip{background:var(--yellow);color:#3B2F00;font-size:12.5px;font-weight:700;text-align:center;padding:7px 12px;letter-spacing:0}
+
+  /* ---------- bottom nav ---------- */
+  /* 2026-12-06 — 퇴원 접수 탭 추가로 5칸 (관리자만 조금 작게) */
+  .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr 1fr .72fr;padding-bottom:env(safe-area-inset-bottom)}
+  .bottomnav button,.bottomnav a{background:none;border:0;padding:8px 1px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#8A93A0;white-space:nowrap;letter-spacing:-.02em}
+  .bottomnav button svg,.bottomnav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:square;stroke-linejoin:miter}
+  .bottomnav button.on,.bottomnav a.on{color:var(--blue)}
+  .bottomnav button.on svg,.bottomnav a.on svg{stroke:var(--blue)}
+  .bottomnav button.on::before,.bottomnav a.on::before{content:"";position:absolute;top:0;width:34px;height:3px;background:var(--blue)}
+  .bottomnav button,.bottomnav a{position:relative}
+  .bottomnav .tab-admin{font-size:10px;color:#A6AEB9}
+  .bottomnav .tab-admin svg{width:19px;height:19px;stroke-width:1.8}
+
+  /* ---------- hero ---------- */
+  .hero{padding:26px 0 4px}
+  .hero .eyebrow{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
+  .hero .eyebrow i{display:block;height:3px;width:26px;background:var(--blue)}
+  .hero .eyebrow i:nth-child(2){width:10px;background:var(--yellow)}
+  .hero h1{font-size:clamp(26px,6.6vw,36px);font-weight:800;letter-spacing:-0.045em;line-height:1.16;margin:12px 0 10px}
+  .hero p{font-size:15px;color:var(--sub);max-width:540px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;background:#fff;border:1px solid var(--line);padding:6px 10px;color:var(--sub)}
+  .chip b{color:var(--ink)}
+
+  /* ---------- cards / form ---------- */
+  .card{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:22px clamp(16px,4vw,26px);margin-top:14px}
+  .card.tight{padding:16px}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .sec-no{width:27px;height:27px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:800;flex:none}
+  .sec-head h2{font-size:18.5px;font-weight:800;letter-spacing:-0.03em}
+  .sec-desc{font-size:13.5px;color:var(--sub);margin:2px 0 18px;padding-left:37px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}}
+  .field label.fl{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+  .field label.fl .req{color:var(--blue);margin-left:2px}
+  .field label.fl .opt{font-size:11.5px;font-weight:600;color:#98A1AE;margin-left:5px}
+  .field input[type=text],.field input[type=tel],.field input[type=email],.field input[type=date],.field select,.field textarea{
+    width:100%;height:54px;border:1px solid #D7DCE3;background:#fff;color:var(--ink);
+    padding:0 14px;font-family:inherit;font-size:16px;font-weight:500;border-radius:0;appearance:none;
+  }
+  .field textarea{height:auto;min-height:88px;padding:13px 14px;line-height:1.5;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,123,223,.12)}
+  .field input::placeholder,.field textarea::placeholder{color:#AEB6C1;font-weight:400}
+  .field .hint{font-size:12.5px;color:#8A93A0;margin-top:6px}
+  .field.err input,.field.err select,.field.err textarea{border-color:#E0574A;background:#FFF8F7}
+  .field .errmsg{display:none;font-size:12.5px;font-weight:700;color:#D9463A;margin-top:6px}
+  .field.err .errmsg{display:block}
+  select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><path d='M3 6l5 5 5-5' fill='none' stroke='%23525A66' stroke-width='1.8'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+  .choice-row{display:flex;flex-wrap:wrap;gap:8px}
+  .choice{position:relative}
+  .choice input{position:absolute;opacity:0;width:1px;height:1px}
+  .choice span{display:inline-flex;align-items:center;height:46px;padding:0 15px;border:1px solid #D7DCE3;background:#fff;font-size:14.5px;font-weight:600;color:var(--sub)}
+  .choice input:checked+span{border-color:var(--blue);background:var(--blue-pale);color:var(--blue-deep);font-weight:800;box-shadow:inset 0 0 0 1px var(--blue)}
+  .method-note{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:12px 14px;background:var(--blue-pale);border:1px solid #D5E4F7;font-size:13.5px;font-weight:600;color:#2A4A78;line-height:1.6;transition:background .15s,border-color .15s}
+  .method-note .ico{font-size:16px;line-height:1.25;flex:none}
+  .method-note b{font-weight:800;color:#123C77}
+  .method-note .go{display:inline-block;font-weight:800;color:#123C77;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  .method-note.on{background:#FEE500;border-color:#E8D100;color:#3B2F00;box-shadow:0 5px 16px rgba(254,229,0,.4)}
+  .method-note.on b,.method-note.on .go{color:#1A1200}
+  .agree{display:flex;gap:11px;align-items:flex-start;padding:15px 0;border-top:1px solid var(--line)}
+  .agree:first-of-type{border-top:0}
+  .agree input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue);flex:none}
+  .agree label{font-size:14px;font-weight:700;line-height:1.45}
+  .agree p{font-size:12.5px;color:var(--sub);margin-top:5px;line-height:1.5}
+  .agree.all{background:var(--blue-pale);border:1px solid #D5E4F7;padding:14px;margin-bottom:4px}
+  .agree.all label{font-size:15.5px;font-weight:800}
+  .submitbar{margin:18px 0 8px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:58px;border:0;background:var(--blue);color:#fff;font-size:17px;font-weight:800;letter-spacing:-0.02em}
+  .btn:hover{background:var(--blue-deep)}
+  .btn:disabled{background:#A9C4E8;cursor:default}
+  .btn .sq{width:7px;height:7px;background:var(--yellow);flex:none}
+  .btn.ghost{background:#fff;border:1px solid #D7DCE3;color:var(--ink);font-weight:700}
+  .btn.sm{height:46px;font-size:14.5px}
+  .btn.kakao{background:#FEE500;color:#3C1E1E;font-weight:800;box-shadow:0 6px 18px rgba(254,229,0,.35)}
+  .btn.kakao:hover{background:#F7DC00}
+  .btn.kakao .talk{font-size:20px;line-height:1}
+  .btn.dl{background:#fff;border:1px solid var(--blue);color:var(--blue-deep)}
+  .btn.dl:hover{background:var(--blue-pale)}
+  .btn.dl .talk{font-size:18px;line-height:1}
+  /* 보호자(신청인) 3버튼 (2026-12-05) */
+  .gmode{display:grid;gap:9px}
+  .gopt{position:relative;display:flex;align-items:center;gap:11px;border:1px solid #D7DCE3;background:#fff;padding:15px 14px;cursor:pointer}
+  .gopt input{position:absolute;opacity:0;width:1px;height:1px}
+  .gopt .box{width:21px;height:21px;border:1.5px solid #C3CBD6;background:#fff;flex:none;display:grid;place-items:center}
+  .gopt .lbl{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
+  .gopt .sel{display:none;margin-left:auto;background:var(--blue);color:#fff;font-size:11px;font-weight:800;letter-spacing:0;padding:4px 8px;flex:none}
+  .gopt.on{border-color:var(--blue);background:var(--blue-pale);box-shadow:inset 0 0 0 1px var(--blue)}
+  .gopt.on .box{border-color:var(--blue);background:var(--blue)}
+  .gopt.on .box::after{content:"";width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(0,-1px)}
+  .gopt.on .lbl{font-weight:800;color:var(--blue-deep)}
+  .gopt.on .sel{display:block}
+  .gnote{display:flex;gap:8px;align-items:flex-start;margin-top:13px;font-size:13.5px;font-weight:600;line-height:1.6;color:#2A4A78}
+  .gnote i{display:block;width:7px;height:7px;background:var(--blue);flex:none;margin-top:7px}
+  .gdiv{border-top:1px dashed #DDE3EB;margin:16px 0 15px}
+  .foot-note{font-size:12.5px;color:#8A93A0;text-align:center;margin:14px 0 6px;line-height:1.6}
+  .foot{border-top:1px solid var(--line);margin-top:26px;padding:22px 0 30px;font-size:12px;color:#8A93A0;line-height:1.7}
+
+  /* ---------- success ---------- */
+  .success{display:none;text-align:center;padding:34px 20px 26px}
+  .success.show{display:block}
+  .success .mark{width:66px;height:66px;background:var(--blue-pale);border:2px solid var(--blue);margin:0 auto 18px;display:grid;place-items:center}
+  .success .mark svg{width:30px;height:30px;stroke:var(--blue);stroke-width:2.6;fill:none}
+  .success h2{font-size:24px;font-weight:800;letter-spacing:-0.04em}
+  .success .no{display:inline-block;margin:14px 0 4px;background:#0A0A0B;color:#fff;font-size:17px;font-weight:800;letter-spacing:.04em;padding:9px 16px}
+  .success p{font-size:14.5px;color:var(--sub);max-width:420px;margin:8px auto 0}
+  .success .actions{display:grid;gap:8px;margin-top:20px}
+  .nextbox{background:var(--cream);border:1px solid #EFE7CF;padding:14px 16px;text-align:left;font-size:13.5px;color:#5A4A18;margin-top:18px;line-height:1.6}
+  /* 등록 버튼 위 강조 안내 (2026-12-04) */
+  .notice{background:#FFF7DC;border:2px solid #EBC94E;box-shadow:0 6px 18px rgba(190,150,0,.14);padding:16px 16px 15px;margin:22px 0 0}
+  .notice .nt{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:800;letter-spacing:-0.03em;color:#3B2F00}
+  .notice .nt .ic{font-size:17px;line-height:1}
+  .notice ul{margin:11px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .notice li{position:relative;padding-left:15px;font-size:14px;font-weight:600;line-height:1.62;color:#4A3A05}
+  .notice li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:#C79A00}
+  .notice li b{font-weight:800;color:#1A1200;box-shadow:inset 0 -8px 0 #FCE287}
+  .notice li .sub{display:block;font-size:12.5px;font-weight:600;color:#7A6600;margin-top:2px}
+  .notice .draft{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed #E6D08C;font-size:12.5px;font-weight:600;color:#7A6600}
+  /* 접수 완료 — 캡처용 안내 카드 (2026-12-04) */
+  .capture{margin:20px 0 0;border:2px solid var(--blue);background:#fff;text-align:left}
+  .capture .cap-hd{background:var(--blue);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-0.03em;padding:12px 14px;text-align:center;line-height:1.35}
+  .capture .cap-body{padding:16px}
+  .capture h4{font-size:13.5px;font-weight:800;color:var(--blue-deep);margin:0 0 9px;letter-spacing:-0.01em}
+  .capture .docs{display:grid;gap:7px;margin:0 0 15px;padding:0;list-style:none}
+  .capture .docs li{display:flex;gap:8px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.45}
+  .capture .docs li .ck{color:var(--blue);font-weight:800;flex:none}
+  .capture .fee{background:var(--blue-pale);border:1px solid #D5E4F7;padding:13px 14px}
+  .capture .fee .k{font-size:12px;font-weight:800;color:var(--blue-deep);letter-spacing:.04em}
+  .capture .fee .v{font-size:20px;font-weight:800;letter-spacing:-0.04em;margin-top:3px;color:var(--ink)}
+  .capture .fee .v em{font-size:13.5px;font-style:normal;font-weight:700;color:var(--sub);margin-left:2px}
+  .capture .fee p{font-size:12.5px;color:var(--sub);margin-top:7px;line-height:1.55}
+  .capture .fee p.fee-name{margin-top:4px;color:#2C63B0;font-weight:700}
+  .capture .docs-note{font-size:12px;color:#8A93A0;margin:-6px 0 14px;line-height:1.5}
+  .capture .docs li .docs-sub{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:#8A93A0;line-height:1.5}
+  .capture .acct{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;background:#FFF7DC;border:1px solid #EBC94E;padding:11px 13px;margin-top:10px}
+  .capture .acct .k{font-size:11.5px;font-weight:800;color:#7A6600}
+  .capture .acct .bank{font-size:13px;font-weight:800;color:#3B2F00}
+  .capture .acct b{font-size:17px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+  .capture .acct .who{font-size:12px;font-weight:700;color:#7A6600}
+  /* 계좌 복사 버튼 (2026-12-05) — 캐도록 만든 카드 안에서도 비율이 깨지지 않게 작은 알약형으로 */
+  .capture .acct .copy{margin-left:auto;align-self:center;flex:none;display:inline-flex;align-items:center;gap:4px;
+    border:1px solid #E0B93A;border-radius:999px;background:#fff;color:#6B5800;font-size:11.5px;font-weight:800;
+    font-family:inherit;padding:6px 10px;cursor:pointer;white-space:nowrap;line-height:1.15;letter-spacing:-0.01em;
+    transition:background .18s,color .18s,border-color .18s}
+  .capture .acct .copy .ic{font-size:11px;line-height:1}
+  .capture .acct .copy:active{transform:scale(.96)}
+  .capture .acct .copy.copied{background:var(--green);border-color:var(--green);color:#fff}
+  .capture .urgent{margin-top:10px;background:var(--blue);color:#fff;font-size:14px;font-weight:800;letter-spacing:-0.02em;line-height:1.4;padding:12px 13px;text-align:center}
+  .capture .cap-foot{margin-top:12px;font-size:12px;color:#8A93A0;text-align:center;line-height:1.5}
+
+  /* 선택 입력 배지 · 빈칸 안내 (2026-12-05) */
+  .opt-badge{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:800;letter-spacing:0;padding:3px 7px;margin-left:7px;vertical-align:1px}
+  .field input.dash{border:1px dashed #9DBEE7;background:#FBFDFF}
+  .fieldnote{display:flex;gap:9px;align-items:flex-start;margin-top:10px;padding:12px 14px;background:var(--blue-pale);border-left:4px solid var(--blue);font-size:13.5px;font-weight:600;line-height:1.62;color:#2A4A78}
+  .fieldnote b{font-weight:800;color:#123C77}
+  .subhint{font-size:12.5px;color:#8A93A0;margin-top:8px;line-height:1.6}
+  /* 재입원 안내 (2026-12-05) */
+  .readmit{margin-top:16px;padding:12px 14px;background:#FFFBEC;border:1px solid #F1E2AE;border-left:4px solid #E5B800;font-size:13.5px;font-weight:600;line-height:1.62;color:#5A4A18}
+  .readmit b{font-weight:800;color:#3B2F00}
+
+  /* 교대 간병인 추가 (2026-12-05) */
+  .care-block{border:1px solid #D5E4F7;background:#FAFCFF;padding:14px;margin-top:12px}
+  .care-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .care-hd b{font-size:14.5px;font-weight:800;color:var(--blue-deep);letter-spacing:-0.02em}
+  .care-hd button{background:none;border:0;font-size:12.5px;font-weight:700;color:#98A1AE;padding:4px 2px}
+  .care-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:52px;margin-top:12px;border:1px dashed #9DBEE7;background:#fff;color:var(--blue-deep);font-size:14.5px;font-weight:800}
+  .care-add:hover{background:var(--blue-pale)}
+  .care-sum{list-style:none;margin:14px auto 0;padding:0;max-width:420px;display:grid;gap:6px;text-align:left}
+  .care-sum li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blue-pale);border:1px solid #D5E4F7;padding:10px 13px;font-size:14px}
+  .care-sum li b{font-weight:800}
+  .care-sum li span{font-size:12.5px;font-weight:700;color:var(--blue-deep);letter-spacing:.03em}
+
+  /* 접수 확인 — 병원·호실 수정 / 퇴원 서류 올리기 (2026-12-05) */
+  .eb{border-top:1px dashed #DDE3EB;margin-top:14px;padding-top:13px}
+  .eb-hd{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;letter-spacing:-0.02em;margin-bottom:9px}
+  .eb-row{display:flex;gap:8px}
+  .eb-row input{flex:1;min-width:0;height:52px;border:1px solid #D7DCE3;background:#fff;padding:0 13px;font-family:inherit;font-size:16px;font-weight:500}
+  .eb-row input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,123,223,.12)}
+  .eb-row .btn{width:82px;flex:none;height:52px;font-size:15px;padding:0}
+  .eb .hint{font-size:12.5px;color:#8A93A0;margin-top:7px;line-height:1.5}
+  .files{display:grid;gap:8px}
+  .filerow{position:relative;display:flex;align-items:center;gap:10px;border:1px solid #D7DCE3;background:#fff;padding:11px 12px;cursor:pointer}
+  .filerow.on{border-color:var(--blue);background:var(--blue-pale)}
+  .filerow input[type=file]{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+  .filerow .fn{flex:1;min-width:0}
+  .filerow .fn b{display:block;font-size:14px;font-weight:800}
+  .filerow .fn .fs{display:block;font-size:12px;color:#8A93A0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .filerow .fb{flex:none;border:1px solid var(--blue);color:var(--blue-deep);font-size:12.5px;font-weight:800;padding:7px 10px;background:#fff}
+  .uplist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+  /* ---------- check ---------- */
+  .check-result{margin-top:16px}
+  .rec{border:1px solid var(--line);background:#fff;padding:18px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .rec-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .rec-no{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:.04em}
+  .st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 9px;white-space:nowrap}
+  .st::before{content:"";width:6px;height:6px;background:currentColor;display:block}
+  .st.new{background:var(--blue-pale);color:var(--blue-deep)}
+  .st.done{background:#EAF7F1;color:#157A52}
+  .st.hold{background:#FFF6D9;color:#8A6200}
+  .st.cancel{background:#F1F3F6;color:#6B7480}
+  .st.sub{background:#EDF3FF;color:#2456A6}
+  .st.form{background:#F1ECFF;color:#5B3FA8}
+  .rec h3{font-size:19px;font-weight:800;letter-spacing:-0.03em;margin:8px 0 2px}
+  .rec h3 small{font-size:13.5px;font-weight:700;color:var(--sub);margin-left:6px}
+  .rec .rows{margin-top:10px;display:grid;gap:4px;font-size:13.5px;color:var(--sub)}
+  .rec .rows b{color:var(--ink);font-weight:700}
+  .rec .pdfs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .pdflink{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--blue-deep);border:1px solid #CFE0F6;background:var(--blue-pale);padding:9px 12px}
+  .empty{text-align:center;padding:36px 16px;color:#8A93A0;font-size:14px}
+  .empty b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:6px}
+
+  /* ---------- admin ---------- */
+  .loginbox{max-width:400px;margin:8vh auto 0}
+  .pin{display:flex;gap:8px;justify-content:center;margin:18px 0 6px}
+  .pin input{width:58px;height:66px;border:1px solid #D7DCE3;text-align:center;font-size:24px;font-weight:800;font-family:inherit}
+  .pin input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,123,223,.12)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .stat{background:#fff;border:1px solid var(--line);padding:14px 12px}
+  .stat span{display:block;font-size:12px;font-weight:700;color:var(--sub)}
+  .stat b{display:block;font-size:25px;font-weight:800;letter-spacing:-0.04em;margin-top:2px}
+  .stat b em{font-size:13px;font-style:normal;font-weight:700;color:var(--sub);margin-left:2px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  .search{position:relative;flex:1 1 220px}
+  .search input{width:100%;height:50px;border:1px solid #D7DCE3;padding:0 14px 0 42px;font-size:15px;font-family:inherit}
+  .search svg{position:absolute;left:14px;top:15px;width:20px;height:20px;stroke:#8A93A0;fill:none;stroke-width:2}
+  .filters{display:flex;gap:5px;flex-wrap:wrap}
+  .filters button{height:50px;padding:0 13px;border:1px solid #D7DCE3;background:#fff;font-size:13px;font-weight:700;color:var(--sub)}
+  .filters button.on{border-color:var(--blue);background:var(--blue);color:#fff}
+  .adm-list{margin-top:12px}
+  .adm-row{background:#fff;border:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"who status" "hosp pdf" "start date";gap:5px 12px;margin-bottom:8px;cursor:pointer;box-shadow:0 3px 12px rgba(16,42,77,.04);align-items:center}
+  .adm-row:hover{border-color:#BFD6F2}
+  .adm-row .who{grid-area:who;min-width:0}
+  .adm-row .no{font-size:11.5px;font-weight:800;color:#8A93A0;letter-spacing:.03em}
+  .adm-row .nm{font-size:17px;font-weight:800;letter-spacing:-0.03em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .adm-row .nm small{font-size:13px;font-weight:600;color:var(--sub);margin-left:6px}
+  .adm-row .mt{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .adm-row .c-hosp{grid-area:hosp}
+  .adm-row .c-start{grid-area:start}
+  .adm-row .c-date{grid-area:date;color:#9AA3AF}
+  .adm-row .c-status{grid-area:status;justify-self:end}
+  .adm-row .c-pdf{grid-area:pdf;justify-self:end}
+  .adm-row .c-pdf .pdflink{padding:7px 10px;font-size:12px}
+  .adm-head{display:none;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,.8fr) minmax(0,.75fr) 96px 76px;gap:10px;padding:0 16px 6px;font-size:11.5px;font-weight:800;color:#8A93A0;letter-spacing:.03em}
+  .adm-head span{padding-left:1px}
+  .warnbar{background:#FFF6D9;border:1px solid #F0DFA6;color:#7A5600;font-size:13px;padding:11px 14px;margin-top:12px;line-height:1.5}
+
+  /* ---------- admin · 퇴원 접수 (2026-12-06) ---------- */
+  .filters.kinds{margin-top:0}
+  .st.settle{background:#FFF1E6;color:#B4530F}
+  .adm-row.settle{border-left:3px solid #EF6C2B}
+  .edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .edit-grid .fi{min-width:0}
+  .edit-grid label{display:block;font-size:12px;font-weight:800;color:#8A93A0;margin-bottom:5px}
+  .edit-grid input{width:100%;height:46px;border:1px solid #D7DCE3;padding:0 12px;font-size:15px;font-family:inherit;font-weight:700}
+  .edit-grid input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,123,223,.12)}
+  .edit-calc{margin:10px 0 0;font-size:13px;color:#B4530F;font-weight:700}
+  .edit-warn{margin:12px 0 0;padding:11px 12px;background:#FFF6D9;border:1px solid #F0DFA6;color:#7A5600;font-size:12px;line-height:1.55}
+  .btn.resave{margin-top:12px;background:#EF6C2B;border-color:#EF6C2B;color:#fff}
+  .btn.resave:disabled{opacity:.6}
+  .settle-err{display:none;margin:10px 0 0;font-size:12.5px;font-weight:700;color:#D9463A}
+  .settle-err.show{display:block}
+  /* 선택 서류 발송 (2026-12-06) */
+  .send-docs{display:grid;gap:7px}
+  .send-doc{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #E4E7EC;background:#FBFCFE;font-size:13.5px;font-weight:700;color:#2C333B;line-height:1.35}
+  .send-doc input{width:18px;height:18px;flex:none;margin:0;accent-color:#2D7BDF}
+  .send-doc small{margin-left:auto;font-size:11px;font-weight:700;color:#A6AEB9;white-space:nowrap}
+  .send-doc.off{opacity:.55;background:#F4F6F9;color:#8A93A0}
+  .send-mail{margin-top:10px}
+  .send-mail input{width:100%;height:46px;border:1px solid #D7DCE3;padding:0 12px;font-size:14.5px;font-family:inherit}
+  .btn.send{margin-top:10px;background:#1E9E6A;border-color:#1E9E6A;color:#fff}
+  .btn.send:disabled{opacity:.6}
+  .send-msg{display:none;margin:8px 0 0;font-size:12.5px;font-weight:700;line-height:1.55}
+  .send-msg.show{display:block}
+  .send-msg.ok{color:#17864A}
+  .send-msg.err{color:#D9463A}
+
+  /* ---------- 간병일지 탭 (2026-12-06 · 시안 A — 작은 썸네일 + 오른쪽 제목·버튼) ---------- */
+  .logshot{width:100%;display:block;border:1px solid var(--line);background:#fff}
+  .log-note{margin:12px 0 30px;padding:12px 14px;background:#FFF7DC;border:1px solid #EBC94E;
+    font-size:12.5px;color:#5A4A18;line-height:1.6}
+  .log-card{display:grid;grid-template-columns:clamp(84px,27vw,104px) minmax(0,1fr);
+    grid-template-areas:"shot head" "shot desc" "act act";
+    column-gap:14px;row-gap:2px;align-items:start;padding:15px 16px}
+  .log-card .logshot{grid-area:shot;width:100%;height:auto;align-self:center;
+    border:1px solid var(--line);background:#fff;box-shadow:0 2px 8px rgba(16,42,77,.06)}
+  .log-card .sec-head{grid-area:head;margin-bottom:0}
+  .log-card .sec-head h2{font-size:17px}
+  .log-card .sec-desc{grid-area:desc;padding-left:0;margin:2px 0 0;font-size:12.5px;line-height:1.5}
+  .log-card .actions{grid-area:act;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+  .log-card .actions .btn{height:44px;font-size:13.5px;gap:7px;min-width:0}
+  @media(min-width:620px){
+    .log-card{grid-template-columns:150px minmax(0,1fr);grid-template-areas:"shot head" "shot desc" "shot act";column-gap:18px;padding:18px 20px}
+    .log-card .sec-head h2{font-size:18.5px}
+    .log-card .sec-desc{font-size:13.5px}
+    .log-card .actions{max-width:400px;margin-top:12px}
+  }
+
+  /* detail sheet */
+  .dim{position:fixed;inset:0;background:rgba(10,14,22,.45);z-index:60;display:none}
+  .dim.show{display:block}
+  .sheet{position:fixed;z-index:61;left:0;right:0;bottom:0;top:10vh;background:#fff;display:none;flex-direction:column;max-width:680px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+  .sheet.show{display:flex}
+  .sheet-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+  .sheet-hd b{font-size:17px;font-weight:800;letter-spacing:-0.03em}
+  .sheet-hd button{background:none;border:0;font-size:24px;line-height:1;color:#6B7480;padding:0 4px}
+  .sheet-body{overflow:auto;padding:18px 20px 30px;-webkit-overflow-scrolling:touch}
+  .kv{display:grid;grid-template-columns:104px 1fr;gap:8px 12px;font-size:14px;padding:4px 0}
+  .kv dt{color:#7C8592;font-weight:600}
+  .kv dd{margin:0;font-weight:600;word-break:break-all}
+  .sheet-sec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .sheet-sec h4{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#8A93A0;margin:0 0 6px}
+  .ad-name{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:2px 0 8px}
+  .ad-name small{font-size:13px;font-weight:700;color:var(--sub);margin-left:5px}
+  .status-set{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .status-set button{height:42px;padding:0 14px;border:1px solid #D7DCE3;background:#fff;font-size:13.5px;font-weight:700}
+  .status-set button.on{border-color:var(--blue);background:var(--blue-pale);color:var(--blue-deep);box-shadow:inset 0 0 0 1px var(--blue)}
+
+  .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(12px);background:#0A0A0B;color:#fff;font-size:13.5px;font-weight:700;padding:12px 18px;z-index:80;opacity:0;pointer-events:none;transition:.22s;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(min-width:800px){
+    body{background:#F3F6FA}
+    .top-in{height:72px}
+    .tabs-desktop{display:flex}
+    .bottomnav{display:none}
+    .hero{padding:40px 0 8px}
+    .adm-head{display:grid}
+    .adm-row{grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,.8fr) minmax(0,.75fr) 96px 76px;grid-template-areas:"who hosp start date status pdf";padding:14px 16px}
+    .adm-row .c-status{justify-self:start}
+    .adm-row .c-pdf{justify-self:start}
+    .sheet{top:8vh;bottom:auto;max-height:84vh;border:1px solid var(--line)}
+  }
+  @media(max-width:799px){
+    .card{padding:18px 16px}
+    .sec-desc{padding-left:0}
+  }
+  @media(max-width:799px){body{padding-bottom:78px}}
+  /* Netlify 미리보기 배지가 오른쪽 아래 탭을 가리지 않도록 */
+  body.nlbadge .bottomnav{bottom:64px}
+  body.nlbadge{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
+  body.nlbadge::after{content:"";position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;z-index:44}
+</style>
+</head>
+<body>
+
+<div id="demoStrip" class="demo-strip" style="display:none">미리보기 화면입니다 · 실제 접수·저장은 되지 않습니다</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#apply" onclick="go('apply');return false"><i class="dot"></i><b>효효간병</b><span class="badge">정식등록 유료직업소개소</span></a>
+    <div class="tabs-desktop">
+      <button data-tab="apply" onclick="go('apply')">신규 신청</button>
+      <button data-tab="check" onclick="go('check')">접수 확인</button>
+      <a class="tab-settle" href="/settle" target="_top">퇴원 접수</a>
+      <button data-tab="carelog" onclick="go('carelog')">간병일지</button>
+      <button data-tab="admin" onclick="go('admin')">관리자</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1. 신규 신청 ============ -->
+<main id="v-apply" class="view">
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow"><i></i><i></i>간병인 등록</div>
+      <h1>간병인 등록,<br>3분이면 끝납니다.</h1>
+      <p>제출하신 당일부터 간병인으로 등록됩니다. 등록 확인서는 퇴원 후 서류 확인을 거쳐 발급되며, 간병일지 양식은 접수 완료 화면에서 바로 내려받으실 수 있습니다.</p>
+      <div class="meta">
+        <span class="chip"><b>전국</b> 비대면 접수</span>
+        <span class="chip"><b>퇴원 후</b> 서류 발급</span>
+        <span class="chip"><b>24시간</b> 전화·카톡</span>
+      </div>
+    </div>
+
+    <form id="applyForm" novalidate>
+      <section class="card">
+        <div class="sec-head"><span class="sec-no">1</span><h2>환자 정보</h2></div>
+        <p class="sec-desc">간병을 받으시는 환자분 정보를 적어 주세요.</p>
+        <div class="grid two">
+          <div class="field" data-f="patient">
+            <label class="fl" for="f-patient">환자 성명<span class="req">*</span></label>
+            <input type="text" id="f-patient" placeholder="예: 김순자" autocomplete="off">
+            <span class="errmsg">환자 성명을 적어 주세요.</span>
+          </div>
+          <div class="field" data-f="patientBirth">
+            <label class="fl" for="f-patientBirth">환자 생년월일 6자리<span class="req">*</span></label>
+            <input type="text" id="f-patientBirth" inputmode="numeric" maxlength="6" placeholder="예: 480315" autocomplete="off">
+            <span class="errmsg">생년월일 6자리를 숫자로 적어 주세요.</span>
+          </div>
+          <div class="field" data-f="tel">
+            <label class="fl" for="f-tel">안내문자 받을 번호<span class="req">*</span></label>
+            <input type="tel" id="f-tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off">
+            <span class="hint">간병일지·서류 안내는 카카오톡 채널로, 그 밖의 안내는 이 번호로 연락드립니다.</span>
+            <span class="errmsg">연락처를 정확히 적어 주세요.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head"><span class="sec-no">2</span><h2>간병인 정보</h2></div>
+        <p class="sec-desc">실제로 간병하시는 분 성함을 적어 주세요.</p>
+        <div class="grid two">
+          <div class="field" data-f="caregiver">
+            <label class="fl" for="f-caregiver">간병인 성명<span class="req">*</span></label>
+            <input type="text" id="f-caregiver" placeholder="예: 이영희" autocomplete="off">
+            <span class="errmsg">간병인 성명을 적어 주세요.</span>
+          </div>
+          <div class="field" data-f="careBirth">
+            <label class="fl" for="f-careBirth">간병인 생년월일 6자리<span class="req">*</span></label>
+            <input type="text" id="f-careBirth" inputmode="numeric" maxlength="6" placeholder="예: 650720" autocomplete="off">
+            <span class="errmsg">생년월일 6자리를 숫자로 적어 주세요.</span>
+          </div>
+          <div class="field" data-f="careTel">
+            <label class="fl" for="f-careTel">간병인 연락처<span class="opt">선택</span></label>
+            <input type="tel" id="f-careTel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off">
+            <span class="errmsg">연락처 형식을 확인해 주세요.</span>
+          </div>
+        </div>
+        <div id="careList"></div>
+        <button type="button" class="care-add" onclick="addCaregiver()">＋ 교대 간병인 추가</button>
+        <p class="subhint">엄마·아빠처럼 번갈아 간병하시면 간병하시는 분마다 한 분씩 추가해 주세요. 추가한 분도 각각 따로 등록되고, 등록 확인서도 각각 발급됩니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="sec-head"><span class="sec-no">3</span><h2>보호자(신청인) 정보</h2></div>
+        <p class="sec-desc">계약서의 구인자(보호자) 성명으로 쓰입니다. 맞는 것을 골라 주세요.</p>
+
+        <div class="gmode" id="gmodeRow" role="radiogroup" aria-label="보호자(신청인) 선택">
+          <label class="gopt" data-mode="caregiver">
+            <input type="radio" name="gmode" value="caregiver" checked>
+            <span class="box"></span><span class="lbl">간병인과 같아요</span><span class="sel">선택됨</span>
+          </label>
+          <label class="gopt" data-mode="self">
+            <input type="radio" name="gmode" value="self">
+            <span class="box"></span><span class="lbl">환자 본인 (보호자 없음)</span><span class="sel">선택됨</span>
+          </label>
+          <label class="gopt" data-mode="other">
+            <input type="radio" name="gmode" value="other">
+            <span class="box"></span><span class="lbl">다른 보호자 있어요</span><span class="sel">선택됨</span>
+          </label>
+        </div>
+
+        <div class="gnote"><i></i><span id="gmodeNoteText">보호자 성함·연락처가 간병인과 같게 자동 입력됩니다.</span></div>
+
+        <div id="guardianManual" style="display:none">
+          <div class="gdiv"></div>
+          <div class="grid two">
+            <div class="field" data-f="guardian">
+              <label class="fl" for="f-guardian">보호자 성명<span class="opt">선택</span></label>
+              <input type="text" id="f-guardian" placeholder="예: 김영수" autocomplete="off">
+            </div>
+            <div class="field" data-f="guardianTel">
+              <label class="fl" for="f-guardianTel">보호자 연락처<span class="opt">선택</span></label>
+              <input type="tel" id="f-guardianTel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off">
+              <span class="errmsg">연락처 형식을 확인해 주세요.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head"><span class="sec-no">4</span><h2>간병 정보</h2></div>
+        <p class="sec-desc">병원명은 꼭 적어 주세요. 호실은 아직 모르시면 비워 두셔도 됩니다.</p>
+        <div class="grid two">
+          <div class="field">
+            <label class="fl" for="f-insurer">가입 보험회사<span class="opt">선택</span></label>
+            <select id="f-insurer">
+              <option value="">선택 안 함</option>
+              <option>삼성화재</option><option>KB손해보험</option><option>DB손해보험</option>
+              <option>현대해상</option><option>메리츠화재</option><option>롯데손해보험</option>
+              <option>농협손해보험</option><option>한화손해보험</option><option>삼성생명</option>
+              <option>기타 보험사</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="fl" for="f-start">간병 시작일<span class="opt">선택</span></label>
+            <input type="date" id="f-start">
+          </div>
+          <div class="field" data-f="hospital" style="grid-column:1/-1">
+            <label class="fl" for="f-hospital">병원명<span class="req">*</span></label>
+            <input type="text" class="dash" id="f-hospital" placeholder="예: 창원한마음병원" autocomplete="off">
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label class="fl" for="f-room">호실<span class="opt">선택</span></label>
+            <input type="text" class="dash" id="f-room" placeholder="모르시면 비워 두세요 (예: 502호)" autocomplete="off">
+          </div>
+        </div>
+        <div class="fieldnote">
+          <span>💡</span>
+          <span><b>병원명은 꼭 적어 주세요.</b> 호실은 아직 모르시면 비워 두고, 입원 후 '내 접수 확인'으로 다시 들어와 적어 주세요.</span>
+        </div>
+
+        <div class="field" data-f="method" style="margin-top:16px">
+          <label class="fl">간병일지 받을 방법<span class="req">*</span></label>
+          <div class="choice-row" id="methodRow">
+            <label class="choice"><input type="radio" name="method" value="직접 출력"><span>직접 출력</span></label>
+            <label class="choice"><input type="radio" name="method" value="팩스"><span>팩스</span></label>
+            <label class="choice"><input type="radio" name="method" value="이메일"><span>이메일</span></label>
+            <label class="choice"><input type="radio" name="method" value="카톡"><span>카톡</span></label>
+          </div>
+          <span class="errmsg">받으실 방법을 하나 골라 주세요.</span>
+          <div class="method-note" id="methodNote">
+            <span class="ico">💬</span>
+            <span>카카오톡으로 받으실 분은 <b>'효효간병' 채널 추가</b> 후 대화를 먼저 걸어 주세요.<br><a class="go" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">효효간병 채널 추가하기 →</a></span>
+          </div>
+        </div>
+
+        <div class="grid two" style="margin-top:14px">
+          <div class="field">
+            <label class="fl" for="f-fax">병원 팩스번호<span class="opt">선택</span></label>
+            <input type="tel" id="f-fax" inputmode="tel" placeholder="0500-0000-0000" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="fl" for="f-email">이메일 주소<span class="opt">선택</span></label>
+            <input type="email" id="f-email" placeholder="example@naver.com" autocomplete="off">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head"><span class="sec-no">5</span><h2>동의와 서명</h2></div>
+        <p class="sec-desc">표준 간병계약 약정에 동의하시고 성함을 적어 주세요. 적어 주신 성함은 전자서명으로 인정됩니다.</p>
+
+        <div class="agree all">
+          <input type="checkbox" id="agreeAll">
+          <label for="agreeAll">아래 내용에 모두 동의합니다.</label>
+        </div>
+
+        <div class="agree">
+          <input type="checkbox" id="agreePrivacy">
+          <div>
+            <label for="agreePrivacy">개인정보 수집·이용에 동의합니다.<span class="req" style="color:#2D7BDF">*</span></label>
+            <p>수집 항목: 환자·보호자·간병인의 성명, 생년월일, 연락처 / 가입 보험회사 / 병원명·호실 / 간병 시작일<br>이용 목적: 간병일지·서류 안내 등 연락 및 등록 확인서 발급<br>보유 기간: 간병 종료 후 1년 (동의를 거부하시면 안내를 받으실 수 없습니다)</p>
+          </div>
+        </div>
+
+        <div class="agree">
+          <input type="checkbox" id="agreeContract">
+          <div>
+            <label for="agreeContract">표준 간병계약 약정에 동의합니다.<span class="req" style="color:#2D7BDF">*</span></label>
+            <p>실제 간병한 사람만 등록하며, 간병 기간과 요금은 실제 내용과 같게 정산합니다. 계약서는 퇴원 정산 때 발급됩니다.</p>
+          </div>
+        </div>
+
+        <div class="field" data-f="signature" style="margin-top:16px">
+          <label class="fl" for="f-signature">보호자(또는 간병인) 성명 입력<span class="req">*</span></label>
+          <input type="text" id="f-signature" placeholder="표준계약서 당사자 성함" autocomplete="off">
+          <span class="hint">표준 간병계약서의 당사자(보호자 또는 간병인) 성명을 적어 주세요. 제출 시각과 함께 전자서명으로 보관됩니다.</span>
+          <span class="errmsg">전자서명(성명)을 적어 주세요.</span>
+        </div>
+      </section>
+
+      <div class="notice" id="applyNotice">
+        <div class="nt"><span class="ic">⚠️</span>등록 전에 꼭 확인해 주세요</div>
+        <ul>
+          <li><b>입원 전에 등록</b>하셔야 첫날 하루치도 빠짐없이 인정받을 수 있습니다.
+            <span class="sub">입원 후 등록 시 당일부터만 등록돼 하루치가 빠질 수 있습니다.</span></li>
+          <li><b>가족이 번갈아 간병</b>하실 경우(예: 엄마·아빠 교대 간병), 간병하시는 분마다 각각 등록하시고 간병일지도 각자 따로 작성하셔야 합니다.</li>
+        </ul>
+        <div class="draft"><span>🔒</span>작성하던 내용은 이 기기에 자동 저장됩니다. 카톡으로 나갔다 다시 들어와도 그대로 이어서 쓰실 수 있어요.</div>
+      </div>
+
+      <div class="submitbar">
+        <button type="submit" class="btn" id="submitBtn"><i class="sq"></i>간병인 등록 신청하기</button>
+        <p class="foot-note">병원·호실이 비어 있어도 접수됩니다.<br>입력이 어려우시면 위 내용을 종이에 적어 문자(010-8477-2264)로 보내 주세요.</p>
+      </div>
+    </form>
+
+    <section class="card success" id="successBox">
+      <div class="mark"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+      <h2>접수가 완료되었습니다</h2>
+      <div class="no" id="successNo">H-00000000-000</div>
+      <ul class="care-sum" id="successList"></ul>
+      <p id="successMsg">등록 확인서는 퇴원 후 서류 확인을 거쳐 발급됩니다. 아래 '내 접수 확인'에서 병원·호실을 적고, 퇴원 서류를 올려 주세요.</p>
+
+      <div class="capture" id="captureCard">
+        <div class="cap-hd">📸 이 화면을 캡처해 두세요 (퇴원 시 안내)</div>
+        <div class="cap-body">
+          <h4>퇴원 시 효효간병에게 보내주실 서류</h4>
+          <ul class="docs">
+            <li><span class="ck">✔</span>입·퇴원확인서</li>
+            <li><span class="ck">✔</span><span>간병비 계좌이체증<span class="docs-sub">(성인: 환자·보호자 → 간병인 / 미성년자: 다른 가족(예: 아빠) → 간병인(예: 엄마) 계좌 이체, 본인 계좌 → 본인 계좌 불가)</span></span></li>
+          </ul>
+          <p class="docs-note">※ 간병일지는 직접 작성해 보험사 제출</p>
+          <div class="fee">
+            <div class="k">서류 발급 수수료</div>
+            <div class="v">1일 5,000원 <em>× 입원일수</em></div>
+            <p>입금 확인 후 서류를 보내드립니다.</p>
+            <p class="fee-name">(가능하면 '환자 성함'으로 입금해 주세요)</p>
+          </div>
+          <div class="acct">
+            <span class="k">입금 계좌</span>
+            <span class="bank">카카오뱅크</span>
+            <b id="captureAccount">3333-38-9753961</b>
+            <span class="who">예금주 효효간병</span>
+            <button type="button" class="copy" id="copyAccountBtn" aria-label="계좌번호 복사"><span class="ic">📋</span>계좌 복사</button>
+          </div>
+          <div class="urgent">★ 중요 안내 — 퇴원일로부터 2주 안에 꼭 접수해 주세요!</div>
+          <div class="cap-foot">캡처해 두시면 퇴원 때 그대로 보내 주시면 됩니다.</div>
+        </div>
+      </div>
+
+      <div class="nextbox">
+        <b>다음 순서</b><br>
+        1. 병원·호실이 정해지면 '내 접수 확인'에서 적고 저장하시면 됩니다.<br>
+        2. 퇴원 후 입·퇴원확인서·간병비 계좌이체증을 '내 접수 확인'에서 올려 주세요.<br>
+        3. <b>카카오톡으로 받으실 분은 아래 버튼으로 '효효간병' 채널 추가 후 대화를 먼저 걸어 주세요. 간병일지·서류 안내를 바로 보내드려요.</b>
+      </div>
+      <div class="actions">
+        <a class="btn kakao" href="https://pf.kakao.com/_CNtNX/chat" target="_blank" rel="noopener" id="kakaoChannelBtn"><span class="talk">💬</span>카카오톡 채널로 대화하기</a>
+        <!-- 간병일지 양식 PDF — 홈페이지 files/ 폴더의 최신 양식으로 연결 (2026-12-06) -->
+        <a class="btn dl" id="carelogBtn" href="/files/효효간병_간병인_근무일지_양식.pdf" target="_blank" rel="noopener" download="효효간병_간병인_근무일지_양식.pdf"><span class="talk">📄</span>간병일지 양식 받기</a>
+        <button class="btn ghost" type="button" onclick="go('carelog')">📝 간병일지 탭 열기 (작성예시 포함)</button>
+        <button class="btn" type="button" onclick="go('check');document.getElementById('c-name').value=document.getElementById('f-patient').value;document.getElementById('c-tel').value=document.getElementById('f-tel').value;">접수 확인하기</button>
+        <button class="btn ghost" type="button" onclick="resetApply()">새 접수 작성</button>
+      </div>
+    </section>
+
+    <div class="foot">
+      효효간병 · 대표 권효정 · 팩스 0504-499-1503<br>
+      유료직업소개사업 등록번호 제 2026-5670566-14-5-00013호<br>
+      경남 창원시 의창구 원이대로69번길 20-12, 2층 202호
+    </div>
+  </div>
+</main>
+
+<!-- ============ 2. 접수 확인 ============ -->
+<main id="v-check" class="view" style="display:none">
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow"><i></i><i></i>접수 확인</div>
+      <h1>내 접수, 여기서<br>이어서 하세요.</h1>
+      <p>접수하실 때 적은 환자 성명과 안내문자 번호를 넣으면 진행 상태를 보고, 병원·호실을 적거나 퇴원 서류를 올리실 수 있습니다.</p>
+      <div class="readmit">※ 퇴원 후 다시 입원(재입원)하실 때는 이전 기록을 수정하지 마시고 <b>'신규 신청'</b>으로 새로 등록해 주세요.</div>
+    </div>
+
+    <section class="card">
+      <div class="grid two">
+        <div class="field" data-f="c-name">
+          <label class="fl" for="c-name">환자 성명<span class="req">*</span></label>
+          <input type="text" id="c-name" placeholder="예: 김순자" autocomplete="off">
+          <span class="errmsg">환자 성명을 적어 주세요.</span>
+        </div>
+        <div class="field" data-f="c-tel">
+          <label class="fl" for="c-tel">안내문자 받은 번호<span class="req">*</span></label>
+          <input type="tel" id="c-tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off">
+          <span class="errmsg">연락처를 정확히 적어 주세요.</span>
+        </div>
+      </div>
+      <div class="submitbar" style="margin-bottom:0">
+        <button class="btn" type="button" id="checkBtn" onclick="doCheck()"><i class="sq"></i>접수 확인</button>
+      </div>
+    </section>
+
+    <div class="check-result" id="checkResult"></div>
+
+    <div class="foot">
+      확인이 안 되시면 카카오톡 채널로 문의해 주세요.<br>
+      효효간병 · 대표 권효정 · 유료직업소개사업 등록번호 제 2026-5670566-14-5-00013호
+    </div>
+  </div>
+</main>
+
+<!-- ============ 2-1. 간병일지 ============ -->
+<main id="v-carelog" class="view" style="display:none">
+  <div class="wrap">
+    <div class="hero" style="padding-bottom:0">
+      <div class="eyebrow"><i></i><i></i>간병일지</div>
+      <h1 style="font-size:clamp(23px,4.4vw,30px)">간병일지 양식 · 작성예시</h1>
+      <p>보험사에 내실 근무일지 양식입니다. PDF로 내려받아 인쇄해 작성하시면 됩니다.</p>
+    </div>
+
+    <section class="card log-card" style="margin-top:16px">
+      <div class="sec-head"><span class="sec-no">1</span><h2>간병일지 양식</h2></div>
+      <p class="sec-desc">환자·간병인 정보와 날짜별 근무 시간을 적는 기본 양식입니다.</p>
+      <img class="logshot" src="/files/일지_미리보기_양식.jpg"
+        alt="간병일지 양식 미리보기" loading="lazy">
+      <div class="actions">
+        <a class="btn" href="/files/효효간병_간병인_근무일지_양식.pdf" target="_blank" rel="noopener"><span class="talk">📄</span>PDF 다운로드</a>
+        <a class="btn ghost" href="/files/효효간병_간병인_근무일지_양식.jpg" target="_blank" rel="noopener"><span class="talk">🖼</span>JPG 열기</a>
+      </div>
+    </section>
+
+    <section class="card log-card" style="margin-top:12px">
+      <div class="sec-head"><span class="sec-no">2</span><h2>간병일지 작성예시</h2></div>
+      <p class="sec-desc">칸마다 어떻게 적는지 예시로 확인해 보세요.</p>
+      <img class="logshot" src="/files/일지_미리보기_작성예시.jpg"
+        alt="간병일지 작성예시 미리보기" loading="lazy">
+      <div class="actions">
+        <a class="btn" href="/files/효효간병_간병인_근무일지_작성예시.pdf" target="_blank" rel="noopener"><span class="talk">📄</span>PDF 보기</a>
+        <a class="btn ghost" href="/files/효효간병_간병인_근무일지_작성예시.jpg" target="_blank" rel="noopener"><span class="talk">🖼</span>JPG 열기</a>
+      </div>
+    </section>
+
+    <p class="log-note">※ 보험사별 지정 양식이 있는 경우 해당 양식을 사용해 주세요. 간병일지는 병동 간호기록지·실제 간병 시간과 일치하도록 사실 그대로 적어 주셔야 청구 시 문제가 없습니다.</p>
+  </div>
+</main>
+
+<!-- ============ 3. 관리자 ============ -->
+<main id="v-admin" class="view" style="display:none">
+  <div class="wrap-wide">
+    <div id="loginView" class="loginbox">
+      <section class="card" style="text-align:center">
+        <div class="sec-head" style="justify-content:center"><span class="sec-no">🔒</span><h2>대표님 전용</h2></div>
+        <p class="sec-desc" style="padding-left:0;margin-bottom:6px">관리자 비밀번호 4자리를 입력해 주세요.</p>
+        <div class="pin">
+          <input type="password" inputmode="numeric" maxlength="1" class="pinbox" aria-label="비밀번호 첫째 자리">
+          <input type="password" inputmode="numeric" maxlength="1" class="pinbox" aria-label="비밀번호 둘째 자리">
+          <input type="password" inputmode="numeric" maxlength="1" class="pinbox" aria-label="비밀번호 셋째 자리">
+          <input type="password" inputmode="numeric" maxlength="1" class="pinbox" aria-label="비밀번호 넷째 자리">
+        </div>
+        <p id="pinMsg" style="font-size:13px;font-weight:700;color:#D9463A;min-height:20px;margin-top:4px"></p>
+        <button class="btn" type="button" onclick="doLogin()" id="loginBtn">관리자 화면 열기</button>
+        <p class="foot-note">비밀번호는 대표님만 알고 계시면 됩니다.</p>
+      </section>
+    </div>
+
+    <div id="dashView" style="display:none">
+      <div class="hero" style="padding-bottom:0">
+        <div class="eyebrow"><i></i><i></i>접수 관리</div>
+        <h1 style="font-size:clamp(24px,4.6vw,32px)">오늘 접수 <span id="hToday">0</span>건</h1>
+        <p>전체 접수를 한눈에 보고, 상태를 바꾸거나 서류를 열 수 있습니다.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span>오늘 접수</span><b id="sToday">0<em>건</em></b></div>
+        <div class="stat"><span>이번 달</span><b id="sMonth">0<em>건</em></b></div>
+        <div class="stat"><span>서류 발급</span><b id="sIssued">0<em>건</em></b></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+          <input type="text" id="admQ" placeholder="환자·간병인·병원·접수번호 검색" oninput="renderAdmin()">
+        </div>
+        <div class="filters" id="admFilters">
+          <button data-st="" class="on" onclick="setFilter(this,'')">전체</button>
+          <button data-st="접수완료" onclick="setFilter(this,'접수완료')">접수완료</button>
+          <button data-st="서류제출" onclick="setFilter(this,'서류제출')">서류제출</button>
+          <button data-st="서류발급" onclick="setFilter(this,'서류발급')">서류발급</button>
+          <button data-st="보류" onclick="setFilter(this,'보류')">보류</button>
+          <button data-st="취소" onclick="setFilter(this,'취소')">취소</button>
+        </div>
+        <div class="filters kinds" id="admKinds">
+          <button data-k="" class="on" onclick="setKind(this,'')">전체</button>
+          <button data-k="apply" onclick="setKind(this,'apply')">입원 전</button>
+          <button data-k="settle" onclick="setKind(this,'settle')">퇴원 접수</button>
+        </div>
+      </div>
+
+      <div class="adm-head"><span>환자 / 간병인</span><span>병원 · 병실</span><span>간병 시작</span><span>접수일</span><span>상태</span><span>서류</span></div>
+      <div class="adm-list" id="admList"></div>
+      <p style="font-size:12px;color:#8A93A0;margin:10px 2px 30px">행을 누르면 상세 내용과 상태 변경을 할 수 있습니다. 시트(`효효간병_접수관리` · `퇴원·입금접수`)와 항상 같은 내용입니다.<br><b style="color:#B4530F">퇴원 접수</b> 행은 금액·날짜를 고친 뒤 <b style="color:#B4530F">서류 다시 만들고 검수 메일 받기</b>를 할 수 있습니다.</p>
+    </div>
+
+    <div class="foot" id="admFoot" style="display:none">
+      효효간병 관리자 · 대표 권효정 · 010-8477-2264
+    </div>
+  </div>
+</main>
+
+<!-- detail sheet -->
+<div class="dim" id="dim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="접수 상세">
+  <div class="sheet-hd"><b>접수 상세</b><button type="button" onclick="closeSheet()" aria-label="닫기">✕</button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<nav class="bottomnav">
+  <button data-tab="apply" onclick="go('apply')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>신규 신청</button>
+  <button data-tab="check" onclick="go('check')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>접수 확인</button>
+  <a class="tab-settle" href="/settle" target="_top"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5"/><path d="M4 12h10M11 8l4 4-4 4"/></svg>퇴원 접수</a>
+  <button data-tab="carelog" onclick="go('carelog')"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>간병일지</button>
+  <button class="tab-admin" data-tab="admin" onclick="go('admin')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>관리자</button>
+</nav>
+
+<script>
+/* =====================================================
+   효효간병 접수앱
+   - 구글 Apps Script 웹앱에 올리면 google.script.run 으로 시트·PDF와 연결
+   - 그 외(미리보기)에서는 브라우저 저장소의 시험 데이터로 동작
+   ===================================================== */
+var IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
+/* 2026-12-05 — 홈페이지 짧은 주소(/apply)에서는 아래 서버 주소로 fetch 합니다 */
+var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzun73Fq9cIv0mJXcukZhIYqRKuCMAhu494aAI1HPhD3UBh7O3UPsbFn9FeD4pA1ku3Hw/exec';
+var IS_REMOTE = !IS_GAS && !!GAS_API_URL;
+var DEMO_KEY = 'hyohyo_intake_demo_v1';
+var PIN_KEY = 'hyohyo_admin_token';
+var state = { filter:'', kfilter:'', rows:[], settleRows:[], settleLoaded:false, token:'', mode:'apply', opened:null, checkName:'', checkTel:'', checkRows:[] };
+
+/* ---------- API ---------- */
+function api(fn, args, cb){
+  if (IS_GAS){
+    var r = google.script.run.withSuccessHandler(function(res){ cb(res || {ok:false,message:'응답이 비어 있습니다.'}); })
+                             .withFailureHandler(function(err){ cb({ok:false,message:(err && err.message) || '연결에 문제가 생겼습니다.'}); });
+    r[fn].apply(r, args || []);
+  } else if (IS_REMOTE){
+    // 구글 웹앱 JSON API — Content-Type 을 text/plain 으로 보내 preflight 없이 통과시킵니다
+    fetch(GAS_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: fn, args: args || [] }),
+      redirect: 'follow'
+    }).then(function(r){ return r.text(); })
+      .then(function(t){
+        var res = null;
+        try { res = JSON.parse(t); } catch(e){ res = null; }
+        if (!res){
+          // 응답을 읽지 못하면 JSONP(GET) 로 한 번 더 시도합니다
+          return apiJsonp(fn, args, cb);
+        }
+        cb(res || {ok:false, message:'응답이 비어 있습니다.'});
+      })
+      .catch(function(){ apiJsonp(fn, args, cb); });
+  } else {
+    demoApi(fn, args, cb);
+  }
+}
+/* 응답을 못 읽는 환경을 위한 보조 통로 (JSONP) */
+function apiJsonp(fn, args, cb){
+  var name = 'hyohyoCb' + Math.floor(Math.random() * 1e9);
+  var s = document.createElement('script');
+  var done = false;
+  function finish(res){
+    if (done) return;
+    done = true;
+    try { delete window[name]; } catch(e){ window[name] = undefined; }
+    if (s.parentNode) s.parentNode.removeChild(s);
+    cb(res || {ok:false, message:'응답이 비어 있습니다.'});
+  }
+  window[name] = finish;
+  s.onerror = function(){ finish({ok:false, message:'연결에 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.'}); };
+  s.src = GAS_API_URL + '?mode=api&action=' + encodeURIComponent(fn)
+        + '&args=' + encodeURIComponent(JSON.stringify(args || []))
+        + '&callback=' + name + '&_=' + Date.now();
+  document.head.appendChild(s);
+  setTimeout(function(){ finish({ok:false, message:'연결이 오래 걸립니다. 잠시 뒤 다시 시도해 주세요.'}); }, 25000);
+}
+function appInit(cb){ api('appInit', [], cb); }
+function appSubmit(p, cb){ api('appSubmit', [p], cb); }
+function appCheck(name, tel, cb){ api('appCheck', [name, tel], cb); }
+function appLogin(pin, cb){ api('appAdminLogin', [pin], cb); }
+function appData(token, cb){ api('appAdminData', [token], cb); }
+function appSetStatus(token, no, st, memo, cb){ api('appAdminSetStatus', [token, no, st, memo], cb); }
+function appAdminUpdate(token, no, st, memo, hospital, room, cb){ api('appAdminUpdate', [token, no, st, memo, hospital, room], cb); }
+function appAdminSendSelectedDocs(token, row, keys, email, cb){ api('appAdminSendSelectedDocs', [token, row, keys, email], cb); }
+function appSettleList(token, cb){ api('appAdminSettleList', [token], cb); }
+function appSettleResave(token, p, cb){ api('appAdminSettleResave', [token, p], cb); }
+
+/* ---------- demo backend ---------- */
+function demoLoad(){
+  try{ return JSON.parse(localStorage.getItem(DEMO_KEY)) || null; }catch(e){ return null; }
+}
+function demoSave(rows){ try{ localStorage.setItem(DEMO_KEY, JSON.stringify(rows)); }catch(e){} }
+function demoSeed(){
+  var today = new Date();
+  function d(off){ var x=new Date(today.getTime()-off*86400000); return x.toISOString().slice(0,10); }
+  function ts(off){ var x=new Date(today.getTime()-off*86400000); return x.toISOString().slice(0,16).replace('T',' '); }
+  return [
+    {no:'H-'+d(0).replace(/-/g,'')+'-003', ts:ts(0)+':12', status:'접수완료', patient:'김순자', patientBirth:'480315', tel:'010-2745-8813', guardian:'이영희', guardianTel:'010-5521-7742', guardianRel:'', insurer:'삼성화재', caregiver:'이영희', careBirth:'650720', careTel:'010-5521-7742', extra2:'', extra3:'', start:d(1), hospital:'창원한마음병원', room:'502호', method:'카톡', fax:'', email:'', note:'야간 간병 필요', memo:'', pdfUrl:'', pdfName:'', route:'자체 접수'},
+    {no:'H-'+d(1).replace(/-/g,'')+'-002', ts:ts(1)+':41', status:'서류발급', patient:'박정호', patientBirth:'551102', tel:'010-3318-2204', guardian:'최미숙', guardianTel:'010-8842-1190', guardianRel:'', insurer:'현대해상', caregiver:'최미숙', careBirth:'701124', careTel:'010-8842-1190', extra2:'', extra3:'', start:d(2), hospital:'마산삼성병원', room:'801호', method:'이메일', fax:'', email:'', note:'', memo:'', pdfUrl:'', pdfName:'', route:'자체 접수'},
+    {no:'H-'+d(2).replace(/-/g,'')+'-001', ts:ts(2)+':05', status:'보류', patient:'이말순', patientBirth:'420807', tel:'010-9917-3320', guardian:'정옥분', guardianTel:'010-4412-8876', guardianRel:'', insurer:'KB손해보험', caregiver:'정옥분', careBirth:'590302', careTel:'010-4412-8876', extra2:'', extra3:'', start:'', hospital:'', room:'', method:'직접 출력', fax:'', email:'', note:'병원 미정 — 입원 후 연락', memo:'', pdfUrl:'', pdfName:'', route:'자체 접수'}
+  ];
+}
+function demoApi(fn, args, cb){
+  setTimeout(function(){
+    var rows = demoLoad() || (function(){ var s=demoSeed(); demoSave(s); return s; })();
+    function findCustRow(){ var no=args[0], nm=String(args[1]||'').replace(/\s+/g,''), tel=String(args[2]||'').replace(/[^0-9]/g,'');
+      return rows.filter(function(r){ return r.no===no && String(r.patient).replace(/\s+/g,'')===nm && String(r.tel).replace(/[^0-9]/g,'').slice(-8)===tel.slice(-8); })[0]; }
+    if (fn === 'appInit'){
+      cb({ok:true, shop:'효효간병', tel:'010-8477-2264', demo:true,
+          insurers:['삼성화재','KB손해보험','DB손해보험','현대해상','메리츠화재','롯데손해보험','농협손해보험','한화손해보험','삼성생명','기타 보험사']});
+    } else if (fn === 'appSubmit'){
+      var p = args[0], now = new Date();
+      var ymd = now.toISOString().slice(0,10).replace(/-/g,'');
+      var cares = [{name:p.caregiver, birth:p.careBirth, tel:p.careTel}].concat(p.caregivers || []);
+      var out = [];
+      cares.forEach(function(c){
+        var seq = rows.filter(function(r){ return r.no.indexOf('H-'+ymd)===0; }).length + 1;
+        var no = 'H-'+ymd+'-'+('00'+seq).slice(-3);
+        rows.unshift({ no:no, ts:now.toISOString().slice(0,16).replace('T',' '), status:'접수완료',
+          patient:p.patient, patientBirth:p.patientBirth, tel:p.tel, guardian:p.guardian, guardianTel:p.guardianTel, guardianRel:p.guardianRel,
+          insurer:p.insurer, caregiver:c.name, careBirth:c.birth, careTel:c.tel, extra2:'', extra3:'',
+          start:p.start, hospital:p.hospital, room:p.room, method:p.method, fax:p.fax, email:p.email, note:p.memo, memo:'',
+          pdfUrl:'', pdfName:'', submittedAt:'', admitUrl:'', transferUrl:'', route:'자체 접수 (미리보기)' });
+        out.push({no:no, caregiver:c.name, pdfOk:false});
+      });
+      demoSave(rows);
+      cb({ok:true, no:out[0].no, list:out, count:out.length, pdfOk:false, message:'', demo:true});
+    } else if (fn === 'appCheck'){
+      var nm = String(args[0]||'').replace(/\s+/g,''), tel = String(args[1]||'').replace(/[^0-9]/g,'');
+      var hit = rows.filter(function(r){ return String(r.patient).replace(/\s+/g,'')===nm && String(r.tel).replace(/[^0-9]/g,'').slice(-8)===tel.slice(-8); });
+      cb({ok:true, list:hit.map(function(r){ return {no:r.no,status:r.status,patient:r.patient,caregiver:r.caregiver,hospital:r.hospital,room:r.room,start:r.start,created:r.ts.slice(0,10),pdfUrl:r.pdfUrl,method:r.method,submittedAt:r.submittedAt||'',admitUrl:r.admitUrl||'',transferUrl:r.transferUrl||''}; })});
+    } else if (fn === 'appCustomerSaveHospital'){
+      var t1 = findCustRow();
+      if (!t1) return cb({ok:false, message:'접수를 찾지 못했습니다.'});
+      t1.hospital = String(args[3]||'').trim(); t1.room = ''; demoSave(rows);
+      cb({ok:true, hospital:t1.hospital});
+    } else if (fn === 'appCustomerUpload'){
+      var t2 = findCustRow();
+      if (!t2) return cb({ok:false, message:'접수를 찾지 못했습니다.'});
+      t2.submittedAt = new Date().toISOString().slice(0,16).replace('T',' ');
+      t2.admitUrl = 'https://drive.google.com/demo'; t2.transferUrl = 'https://drive.google.com/demo';
+      if (t2.status === '접수완료') t2.status = '서류제출';
+      demoSave(rows);
+      cb({ok:true, status:t2.status, submittedAt:t2.submittedAt, admitUrl:t2.admitUrl, transferUrl:t2.transferUrl});
+    } else if (fn === 'appAdminLogin'){
+      if (String(args[0]) === '2264'){ localStorage.setItem(PIN_KEY, 'demo'); cb({ok:true, token:'demo'}); }
+      else cb({ok:false, message:'비밀번호가 맞지 않습니다.'});
+    } else if (fn === 'appAdminData'){
+      if (localStorage.getItem(PIN_KEY) !== 'demo') return cb({ok:false, message:'다시 로그인해 주세요.'});
+      cb({ok:true, rows:rows});
+    } else if (fn === 'appAdminSettleList'){
+      cb({ok:true, rows:[]});
+    } else if (fn === 'appAdminSettleResave'){
+      cb({ok:false, message:'미리보기에서는 저장되지 않습니다. 실제 주소에서 해 주세요.'});
+    } else if (fn === 'appAdminSetStatus'){
+      if (localStorage.getItem(PIN_KEY) !== 'demo') return cb({ok:false, message:'다시 로그인해 주세요.'});
+      var target = rows.filter(function(r){ return r.no===args[1]; })[0];
+      if (target){ target.status = args[2]; if (args[3] !== undefined) target.memo = args[3]; demoSave(rows); cb({ok:true}); }
+      else cb({ok:false, message:'접수를 찾지 못했습니다.'});
+    } else if (fn === 'appAdminUpdate'){
+      if (localStorage.getItem(PIN_KEY) !== 'demo') return cb({ok:false, message:'다시 로그인해 주세요.'});
+      var t3 = rows.filter(function(r){ return r.no===args[1]; })[0];
+      if (!t3) return cb({ok:false, message:'접수를 찾지 못했습니다.'});
+      if (args[2]) t3.status = args[2];
+      if (args[3] !== undefined && args[3] !== null) t3.memo = args[3];
+      if (args[4] !== undefined && args[4] !== null) t3.hospital = String(args[4]).trim();
+      if (args[5] !== undefined && args[5] !== null) t3.room = String(args[5]).trim();
+      demoSave(rows);
+      cb({ok:true, hospital:t3.hospital, room:t3.room});
+    } else if (fn === 'appAdminSendSelectedDocs'){
+      if (localStorage.getItem(PIN_KEY) !== 'demo') return cb({ok:false, message:'다시 로그인해 주세요.'});
+      var names = { reg:'간병인 회원가입 확인서', receipt:'영수증', usage:'간병인 사용 확인서', contract:'간병인 중개 표준계약서', biz:'사업자등록증' };
+      var sent = (args[2] || []).map(function(k){ return names[k]; }).filter(Boolean);
+      cb({ok:true, sent:sent, skipped:[], email:args[3], subject:'[효효간병] 미리보기 ' + sent.join(' · ') + ' 발송 안내'});
+    } else cb({ok:false, message:'알 수 없는 요청입니다.'});
+  }, 260);
+}
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._tm); t._tm=setTimeout(function(){t.classList.remove('show');},2400); }
+function digits(s){ return String(s||'').replace(/[^0-9]/g,''); }
+
+/* ---------- 계좌 복사 (2026-12-05) ---------- */
+function copyAccount(btn){
+  var acct = $('captureAccount');
+  var txt = digits(acct ? acct.textContent : '');   // 은행 앱 붙여넣기용 — 하이픈 없이 복사
+  if (!txt) return;
+  var ok = function(){ markCopied(btn); toast('계좌번호가 복사되었어요'); };
+  var fail = function(){ toast('복사가 안 되면 계좌번호를 길게 눌러 복사해 주세요.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    try {
+      navigator.clipboard.writeText(txt).then(ok, function(){ if (fallbackCopy(txt)) ok(); else fail(); });
+    } catch(e){ if (fallbackCopy(txt)) ok(); else fail(); }
+    return;
+  }
+  if (fallbackCopy(txt)) ok(); else fail();
+}
+/* 버튼이 2초 동안 「복사됨 ✓」으로 바뀝니다 */
+function markCopied(btn){
+  if (!btn) return;
+  if (!btn.getAttribute('data-html')) btn.setAttribute('data-html', btn.innerHTML);
+  btn.innerHTML = '복사됨 <span class="ic">✓</span>';
+  btn.classList.add('copied');
+  clearTimeout(btn._cpTm);
+  btn._cpTm = setTimeout(function(){
+    btn.innerHTML = btn.getAttribute('data-html') || '계좌 복사';
+    btn.classList.remove('copied');
+  }, 2000);
+}
+/* 카톡 인앱 브라우저·구형 웹뷰 대비 폴백 */
+function fallbackCopy(txt){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    ta.style.fontSize = '16px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, txt.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e){ return false; }
+}
+function fmtPhone(v){ var d=digits(v).slice(0,11); if(d.length<4) return d; if(d.length<7) return d.slice(0,3)+'-'+d.slice(3); if(d.length<11) return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6); return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7); }
+function todayStr(){ var d=new Date(); return d.getFullYear()+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+('0'+d.getDate()).slice(-2); }
+
+/* ---------- routing ---------- */
+function go(mode){
+  state.mode = mode;
+  ['apply','check','carelog','admin'].forEach(function(m){
+    $('v-'+m).style.display = (m===mode) ? '' : 'none';
+  });
+  document.querySelectorAll('.bottomnav button,.tabs-desktop button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-tab')===mode);
+  });
+  if (history.replaceState) { try { history.replaceState(null,'','?mode='+mode); } catch(e){} }
+  window.scrollTo(0,0);
+  if (mode==='admin' && state.token) loadAdmin();
+  if (mode==='check' && $('checkResult').innerHTML) {} 
+}
+
+/* ---------- apply ---------- */
+function markErr(key, on){
+  var f = document.querySelector('.field[data-f="'+key+'"]');
+  if (!f) return;
+  f.classList.toggle('err', !!on);
+}
+function collect(){
+  var gmode = guardianMode();
+  var careTel = fmtPhone($('f-careTel').value);
+  // 보호자(신청인) 3버튼 (2026-12-05)
+  //   caregiver — 첫 번째 간병인 성명·연락처
+  //   self      — 환자 성명 + 안내문자 받을 번호
+  //   other     — 직접 적은 값 (선택 입력, 비어도 그대로 보냄)
+  var gName = '', gTel = '';
+  if (gmode === 'self'){
+    gName = $('f-patient').value.trim();
+    gTel = fmtPhone($('f-tel').value);
+  } else if (gmode === 'other'){
+    gName = $('f-guardian').value.trim();
+    gTel = fmtPhone($('f-guardianTel').value);
+  } else {
+    gName = $('f-caregiver').value.trim();
+    gTel = careTel || fmtPhone($('f-tel').value);
+  }
+  var p = {
+    patient: $('f-patient').value.trim(),
+    patientBirth: digits($('f-patientBirth').value),
+    tel: fmtPhone($('f-tel').value),
+    guardian: gName,
+    guardianTel: gTel,
+    guardianRel: '',
+    guardianMode: gmode,
+    caregiver: $('f-caregiver').value.trim(),
+    careBirth: digits($('f-careBirth').value),
+    careTel: careTel,
+    caregivers: collectCaregivers(),   // 교대 간병인 (2026-12-05) — 한 명씩 각각 등록됩니다
+    extra2: '',
+    extra3: '',
+    insurer: $('f-insurer').value,
+    start: $('f-start').value,
+    // 병원명은 필수, 호실은 선택 (2026-12-06) — 서버는 '병원명'·'병실' 열에 각각 저장합니다.
+    hospital: $('f-hospital').value.trim(),
+    room: $('f-room').value.trim(),
+    method: (document.querySelector('input[name="method"]:checked')||{}).value || '',
+    fax: $('f-fax').value.trim(),
+    email: $('f-email').value.trim(),
+    memo: '',
+    agreePrivacy: $('agreePrivacy').checked,
+    agreeContract: $('agreeContract').checked,
+    signature: $('f-signature').value.trim()
+  };
+  return p;
+}
+function validate(p){
+  var bad = [];
+  ['patient','patientBirth','tel','caregiver','careBirth','hospital','method','signature'].forEach(function(k){ markErr(k,false); });
+  if (!p.patient){ markErr('patient',true); bad.push('patient'); }
+  if (p.patientBirth.length!==6){ markErr('patientBirth',true); bad.push('patientBirth'); }
+  if (digits(p.tel).length<9 || digits(p.tel).length>11){ markErr('tel',true); bad.push('tel'); }
+  if (p.guardianTel && (digits(p.guardianTel).length<9 || digits(p.guardianTel).length>11)){ markErr('guardianTel',true); bad.push('guardianTel'); }
+  if (!p.caregiver){ markErr('caregiver',true); bad.push('caregiver'); }
+  if (p.careBirth.length!==6){ markErr('careBirth',true); bad.push('careBirth'); }
+  if (p.careTel && (digits(p.careTel).length<9 || digits(p.careTel).length>11)){ markErr('careTel',true); bad.push('careTel'); }
+  if (!p.hospital){ markErr('hospital',true); bad.push('hospital'); }
+  if (!p.method){ markErr('method',true); bad.push('method'); }
+  if (!p.signature){ markErr('signature',true); bad.push('signature'); }
+  if (careRows().length){
+    careRows().forEach(function(b, i){
+      var fs = b.querySelectorAll('.field');
+      var f1 = fs[0], f2 = fs[1], f3 = fs[2];
+      var nm = b.querySelector('.ci-name').value.trim();
+      var bd = digits(b.querySelector('.ci-birth').value);
+      var tl = b.querySelector('.ci-tel').value;
+      [f1,f2,f3].forEach(function(f){ if (f) f.classList.remove('err'); });
+      if (!nm && !bd && !tl) return;            // 통째로 빈 칸은 무시 (기본 간병인만 등록)
+      if (!nm){ if (f1) f1.classList.add('err'); bad.push('care'+i); }
+      if (bd.length !== 6){ if (f2) f2.classList.add('err'); bad.push('care'+i); }
+      if (tl && (digits(tl).length<9 || digits(tl).length>11)){ if (f3) f3.classList.add('err'); bad.push('care'+i); }
+    });
+  }
+  if (!p.agreePrivacy || !p.agreeContract){ bad.push('agree'); }
+  return bad;
+}
+$('agreeAll').addEventListener('change', function(){
+  var on = this.checked;
+  $('agreePrivacy').checked = on; $('agreeContract').checked = on;
+});
+['agreePrivacy','agreeContract'].forEach(function(id){
+  $(id).addEventListener('change', function(){
+    $('agreeAll').checked = $('agreePrivacy').checked && $('agreeContract').checked;
+  });
+});
+['f-tel','f-guardianTel','f-careTel','f-fax'].forEach(function(id){
+  $(id).addEventListener('blur', function(){ this.value = fmtPhone(this.value); });
+});
+['f-patientBirth','f-careBirth'].forEach(function(id){
+  $(id).addEventListener('input', function(){ this.value = digits(this.value).slice(0,6); });
+});
+
+/* ------------------------------------------------------------------
+   교대 간병인 추가 (2026-12-05)
+   엄마·아빠처럼 번갈아 간병하는 경우 간병인마다 따로 등록·발급되어야 해서
+   간병인 칸(성명·생년월일·연락처)을 한 블록씩 더 붙입니다.
+   ------------------------------------------------------------------ */
+var CARE_MAX = 5;          // 기본 간병인 1명 + 교대 간병인 최대 5명
+var careSeq = 0;
+function careRows(){ return Array.prototype.slice.call(document.querySelectorAll('#careList .care-block')); }
+function collectCaregivers(){
+  return careRows().map(function(b){
+    return {
+      name: b.querySelector('.ci-name').value.trim(),
+      birth: digits(b.querySelector('.ci-birth').value),
+      tel: fmtPhone(b.querySelector('.ci-tel').value)
+    };
+  });
+}
+function relabelCare(){
+  careRows().forEach(function(b, i){
+    var t = b.querySelector('.care-hd b');
+    if (t) t.textContent = '교대 간병인 ' + (i + 2);
+  });
+}
+function addCaregiver(pre){
+  if (careRows().length >= CARE_MAX){ toast('교대 간병인은 ' + CARE_MAX + '명까지 추가할 수 있습니다.'); return null; }
+  var idx = ++careSeq;
+  var wrap = document.createElement('div');
+  wrap.className = 'care-block';
+  wrap.setAttribute('data-i', idx);
+  wrap.innerHTML = ''
+    + '<div class="care-hd"><b>교대 간병인</b><button type="button" onclick="removeCaregiver(this)">삭제</button></div>'
+    + '<div class="grid two">'
+    +   '<div class="field" data-f="caregiver_' + idx + '">'
+    +     '<label class="fl">간병인 성명<span class="req">*</span></label>'
+    +     '<input type="text" class="ci-name" placeholder="예: 박영희" autocomplete="off">'
+    +     '<span class="errmsg">성명을 적어 주세요.</span>'
+    +   '</div>'
+    +   '<div class="field" data-f="careBirth_' + idx + '">'
+    +     '<label class="fl">생년월일 6자리<span class="req">*</span></label>'
+    +     '<input type="text" class="ci-birth" inputmode="numeric" maxlength="6" placeholder="예: 650720" autocomplete="off">'
+    +     '<span class="errmsg">생년월일 6자리를 숫자로 적어 주세요.</span>'
+    +   '</div>'
+    +   '<div class="field" data-f="careTel_' + idx + '">'
+    +     '<label class="fl">연락처<span class="opt">선택</span></label>'
+    +     '<input type="tel" class="ci-tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off">'
+    +     '<span class="errmsg">연락처 형식을 확인해 주세요.</span>'
+    +   '</div>'
+    + '</div>';
+  $('careList').appendChild(wrap);
+  if (pre){
+    wrap.querySelector('.ci-name').value = pre.name || '';
+    wrap.querySelector('.ci-birth').value = pre.birth || '';
+    wrap.querySelector('.ci-tel').value = pre.tel || '';
+  }
+  relabelCare();
+  draftQueue();
+  return wrap;
+}
+function removeCaregiver(btn){
+  var b = btn; while (b && b.className.indexOf('care-block') < 0) b = b.parentNode;
+  if (b && b.parentNode) b.parentNode.removeChild(b);
+  relabelCare();
+  draftQueue();
+}
+$('careList').addEventListener('input', function(ev){
+  var t = ev.target;
+  if (t && t.className.indexOf('ci-birth') >= 0) t.value = digits(t.value).slice(0, 6);
+});
+$('careList').addEventListener('blur', function(ev){
+  var t = ev.target;
+  if (t && t.className.indexOf('ci-tel') >= 0) t.value = fmtPhone(t.value);
+}, true);
+
+/* 간병일지 받을 방법 — 카톡 고르면 채널 추가 안내를 눈에 띄게 */
+function updateMethodNote(){
+  var m = (document.querySelector('input[name="method"]:checked')||{}).value || '';
+  $('methodNote').classList.toggle('on', m === '카톡');
+}
+Array.prototype.forEach.call(document.querySelectorAll('input[name="method"]'), function(r){
+  r.addEventListener('change', updateMethodNote);
+});
+updateMethodNote();
+
+/* 보호자(신청인) 3버튼 처리 (2026-12-05)
+   간병인과 같아요 / 환자 본인 / 다른 보호자 있어요
+   · 자동 두 가지는 입력 칸을 숨기고 안내문만 보입니다.
+   · '다른 보호자 있어요'의 성명·연락처는 선택 입력입니다(빈칸이어도 접수). */
+var GMODE_NOTE = {
+  caregiver: '보호자 성함·연락처가 간병인과 같게 자동 입력됩니다.',
+  self: '환자 본인이 신청인(보호자)으로 자동 입력됩니다.',
+  other: '보호자 성명·연락처를 직접 적어 주세요. 비워 두셔도 접수됩니다.'
+};
+function guardianMode(){
+  var r = document.querySelector('input[name="gmode"]:checked');
+  return (r && GMODE_NOTE[r.value]) ? r.value : 'caregiver';
+}
+function setGuardianMode(m){
+  if (!GMODE_NOTE[m]) m = 'caregiver';
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="gmode"]'), function(r){ r.checked = (r.value === m); });
+  updateGuardianMode();
+}
+function updateGuardianMode(){
+  var m = guardianMode();
+  Array.prototype.forEach.call(document.querySelectorAll('#gmodeRow .gopt'), function(l){
+    l.classList.toggle('on', l.getAttribute('data-mode') === m);
+  });
+  $('guardianManual').style.display = (m === 'other') ? '' : 'none';
+  $('gmodeNoteText').textContent = GMODE_NOTE[m];
+}
+Array.prototype.forEach.call(document.querySelectorAll('input[name="gmode"]'), function(r){
+  r.addEventListener('change', function(){ updateGuardianMode(); draftQueue(); });
+});
+updateGuardianMode();
+
+/* ------------------------------------------------------------------
+   자동 임시 저장 (2026-12-04)
+   카톡 인앱 브라우저에서 대화창으로 나갔다 다시 들어와도 작성 중이던
+   내용이 그대로 남아 있도록 이 기기에 저장하고 되살립니다.
+   · 제출 완료 또는 '새 접수 작성' 때 지웁니다.
+   · 동의 체크·전자서명은 일부러 되살리지 않습니다(동의는 직접 받아야 하므로).
+   ------------------------------------------------------------------ */
+var DRAFT_KEY = 'hyohyo_intake_draft_v1';
+var DRAFT_FIELDS = ['f-patient','f-patientBirth','f-tel','f-caregiver','f-careBirth','f-careTel',
+                    'f-guardian','f-guardianTel','f-guardianRel',
+                    'f-insurer','f-start','f-hospital','f-room','f-fax','f-email'];
+var draftTimer = null;
+function draftSave(){
+  try{
+    var d = { v:3, at:(new Date()).getTime(), gmode:guardianMode(),
+              method:(document.querySelector('input[name="method"]:checked')||{}).value || '', f:{},
+              cares: collectCaregivers() };
+    for (var i=0;i<DRAFT_FIELDS.length;i++){
+      var el = $(DRAFT_FIELDS[i]);
+      if (el) d.f[DRAFT_FIELDS[i]] = el.value;
+    }
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+  }catch(e){}
+}
+function draftQueue(){ clearTimeout(draftTimer); draftTimer = setTimeout(draftSave, 350); }
+function draftClear(){ clearTimeout(draftTimer); try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
+function draftRestore(){
+  try{
+    var raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return false;
+    var d = JSON.parse(raw);
+    if (!d || !d.f) return false;
+    var filled = false;
+    for (var i=0;i<DRAFT_FIELDS.length;i++){
+      var id = DRAFT_FIELDS[i], el = $(id);
+      if (el && typeof d.f[id] === 'string'){ el.value = d.f[id]; if (d.f[id]) filled = true; }
+    }
+    if (d.gmode && GMODE_NOTE[d.gmode]) setGuardianMode(d.gmode);
+    else if (typeof d.same === 'boolean') setGuardianMode(d.same ? 'caregiver' : 'other');
+    if (d.cares && d.cares.length){
+      for (var k=0;k<d.cares.length;k++){ addCaregiver(d.cares[k]); filled = true; }
+    }
+    if (d.method){
+      var r = document.querySelector('input[name="method"][value="'+d.method+'"]');
+      if (r) r.checked = true;
+    }
+    return filled;
+  }catch(e){ return false; }
+}
+draftRestore();
+$('applyForm').addEventListener('input', draftQueue);
+$('applyForm').addEventListener('change', draftQueue);
+updateGuardianMode();
+updateMethodNote();
+
+$('applyForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var p = collect();
+  var bad = validate(p);
+  if (!p.agreePrivacy || !p.agreeContract){ toast('동의 항목 두 가지를 모두 확인해 주세요.'); }
+  if (bad.length){
+    if (String(bad[0]).indexOf('care') === 0){
+      var ce = document.querySelector('#careList .field.err');
+      if (ce) ce.scrollIntoView({behavior:'smooth', block:'center'});
+    } else if (bad[0] !== 'agree'){
+      var f = document.querySelector('.field[data-f="'+bad[0]+'"]');
+      if (f) f.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    return;
+  }
+  var btn = $('submitBtn');
+  btn.disabled = true; btn.textContent = '접수 중...';
+  appSubmit(p, function(res){
+    btn.disabled = false; btn.innerHTML = '<i class="sq"></i>간병인 등록 신청하기';
+    if (!res || !res.ok){ toast((res && res.message) || '접수에 실패했습니다. 다시 시도해 주세요.'); return; }
+    draftClear();
+    $('applyForm').style.display = 'none';
+    $('successBox').classList.add('show');
+    var list = (res.list && res.list.length) ? res.list : [{ no: res.no, caregiver: p.caregiver, pdfOk: res.pdfOk }];
+    $('successNo').textContent = list.length > 1 ? ('총 ' + list.length + '명 등록') : list[0].no;
+    $('successList').innerHTML = list.length > 1
+      ? list.map(function(x){ return '<li><b>' + esc(x.caregiver) + '</b><span>' + esc(x.no) + '</span></li>'; }).join('')
+      : '';
+    $('successMsg').textContent = "등록 확인서는 퇴원 후 서류 확인을 거쳐 발급됩니다. 아래 '내 접수 확인'에서 병원·호실을 적고, 퇴원 서류를 올려 주세요.";
+  });
+});
+function resetApply(){
+  draftClear();
+  $('applyForm').reset();
+  $('careList').innerHTML = '';
+  $('applyForm').style.display = '';
+  $('successBox').classList.remove('show');
+  $('successList').innerHTML = '';
+  setGuardianMode('caregiver');
+  updateMethodNote();
+  ['patient','patientBirth','tel','guardianTel','caregiver','careBirth','careTel','method','signature'].forEach(function(k){ markErr(k,false); });
+  window.scrollTo(0,0);
+}
+
+/* ---------- check ---------- */
+function statusBadge(r){
+  if (r && r.src === 'form') return '<span class="st form">기존 구글폼</span>';
+  return '<span class="st ' + statusClass(r ? r.status : '') + '">' + esc((r && r.status) || '접수완료') + '</span>';
+}
+function statusClass(st){
+  if (st === '서류발급') return 'done';
+  if (st === '서류제출') return 'sub';
+  if (st === '보류') return 'hold';
+  if (st === '취소') return 'cancel';
+  return 'new';
+}
+function doCheck(){
+  var name = $('c-name').value.trim(), tel = $('c-tel').value;
+  markErr('c-name', !name); markErr('c-tel', digits(tel).length<9);
+  if (!name || digits(tel).length<9) return;
+  state.checkName = name; state.checkTel = tel;
+  var btn = $('checkBtn'); btn.disabled = true; btn.textContent='확인 중...';
+  appCheck(name, tel, function(res){
+    btn.disabled = false; btn.innerHTML='<i class="sq"></i>접수 확인';
+    var box = $('checkResult');
+    if (!res || !res.ok){ box.innerHTML = '<div class="empty"><b>확인하지 못했습니다</b>'+(esc(res&&res.message||'잠시 뒤 다시 시도해 주세요.'))+'</div>'; return; }
+    if (!res.list || !res.list.length){
+      box.innerHTML = '<div class="empty"><b>접수 내역이 없습니다</b>환자 성명과 안내문자 받은 번호를 다시 확인해 주세요.<br>막 접수하셨다면 1~2분 뒤 다시 시도해 주세요.</div>';
+      return;
+    }
+    state.checkRows = res.list;
+    box.innerHTML = res.list.map(recCard).join('')
+      + '<p style="font-size:12.5px;color:#8A93A0;text-align:center;margin-top:10px">접수하신 보호자만 확인할 수 있는 화면입니다.</p>';
+  });
+}
+
+/* 접수 1건 카드 — 병원·호실 수정 + 퇴원 후 서류 올리기 (2026-12-05) */
+function recCard(r){
+  var no = esc(r.no);
+  var hosp = [r.hospital||'', r.room||''].filter(function(x){ return !!x; }).join(' ');
+  var up = '';
+  if (r.admitUrl || r.transferUrl){
+    up += '<div class="uplist">';
+    if (r.admitUrl) up += '<a class="pdflink" href="'+esc(r.admitUrl)+'" target="_blank" rel="noopener">📄 입·퇴원확인서</a>';
+    if (r.transferUrl) up += '<a class="pdflink" href="'+esc(r.transferUrl)+'" target="_blank" rel="noopener">📄 간병비 계좌이체증</a>';
+    up += '</div>';
+  }
+  if (r.submittedAt) up += '<p class="hint">' + esc(String(r.submittedAt).slice(0,16)) + ' 에 올리셨습니다.</p>';
+  return '<article class="rec" id="rec-'+no+'">'
+    + '<div class="rec-top"><span class="rec-no">'+no+'</span><span class="st '+statusClass(r.status)+'">'+esc(r.status||'접수완료')+'</span></div>'
+    + '<h3>'+esc(r.patient)+'<small>환자</small></h3>'
+    + '<div class="rows">'
+    +   '<div>간병인 <b>'+esc(r.caregiver||'-')+'</b></div>'
+    +   '<div>간병 시작 <b>'+(r.start?esc(r.start):'미정')+'</b> · 접수일 <b>'+esc(r.created||'')+'</b></div>'
+    + '</div>'
+    + '<div class="eb">'
+    +   '<div class="eb-hd">병원명 / 호실<span class="opt-badge">여기서 수정</span></div>'
+    +   '<div class="eb-row"><input type="text" id="hosp-'+no+'" value="'+esc(hosp)+'" placeholder="아직 모르시면 비워 두세요" autocomplete="off">'
+    +     '<button class="btn sm" type="button" onclick="saveHospital(\''+no+'\',this)">저장</button></div>'
+    +   '<p class="hint">입원·퇴원 후 알게 되면 여기서 적고 저장하시면 됩니다.</p>'
+    + '</div>'
+    + '<div class="eb">'
+    +   '<div class="eb-hd">퇴원 후 서류 올리기<span class="opt-badge">사진·PDF</span></div>'
+    +   '<form class="upform" id="upform-'+no+'" onsubmit="return false;">'
+    +     '<div class="files">'
+    +       '<label class="filerow"><input type="file" name="admit" accept="image/*,.pdf" onchange="pickFile(this)"><span class="fn"><b>입·퇴원확인서</b><span class="fs">선택된 파일 없음</span></span><span class="fb">파일 선택</span></label>'
+    +       '<label class="filerow"><input type="file" name="transfer" accept="image/*,.pdf" onchange="pickFile(this)"><span class="fn"><b>간병비 계좌이체증</b><span class="fs">선택된 파일 없음</span></span><span class="fb">파일 선택</span></label>'
+    +     '</div>'
+    +     up
+    +     '<button class="btn" type="button" style="margin-top:10px" onclick="submitDocs(\''+no+'\',this)">서류 제출하기</button>'
+    +     '<p class="hint">퇴원일로부터 2주 안에 올려 주세요. 사진이나 PDF 모두 됩니다.</p>'
+    +   '</form>'
+    + '</div>'
+    + '</article>';
+}
+function pickFile(input){
+  var row = input; while (row && String(row.className).indexOf('filerow') < 0) row = row.parentNode;
+  if (!row) return;
+  var fs = row.querySelector('.fs'), fb = row.querySelector('.fb');
+  if (input.files && input.files.length){
+    var f = input.files[0], kb = f.size / 1024;
+    fs.textContent = f.name + ' · ' + (kb >= 1024 ? (kb/1024).toFixed(1) + 'MB' : Math.round(kb) + 'KB');
+    row.classList.add('on'); fb.textContent = '변경';
+  } else {
+    fs.textContent = '선택된 파일 없음'; row.classList.remove('on'); fb.textContent = '파일 선택';
+  }
+}
+function saveHospital(no, btn){
+  var el = $('hosp-'+no); if (!el) return;
+  var val = el.value.trim();
+  btn.disabled = true; btn.textContent = '저장 중';
+  api('appCustomerSaveHospital', [no, state.checkName, state.checkTel, val], function(res){
+    btn.disabled = false; btn.textContent = '저장';
+    if (!res || !res.ok){ toast((res&&res.message)||'저장하지 못했습니다. 다시 시도해 주세요.'); return; }
+    el.value = res.hospital || '';
+    (state.checkRows||[]).forEach(function(x){ if (x.no === no){ x.hospital = res.hospital || ''; x.room = ''; } });
+    toast(res.hospital ? '병원·호실을 저장했습니다.' : '병원·호실을 빈칸으로 두었습니다.');
+  });
+}
+function readAsB64(file){
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var s = String(fr.result || '');
+      var i = s.indexOf(',');
+      resolve({ name: file.name, mimeType: file.type || '', data: s.slice(i + 1) });
+    };
+    fr.onerror = function(){ reject(new Error('파일을 읽지 못했습니다.')); };
+    fr.readAsDataURL(file);
+  });
+}
+function submitDocs(no, btn){
+  var form = $('upform-'+no); if (!form) return;
+  var i1 = form.querySelector('input[name="admit"]'), i2 = form.querySelector('input[name="transfer"]');
+  var a = (i1 && i1.files) ? i1.files[0] : null, b = (i2 && i2.files) ? i2.files[0] : null;
+  if (!a && !b){ toast('올리실 서류를 하나 이상 골라 주세요.'); return; }
+  var total = (a ? a.size : 0) + (b ? b.size : 0);
+  if (total > 25 * 1024 * 1024){ toast('두 파일 합쳐 25MB까지 올릴 수 있습니다.'); return; }
+  btn.disabled = true; btn.textContent = '올리는 중...';
+  Promise.all([a ? readAsB64(a) : Promise.resolve(null), b ? readAsB64(b) : Promise.resolve(null)])
+    .then(function(files){
+      api('appCustomerUpload', [no, state.checkName, state.checkTel, { admit: files[0], transfer: files[1] }], done);
+    })
+    .catch(function(){ done({ ok: false, message: '파일을 읽지 못했습니다. 다시 시도해 주세요.' }); });
+  function done(res){
+    btn.disabled = false; btn.textContent = '서류 제출하기';
+    if (!res || !res.ok){ toast((res&&res.message)||'서류를 올리지 못했습니다. 다시 시도해 주세요.'); return; }
+    toast('서류를 올렸습니다. 확인 후 연락드리겠습니다.');
+    doCheck();
+  }
+}
+
+/* ---------- admin ---------- */
+document.querySelectorAll('.pinbox').forEach(function(inp, i, arr){
+  inp.addEventListener('input', function(){
+    this.value = digits(this.value).slice(0,1);
+    if (this.value && arr[i+1]) arr[i+1].focus();
+    if (digits(Array.prototype.map.call(arr,function(x){return x.value;}).join('')).length===4) doLogin();
+  });
+  inp.addEventListener('keydown', function(ev){
+    if (ev.key==='Backspace' && !this.value && arr[i-1]) arr[i-1].focus();
+  });
+});
+function pinValue(){ return Array.prototype.map.call(document.querySelectorAll('.pinbox'),function(x){return x.value;}).join(''); }
+function doLogin(){
+  var pin = pinValue();
+  $('pinMsg').textContent = '';
+  if (digits(pin).length !== 4){ $('pinMsg').textContent='4자리를 모두 입력해 주세요.'; return; }
+  var btn = $('loginBtn'); btn.disabled = true;
+  appLogin(pin, function(res){
+    btn.disabled = false;
+    if (!res || !res.ok){ $('pinMsg').textContent = (res&&res.message) || '비밀번호가 맞지 않습니다.'; document.querySelectorAll('.pinbox').forEach(function(x){x.value='';}); document.querySelectorAll('.pinbox')[0].focus(); return; }
+    state.token = res.token || 'ok';
+    $('loginView').style.display='none';
+    $('dashView').style.display='';
+    $('admFoot').style.display='';
+    loadAdmin();
+  });
+}
+function loadAdmin(){
+  if (!state.token) return;
+  appData(state.token, function(res){
+    if (!res || !res.ok){
+      state.token=''; $('loginView').style.display=''; $('dashView').style.display='none'; $('admFoot').style.display='none';
+      toast((res&&res.message)||'다시 로그인해 주세요.'); return;
+    }
+    state.rows = res.rows || [];
+    renderAdmin();
+  });
+  // 퇴원·입금접수 건도 함께 (2026-12-06)
+  appSettleList(state.token, function(res){
+    if (res && res.ok){ state.settleRows = res.rows || []; state.settleLoaded = true; renderAdmin(); }
+  });
+}
+function setFilter(btn, st){
+  state.filter = st;
+  document.querySelectorAll('#admFilters button').forEach(function(b){ b.classList.toggle('on', b===btn); });
+  renderAdmin();
+}
+function setKind(btn, k){
+  state.kfilter = k;
+  document.querySelectorAll('#admKinds button').forEach(function(b){ b.classList.toggle('on', b===btn); });
+  renderAdmin();
+}
+function isSettleRow(r){ return r && r.src === 'settle'; }
+function allAdminRows(){
+  return (state.settleRows || []).concat(state.rows || []);
+}
+function statCalc(){
+  var today = todayStr().replace(/\./g,'-');
+  var month = today.slice(0,7);
+  var t=0,m=0,d=0;
+  allAdminRows().forEach(function(r){
+    var day = String(r.ts||'').slice(0,10);
+    if (day===today) t++;
+    if (day.slice(0,7)===month) m++;
+    if (r.status==='서류발급') d++;
+  });
+  $('sToday').innerHTML = t+'<em>건</em>';
+  $('sMonth').innerHTML = m+'<em>건</em>';
+  $('sIssued').innerHTML = d+'<em>건</em>';
+  $('hToday').textContent = t;
+}
+function renderAdmin(){
+  statCalc();
+  var q = ($('admQ').value||'').trim().toLowerCase();
+  var list = allAdminRows().filter(function(r){
+    var isSettle = isSettleRow(r);
+    if (state.kfilter === 'settle' && !isSettle) return false;
+    if (state.kfilter === 'apply' && isSettle) return false;
+    if (state.filter && r.status !== state.filter) return false;
+    if (!q) return true;
+    return [r.no,r.patient,r.caregiver,r.hospital,r.room,r.tel,r.depositor].join(' ').toLowerCase().indexOf(q)>=0;
+  });
+  list.sort(function(a,b){ return String(b.ts||'').localeCompare(String(a.ts||'')); });
+  var el = $('admList');
+  if (!list.length){
+    el.innerHTML = '<div class="empty"><b>해당하는 접수가 없습니다</b>검색어나 필터를 바꿔 보세요.'
+      + (state.kfilter === 'settle' && !state.settleLoaded ? '<br>퇴원 접수 목록을 불러오는 중입니다.' : '') + '</div>';
+    return;
+  }
+  el.innerHTML = list.map(function(r){
+    if (isSettleRow(r)){
+      var spdf = r.receiptUrl
+        ? '<a class="pdflink" href="'+esc(r.receiptUrl)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">📄 영수증</a>'
+        : '<span style="font-size:12px;color:#C97B4A">서류 없음</span>';
+      return '<article class="adm-row settle" onclick="openSheet(\''+esc(r.no)+'\')">'
+        + '<div class="who"><div class="no">'+esc(r.no)+(r.ts?' · '+esc(String(r.ts).slice(5,10))+' 접수':'')+'</div>'
+        +   '<div class="nm">'+esc(r.patient)+'<small>퇴원 접수 · '+(r.days||0)+'일</small></div></div>'
+        + '<div class="mt c-hosp">'+esc(r.hospital||'병원 미정')+(r.room?' · '+esc(r.room):'')+'</div>'
+        + '<div class="mt c-start">'+esc(r.admit||'-')+' ~ '+esc(r.discharge||'-')+'</div>'
+        + '<div class="mt c-date">간병비 '+esc(r.careTotal?money(r.careTotal):'미입력')+'</div>'
+        + '<div class="c-status">'+statusBadge(r)+'</div>'
+        + '<div class="c-pdf">'+spdf+'</div>'
+        + '</article>';
+    }
+    var pdf = r.pdfUrl ? '<a class="pdflink" href="'+esc(r.pdfUrl)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">📄 확인서</a>' : '<span style="font-size:12px;color:#A3ABB6">준비 중</span>';
+    return '<article class="adm-row" onclick="openSheet(\''+esc(r.no)+'\')">'
+      + '<div class="who"><div class="no">'+esc(r.no)+'</div><div class="nm">'+esc(r.patient)+'<small>간병인 '+esc(r.caregiver||'-')+'</small></div></div>'
+      + '<div class="mt c-hosp">'+esc(r.hospital||'병원 미정')+(r.room?' · '+esc(r.room):'')+'</div>'
+      + '<div class="mt c-start">'+(r.start?esc(r.start):'미정')+'</div>'
+      + '<div class="mt c-date">'+esc(String(r.ts||'').slice(5,10))+' 접수</div>'
+      + '<div class="c-status">'+statusBadge(r)+'</div>'
+      + '<div class="c-pdf">'+pdf+'</div>'
+      + '</article>';
+  }).join('');
+}
+function openSheet(no){
+  var r = allAdminRows().filter(function(x){ return x.no===no; })[0];
+  if (!r) return;
+  if (isSettleRow(r)) { openSettleSheet(r); return; }
+  state.opened = r;
+  var sts = ['접수완료','서류제출','서류발급','보류','취소'];
+  var isForm = r.src === 'form';
+  var html = ''
+    + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="rec-no">'+esc(r.no)+'</span>'+statusBadge(r)+'</div>'
+    + '<div class="ad-name">'+esc(r.patient)+'<small>환자</small></div>'
+    + '<div class="sheet-sec"><h4>환자</h4><dl class="kv">'
+    +   '<dt>생년월일</dt><dd>'+esc(r.patientBirth||'-')+'</dd>'
+    +   '<dt>안내 번호</dt><dd>'+esc(r.tel||'-')+'</dd>'
+    +   '<dt>보호자</dt><dd>'+esc(r.guardian||'-')+(r.guardianRel?' ('+esc(r.guardianRel)+')':'')+(r.guardianTel?' · '+esc(r.guardianTel):'')+'</dd>'
+    + '</dl></div>'
+    + '<div class="sheet-sec"><h4>간병인</h4><dl class="kv">'
+    +   '<dt>성명</dt><dd>'+esc(r.caregiver||'-')+'</dd>'
+    +   '<dt>생년월일</dt><dd>'+esc(r.careBirth||'-')+'</dd>'
+    +   '<dt>연락처</dt><dd>'+esc(r.careTel||'-')+'</dd>'
+    +   (r.extra2?'<dt>추가 2</dt><dd>'+esc(r.extra2)+'</dd>':'')
+    +   (r.extra3?'<dt>추가 3</dt><dd>'+esc(r.extra3)+'</dd>':'')
+    + '</dl></div>'
+    + '<div class="sheet-sec"><h4>간병 정보</h4><dl class="kv">'
+    +   '<dt>보험회사</dt><dd>'+esc(r.insurer||'-')+'</dd>'
+    +   '<dt>병원 · 병실</dt><dd>'+esc(r.hospital||'미정')+(r.room?' · '+esc(r.room):'')+'</dd>'
+    +   '<dt>간병 시작</dt><dd>'+esc(r.start||'미정')+'</dd>'
+    +   '<dt>일지 받을 곳</dt><dd>'+esc(r.method||'-')+(r.fax?' · 팩스 '+esc(r.fax):'')+(r.email?' · '+esc(r.email):'')+'</dd>'
+    +   '<dt>특이사항</dt><dd>'+esc(r.note||'-')+'</dd>'
+    + '</dl></div>'
+    + '<div class="sheet-sec"><h4>서류</h4>'
+    +   (r.pdfUrl ? '<a class="pdflink" href="'+esc(r.pdfUrl)+'" target="_blank" rel="noopener">📄 간병인 회원가입 확인서 (PDF) 열기</a>' : '<p style="font-size:13.5px;color:#8A93A0">확인서 PDF가 아직 없습니다. (미리보기이거나 발급 전)</p>')
+    +   (r.admitUrl || r.transferUrl ? '<h4 style="font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#8A93A0;margin:12px 0 6px">고객이 올린 퇴원 서류' + (r.submittedAt ? ' · '+esc(String(r.submittedAt).slice(0,16)) : '') + '</h4>' : '')
+    +   '<div style="display:flex;flex-wrap:wrap;gap:6px">'
+    +     (r.admitUrl ? '<a class="pdflink" href="'+esc(r.admitUrl)+'" target="_blank" rel="noopener">📄 입·퇴원확인서</a>' : '')
+    +     (r.transferUrl ? '<a class="pdflink" href="'+esc(r.transferUrl)+'" target="_blank" rel="noopener">📄 간병비 계좌이체증</a>' : '')
+    +   '</div>'
+    + '</div>'
+    + (isForm
+        ? '<div class="sheet-sec"><h4>구분</h4><p style="font-size:13.5px;color:#525A66;line-height:1.65">기존 1차 구글폼(<b>설문지 응답 시트1</b>)으로 접수된 건입니다. 원본 시트는 <b>읽기 전용</b>이라 여기서 상태·메모를 바꿀 수 없습니다.</p></div>'
+        : '<div class="sheet-sec"><h4>상태 바꾸기</h4><div class="status-set">'
+          + sts.map(function(s){ return '<button type="button" class="'+(s===r.status?'on':'')+'" onclick="setStatus(\''+esc(r.no)+'\',\''+s+'\',this)">'+s+'</button>'; }).join('')
+          + '</div></div>'
+          + '<div class="sheet-sec"><h4>병원 · 호실</h4>'
+          +   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+          +     '<label style="display:block"><span style="display:block;font-size:12px;font-weight:700;color:#525A66;margin-bottom:4px">병원명</span>'
+          +       '<input type="text" id="admHospital" value="'+esc(r.hospital||'')+'" placeholder="예: 창원한마음병원" style="width:100%;height:44px;border:1px solid #D7DCE3;border-radius:0;padding:0 10px;font-family:inherit;font-size:14.5px;background:#fff"></label>'
+          +     '<label style="display:block"><span style="display:block;font-size:12px;font-weight:700;color:#525A66;margin-bottom:4px">호실</span>'
+          +       '<input type="text" id="admRoom" value="'+esc(r.room||'')+'" placeholder="예: 502호" style="width:100%;height:44px;border:1px solid #D7DCE3;border-radius:0;padding:0 10px;font-family:inherit;font-size:14.5px;background:#fff"></label>'
+          +   '</div>'
+          +   '<button class="btn sm" type="button" id="admSaveBtn" style="margin-top:8px" onclick="saveAdmin()">저장</button>'
+          +   '<p style="font-size:12px;color:#8A93A0;margin:6px 0 0">입원 전 등록 건도 여기서 병원·호실을 바로 고칠 수 있습니다. (고객 접수 확인 화면에도 그대로 보입니다)</p></div>'
+          + '<div class="sheet-sec"><h4>관리 메모</h4><textarea id="admMemo" style="width:100%;min-height:80px;border:1px solid #D7DCE3;padding:12px;font-family:inherit;font-size:14px">'+esc(r.memo||'')+'</textarea>'
+          + '<button class="btn sm" type="button" style="margin-top:8px" onclick="saveMemo()">메모 저장</button></div>');
+  $('sheetBody').innerHTML = html;
+  $('dim').classList.add('show'); $('sheet').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){
+  $('dim').classList.remove('show'); $('sheet').classList.remove('show');
+  document.body.style.overflow='';
+}
+function setStatus(no, st, btn){
+  appSetStatus(state.token, no, st, undefined, function(res){
+    if (!res || !res.ok){ toast((res&&res.message)||'상태를 바꾸지 못했습니다.'); return; }
+    state.rows.forEach(function(r){ if (r.no===no) r.status = st; });
+    document.querySelectorAll('.status-set button').forEach(function(b){ b.classList.toggle('on', b.textContent===st); });
+    renderAdmin();
+    var r = state.rows.filter(function(x){return x.no===no;})[0];
+    if (r) openSheet(no);
+    toast('상태를 "'+st+'" 로 바꿨습니다.');
+  });
+}
+function saveMemo(){
+  var r = state.opened;
+  if (!r) return;
+  var memo = $('admMemo').value;
+  appSetStatus(state.token, r.no, r.status, memo, function(res){
+    if (!res || !res.ok){ toast((res&&res.message)||'메모를 저장하지 못했습니다.'); return; }
+    r.memo = memo; toast('메모를 저장했습니다.');
+  });
+}
+/* 2026-12-06 — 입원 전 등록 건의 병원명·호실을 관리자 화면에서 바로 수정 */
+function saveAdmin(){
+  var r = state.opened;
+  if (!r) return;
+  var hp = $('admHospital') ? $('admHospital').value.trim() : '';
+  var rm = $('admRoom') ? $('admRoom').value.trim() : '';
+  var memo = $('admMemo') ? $('admMemo').value : (r.memo || '');
+  var btn = $('admSaveBtn');
+  if (btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+  appAdminUpdate(state.token, r.no, r.status, memo, hp, rm, function(res){
+    if (btn){ btn.disabled = false; btn.textContent = '저장'; }
+    if (!res || !res.ok){ toast((res&&res.message)||'병원·호실을 저장하지 못했습니다.'); return; }
+    r.hospital = (res.hospital !== undefined) ? res.hospital : hp;
+    r.room = (res.room !== undefined) ? res.room : rm;
+    r.memo = memo;
+    renderAdmin();
+    openSheet(r.no);
+    toast('병원·호실을 저장했습니다.');
+  });
+}
+
+/* ---------- admin · 퇴원 접수 수정 · 재검수 (2026-12-06) ---------- */
+function money(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function settlePdf(url,label){
+  if (!url) return '';
+  return '<a class="pdflink" href="'+esc(url)+'" target="_blank" rel="noopener">'+label+'</a>';
+}
+function sField(id,label,type,value,attrs){
+  return '<div class="fi"><label for="'+id+'">'+label+'</label>'
+    + '<input id="'+id+'" type="'+type+'"'+(attrs||'')+' value="'+esc(value||'')+'"></div>';
+}
+function settleDaysFromInputs(){
+  var a = $('s-admit') ? $('s-admit').value : '';
+  var d = $('s-discharge') ? $('s-discharge').value : '';
+  if (!a || !d) return 0;
+  var days = Math.round((new Date(d).getTime() - new Date(a).getTime()) / 86400000) + 1;
+  return days > 0 ? days : 0;
+}
+function settleCalcRefresh(){
+  var el = $('settleCalc');
+  if (!el) return;
+  var days = settleDaysFromInputs();
+  var care = Number(digits($('s-care') ? $('s-care').value : ''));
+  if (!days){ el.textContent = '입원일·퇴원일을 고르면 간병 일수를 계산합니다.'; return; }
+  if (!care){ el.textContent = '간병 일수 ' + days + '일 · 간병비를 적으면 1일 간병비를 계산합니다.'; return; }
+  var rate = Math.round(care / days);
+  el.innerHTML = '간병 일수 <b>' + days + '일</b> · 1일 약 <b>' + money(rate) + '원</b> × ' + days + '일 = ' + money(care) + '원';
+}
+function openSettleSheet(r){
+  state.opened = r;
+  var docsHtml = settlePdf(r.confirmUrl,'📄 회원가입 확인서') + settlePdf(r.receiptUrl,'📄 영수증')
+    + settlePdf(r.usageUrl,'📄 사용 확인서') + settlePdf(r.contractUrl,'📄 표준계약서');
+  var filesHtml = settlePdf(r.admitUrl,'📄 입·퇴원확인서') + settlePdf(r.transferUrl,'📄 간병비 이체증');
+  var html = ''
+    + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">'
+    +   '<span class="rec-no">' + esc(r.no) + '</span>' + statusBadge(r) + '</div>'
+    + '<div class="ad-name">' + esc(r.patient) + '<small>퇴원 접수</small></div>'
+    + '<p style="font-size:12.5px;color:#8A93A0;margin:-4px 0 0">'
+    +   (r.ts ? esc(r.ts) + ' 접수' : '') + (r.email ? ' · ' + esc(r.email) : ' · 카톡 발송')
+    +   (r.tel ? ' · ' + esc(r.tel) : '') + '</p>'
+    + '<div class="sheet-sec"><h4>1차 매칭 · 검수 메모</h4><dl class="kv">'
+    +   '<dt>1차 매칭</dt><dd style="font-size:12.5px">' + esc(r.match || '미확인') + '</dd>'
+    +   '<dt>검수 메모</dt><dd style="font-size:12px;color:#7C8592;line-height:1.55">' + esc(r.memo || '-') + '</dd>'
+    + '</dl></div>'
+    + '<div class="sheet-sec"><h4>수정할 내용</h4><div class="edit-grid">'
+    +   sField('s-admit','입원일','date',r.admit)
+    +   sField('s-discharge','퇴원일','date',r.discharge)
+    +   sField('s-care','총 간병비 (이체증 금액)','text', r.careTotal ? money(r.careTotal) : '', ' inputmode="numeric" autocomplete="off"')
+    +   sField('s-depositor','수수료 입금자명','text',r.depositor)
+    +   sField('s-hospital','병원명','text',r.hospital)
+    +   sField('s-room','호실','text',r.room)
+    + '</div>'
+    + '<p class="edit-calc" id="settleCalc"></p>'
+    + '<p class="edit-warn">저장하면 이 내용으로 시트를 고치고 <b>서류(회원가입 확인서 · 영수증 · 사용 확인서 · 표준계약서)를 다시 만들어</b>, 갱신된 링크로 <b>검수 메일을 다시 보냅니다.</b> (ekek3458@gmail.com)</p>'
+    + '<button type="button" class="btn resave" id="settleSaveBtn" onclick="saveSettleResave()">수정 저장 + 서류 다시 만들고 검수 메일 보내기</button>'
+    + '<p class="settle-err" id="settleErr"></p>'
+    + '</div>'
+    + '<div class="sheet-sec"><h4>만들어진 서류</h4><div style="display:flex;flex-wrap:wrap;gap:6px">'
+    +   (docsHtml || '<span style="font-size:12.5px;color:#8A93A0">아직 없음</span>')
+    + '</div></div>'
+    + '<div class="sheet-sec"><h4>서류 선택 발송</h4>'
+    +   '<p style="font-size:12px;color:#8A93A0;margin:0 0 8px;line-height:1.55">보낼 서류만 골라 고객 메일로 보냅니다. 발급된 파일이 없는 서류는 고를 수 없습니다.</p>'
+    +   '<div class="send-docs">' + sendDocHtml(r) + '</div>'
+    +   '<div class="send-mail"><input type="email" id="sendEmail" inputmode="email" autocapitalize="off" autocomplete="email" placeholder="고객 이메일 (비어 있으면 여기에)" value="' + esc(r.email||'') + '"></div>'
+    +   '<button type="button" class="btn sm send" id="sendDocsBtn" onclick="sendSelectedDocs()">선택한 서류만 메일 보내기</button>'
+    +   '<p class="send-msg" id="sendMsg"></p>'
+    + '</div>'
+    + '<div class="sheet-sec"><h4>고객이 올린 서류</h4><div style="display:flex;flex-wrap:wrap;gap:6px">'
+    +   (filesHtml || '<span style="font-size:12.5px;color:#8A93A0">없음</span>')
+    + '</div></div>';
+  $('sheetBody').innerHTML = html;
+  ['s-admit','s-discharge'].forEach(function(id){
+    var el = $(id); if (el) el.addEventListener('change', settleCalcRefresh);
+  });
+  var care = $('s-care');
+  if (care){
+    care.addEventListener('input', function(){
+      var n = Number(digits(this.value));
+      this.value = n ? money(n) : '';
+      settleCalcRefresh();
+    });
+  }
+  settleCalcRefresh();
+  $('dim').classList.add('show'); $('sheet').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+/* 2026-12-06 — 퇴원 접수 상세의 서류 선택 발송 */
+var SEND_DOC_NAMES = { reg:'간병인 회원가입 확인서', receipt:'영수증', usage:'간병인 사용 확인서', contract:'간병인 중개 표준계약서', biz:'사업자등록증' };
+function sendDocHtml(r){
+  var docs = [
+    { k:'reg',      url:r.confirmUrl },
+    { k:'receipt',  url:r.receiptUrl },
+    { k:'usage',    url:r.usageUrl },
+    { k:'contract', url:r.contractUrl }
+  ];
+  var html = docs.map(function(d){
+    var on = !!d.url;
+    return '<label class="send-doc' + (on ? '' : ' off') + '">'
+      + '<input type="checkbox" class="docChk" value="' + d.k + '"' + (on ? ' checked' : ' disabled') + '>'
+      + '<span>' + SEND_DOC_NAMES[d.k] + '</span>' + (on ? '' : '<small>파일 없음</small>') + '</label>';
+  }).join('');
+  // 사업자등록증 — 서버에 파일이 연결되어 있으면 함께 보냅니다
+  html += '<label class="send-doc"><input type="checkbox" class="docChk" value="biz" checked><span>' + SEND_DOC_NAMES.biz + '</span></label>';
+  return html;
+}
+function sendSelectedDocs(){
+  var r = state.opened;
+  if (!r || r.src !== 'settle') return;
+  var msg = $('sendMsg');
+  function showMsg(txt, ok){ if (!msg) return; msg.textContent = txt; msg.className = 'send-msg show ' + (ok ? 'ok' : 'err'); }
+  var keys = [], names = [];
+  document.querySelectorAll('#sheetBody .docChk').forEach(function(c){
+    if (c.checked && !c.disabled){ keys.push(c.value); names.push(SEND_DOC_NAMES[c.value]); }
+  });
+  if (!keys.length){ showMsg('보낼 서류를 하나 이상 골라 주세요.', false); return; }
+  var email = $('sendEmail') ? $('sendEmail').value.trim() : '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showMsg('보낼 이메일 주소를 확인해 주세요.', false); return; }
+  if (!window.confirm('선택한 서류 ' + keys.length + '종(' + names.join(', ') + ')을\n고객 메일 ' + email + ' 로 보낼까요?')) return;
+  var btn = $('sendDocsBtn');
+  if (btn){ btn.disabled = true; btn.textContent = '보내는 중…'; }
+  appAdminSendSelectedDocs(state.token, r.row, keys, email, function(res){
+    if (btn){ btn.disabled = false; btn.textContent = '선택한 서류만 메일 보내기'; }
+    if (!res || !res.ok){
+      var m = (res && res.message) || '메일을 보내지 못했습니다.';
+      if (res && res.skipped && res.skipped.length) m += ' (빼고: ' + res.skipped.join(', ') + ')';
+      showMsg(m, false); return;
+    }
+    var sent = res.sent || [], skipped = res.skipped || [];
+    var line = sent.length ? sent.join(' · ') + ' → ' + (res.email || email) + ' 로 보냈습니다.' : '보낸 서류가 없습니다.';
+    if (skipped.length) line += ' (빼고 보냄: ' + skipped.join(', ') + ')';
+    showMsg(line, !!sent.length);
+    toast(sent.length ? '서류 ' + sent.length + '종을 보냈습니다.' : '보낼 파일을 찾지 못했습니다.');
+  });
+}
+function saveSettleResave(){
+  var r = state.opened;
+  if (!r || r.src !== 'settle') return;
+  var err = $('settleErr');
+  if (err){ err.classList.remove('show'); err.textContent=''; }
+  var days = settleDaysFromInputs();
+  var care = Number(digits($('s-care') ? $('s-care').value : ''));
+  if (!days){ showSettleErr('입원일과 퇴원일을 골라 주세요.'); return; }
+  if (!care){ showSettleErr('간병비(이체증 금액)를 적어 주세요.'); return; }
+  var btn = $('settleSaveBtn');
+  var label = btn ? btn.textContent : '';
+  if (btn){ btn.disabled = true; btn.textContent = '서류를 다시 만드는 중… (10~20초)'; }
+  appSettleResave(state.token, {
+    row: r.row, patient: r.patient,
+    admitDate: $('s-admit').value, dischargeDate: $('s-discharge').value,
+    careTotal: care,
+    depositor: ($('s-depositor').value || '').trim(),
+    hospital: ($('s-hospital').value || '').trim(),
+    room: ($('s-room').value || '').trim()
+  }, function(res){
+    if (btn){ btn.disabled = false; btn.textContent = label; }
+    if (!res || !res.ok){
+      showSettleErr((res && res.message) || '저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+      return;
+    }
+    r.days = res.days; r.careTotal = res.careTotal; r.careRate = res.careRate;
+    r.admit = $('s-admit').value; r.discharge = $('s-discharge').value;
+    r.depositor = ($('s-depositor').value || '').trim();
+    r.hospital = ($('s-hospital').value || '').trim();
+    r.room = ($('s-room').value || '').trim();
+    if (res.docs){
+      r.confirmUrl = res.docs.confirm || r.confirmUrl;
+      r.receiptUrl = res.docs.receipt || r.receiptUrl;
+      r.usageUrl = res.docs.usage || r.usageUrl;
+      r.contractUrl = res.docs.contract || r.contractUrl;
+    }
+    toast(res.mailSent ? '수정 저장 · 서류 재발급 완료 — 검수 메일을 다시 보냈습니다'
+                       : '수정 저장 · 서류 재발급 완료 (검수 메일은 확인이 필요합니다)');
+    closeSheet();
+    loadAdmin();
+  });
+}
+function showSettleErr(msg){
+  var err = $('settleErr');
+  if (!err) return;
+  err.textContent = msg;
+  err.classList.add('show');
+}
+
+/* ---------- boot ---------- */
+(function boot(){
+  var q = new URLSearchParams(location.search);
+  var clean = q.get('clean') === '1';
+  if (!IS_GAS && !IS_REMOTE && !clean) $('demoStrip').style.display = 'block';
+  if (!IS_GAS && /netlify\.app$/.test(location.hostname)) document.body.classList.add('nlbadge');
+  var cbtn = $('copyAccountBtn');
+  if (cbtn) cbtn.addEventListener('click', function(){ copyAccount(this); });
+  appInit(function(res){
+    if (res && res.ok && res.demo) { /* demo */ }
+  });
+  // 구글 웹앱은 화면이 iframe 안에서 열려 location.search 가 비어 있습니다.
+  // ?mode=apply / check / admin 은 google.script.url 로 읽어야 합니다.
+  if (IS_GAS && google.script && google.script.url && google.script.url.getLocation){
+    google.script.url.getLocation(function(loc){
+      go(pickMode_(loc && loc.parameter ? loc.parameter.mode : ''));
+    });
+    return;
+  }
+  go(pickMode_(q.get('mode') || location.hash.replace('#','')));
+})();
+function pickMode_(m){
+  m = String(m || '');
+  return (['apply','check','carelog','admin'].indexOf(m) < 0) ? 'apply' : m;
+}
+</script>
+</body>
+</html>

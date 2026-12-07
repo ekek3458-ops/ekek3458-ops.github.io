@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="d9p6_-HKcvrYFgzO5MCi9CokxYh6f1NVnJy1mZxuVlI" />
+<title>효효간병 | 가족간병 서류 발급 · 전국 비대면 접수</title>
+<meta name="description" content="전국 정식등록 유료직업소개소 효효간병. 입원 전 간병인 등록부터 퇴원 후 보험 청구 서류 발급까지, 간편하게 이용하는 가족간병 서류 전문업체입니다. 24시간 비대면 접수·발급.">
+<meta property="og:title" content="효효간병 | 간병은 곁에서, 서류는 하루 만에">
+<meta property="og:description" content="간병인 등록 시 입력한 정보와 퇴원 접수 정보가 같으면, 정산 서류가 자동으로 발송됩니다. 폼이 어려우시면 카카오톡·문자로도 접수됩니다.">
+<meta property="og:image" content="https://hyohyo.co.kr/files/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hyohyo.co.kr/files/og-image.png">
+<style>
+  @font-face{
+    font-family:"Pretendard";
+    src:url("files/fonts/Pretendard-Regular.woff2") format("woff2");
+    font-weight:400;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:"Pretendard";
+    src:url("files/fonts/Pretendard-SemiBold.woff2") format("woff2");
+    font-weight:600;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:"Pretendard";
+    src:url("files/fonts/Pretendard-ExtraBold.woff2") format("woff2");
+    font-weight:800;font-style:normal;font-display:swap;
+  }
+
+  :root{
+    --blue:#2D7BDF;
+    --blue-deep:#1A5CB8;
+    --blue-pale:#F2F7FD;
+    --ink:#0A0A0B;
+    --sub:#525A66;
+    --line:#E4E7EC;
+    --cream:#FEFCF6;
+    --yellow:#FCE287;
+    --pink:#F3AFAE;
+    --orange:#F0673C;
+    --pad:clamp(20px,5vw,48px);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    color:var(--ink);
+    background:#fff;
+    font-size:17px;
+    line-height:1.65;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    scroll-behavior:smooth;
+  }
+  section[id],div[id]{scroll-margin-top:88px}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  h1,h2,h3,p{margin:0}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+
+  /* ---------- header ---------- */
+  .hd{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:saturate(180%) blur(8px);
+  }
+  .hd-in{
+    display:flex;align-items:center;justify-content:space-between;
+    height:70px;
+  }
+  .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+  .brand b{font-size:21px;font-weight:800;letter-spacing:-0.03em}
+  .brand span{
+    font-size:12.5px;color:var(--sub);letter-spacing:.02em;
+    padding-left:12px;border-left:1px solid var(--line);
+  }
+  .hd-nav{display:flex;align-items:center;gap:26px}
+  .hd-nav a.nav-link{font-size:15px;color:var(--sub);font-weight:600}
+  .hd-nav a.nav-link:hover{color:var(--ink)}
+  .btn-kakao{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--blue);color:#fff;
+    font-size:14.5px;font-weight:700;letter-spacing:-0.01em;
+    padding:11px 19px;
+  }
+  .btn-kakao::before{
+    content:"";width:6px;height:6px;background:var(--yellow);flex:none;
+  }
+  .btn-kakao:hover{background:var(--blue-deep)}
+
+  /* ---------- shared bits ---------- */
+  .tick{display:inline-flex;gap:3px;align-items:center}
+  .tick i{display:block;height:3px}
+  .tick i:nth-child(1){width:28px;background:var(--blue)}
+  .tick i:nth-child(2){width:11px;background:var(--yellow)}
+  .tick i:nth-child(3){width:7px;background:var(--orange)}
+
+  .sec{padding:clamp(56px,7vw,100px) 0;border-top:1px solid var(--line)}
+  .sec-head{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:36px;
+    align-items:end;margin-bottom:clamp(30px,4vw,54px);
+  }
+  .eyebrow{
+    display:flex;align-items:center;gap:12px;
+    font-size:13px;font-weight:800;letter-spacing:.16em;
+    color:var(--blue);text-transform:uppercase;
+  }
+  .eyebrow em{font-style:normal;color:var(--ink)}
+  h2{
+    font-size:clamp(30px,3.6vw,46px);
+    font-weight:800;line-height:1.15;letter-spacing:-0.035em;
+    margin-top:14px;
+  }
+  .sec-sub{font-size:17.5px;color:var(--sub);line-height:1.68;max-width:40ch}
+  .sec-sub b{color:var(--ink);font-weight:600}
+
+  /* ---------- top band ---------- */
+  .topband{background:var(--ink);color:#fff;border-bottom:3px solid var(--yellow)}
+  .tb-in{
+    display:flex;align-items:center;gap:clamp(10px,1.4vw,16px);flex-wrap:wrap;
+    padding-top:clamp(11px,1.2vw,14px);padding-bottom:clamp(11px,1.2vw,14px);
+  }
+  .tb-k{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:clamp(17px,1.9vw,21px);font-weight:800;
+    letter-spacing:-0.02em;color:var(--yellow);white-space:nowrap;
+  }
+  .tb-k i{width:8px;height:8px;background:var(--yellow);display:block;flex:none}
+  .tb-t{font-size:clamp(13px,1.35vw,16px);font-weight:600;color:#E6EAF0;letter-spacing:-0.01em}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(36px,5vw,68px) 0 clamp(48px,6vw,80px)}
+  .hero-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    gap:18px;font-size:13.5px;letter-spacing:.02em;color:var(--sub);
+    padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,34px);
+  }
+  .hero-top .ht-label{font-size:13.5px;letter-spacing:.04em}
+  .hero-top .ht-main{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    color:var(--ink);font-weight:800;font-size:clamp(18px,1.9vw,24px);
+    letter-spacing:-0.03em;line-height:1.2;
+  }
+  .hero-top .ht-main u{text-decoration:none;white-space:nowrap}
+  .hero-top .ht-main .ht-sep{width:5px;height:5px;background:var(--blue);flex:none;align-self:center;margin-top:2px}
+  .badge{
+    display:inline-flex;align-items:flex-start;gap:11px;
+    background:#FEE500;color:#111;
+    font-size:16px;font-weight:800;letter-spacing:-0.01em;line-height:1.3;
+    padding:11px 18px;
+  }
+  .badge i{width:8px;height:8px;background:#111;display:block;flex:none;margin-top:6px}
+  .badge .bx{display:block}
+  .badge .bx em{font-style:normal;font-weight:600;font-size:15px;letter-spacing:-0.01em;margin-left:6px;color:#111}
+  h1{
+    margin-top:22px;
+    font-size:clamp(38px,5.4vw,74px);
+    line-height:1.05;letter-spacing:-0.045em;font-weight:800;
+  }
+  h1 .dot{color:var(--blue)}
+  .hero-lead{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(24px,4vw,56px);align-items:end}
+  .lead{
+    font-size:clamp(16.5px,1.5vw,19px);
+    line-height:1.72;color:#3B414B;max-width:44ch;
+  }
+  .lead b{font-weight:600;color:var(--ink)}
+  .lead .fee{box-shadow:inset 0 -0.62em 0 rgba(252,226,135,.5)}
+
+  .keynote{
+    margin-top:clamp(30px,3.6vw,46px);
+    background:var(--ink);color:#fff;
+    padding:clamp(22px,2.6vw,30px) clamp(22px,2.8vw,34px);
+    display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.4vw,34px);
+    align-items:center;
+  }
+  .kn-lab{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--yellow);
+    white-space:nowrap;
+  }
+  .kn-lab i{width:7px;height:7px;background:var(--yellow);display:block;flex:none}
+  .kn-txt{
+    font-size:clamp(16.5px,1.55vw,19.5px);
+    line-height:1.58;letter-spacing:-0.02em;color:#EDF0F4;
+  }
+  .kn-txt b{color:#fff;font-weight:800}
+  .kn-txt em{font-style:normal;color:var(--yellow);font-weight:800}
+  .kn-sub{display:block;margin-top:4px;color:#AEB6C1;font-weight:400}
+  .kn-txt .kn-kakao{
+    display:inline-block;white-space:nowrap;
+    background:#FEE500;color:#191919;font-weight:800;
+    padding:1px 7px 2px;margin:0 2px;
+  }
+  .nw{white-space:nowrap}
+
+  .cta-row{display:grid;grid-template-columns:minmax(0,560px);gap:12px;margin-top:clamp(26px,3vw,34px)}
+  .cta-row .btn{min-width:0}
+  .btn-hero{padding:22px 26px;gap:7px}
+  .btn-hero span{font-size:22px}
+  .btn-hero small{font-size:14px;opacity:.86}
+  .btn{
+    display:flex;flex-direction:column;justify-content:center;gap:4px;
+    padding:18px 24px;min-width:250px;
+    font-size:17px;font-weight:800;letter-spacing:-0.02em;
+    border:1.5px solid var(--ink);background:#fff;color:var(--ink);
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .btn small{font-size:13.5px;font-weight:400;letter-spacing:0;opacity:.72}
+  .btn span{display:flex;align-items:center;gap:10px}
+  .btn span::after{content:"→";font-weight:400;font-size:15px;margin-left:auto}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary small{opacity:.8}
+  .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+  .cta-more{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:15px;font-weight:800;color:var(--blue-deep);
+    justify-self:start;margin-top:6px;
+    border-bottom:1.5px solid var(--blue);padding-bottom:3px;
+  }
+  .cta-more::after{content:"↓";font-weight:400}
+  .cta-more:hover{color:var(--ink);border-color:var(--ink)}
+  .btn.sub{
+    min-width:0;padding:14px 20px;font-size:15.5px;
+    background:var(--blue-pale);border-color:#C9DBF2;color:var(--blue-deep);
+  }
+  .btn.sub small{font-size:12.5px;opacity:1;color:#5C7FA8}
+  .btn.sub span::after{font-size:14px}
+  .btn.sub:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.sub:hover small{color:rgba(255,255,255,.85)}
+  .micro{
+    margin-top:20px;font-size:14.5px;color:var(--sub);line-height:1.65;
+    max-width:52ch;
+  }
+
+  /* ---------- forms ---------- */
+  .formgrid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:2px solid var(--ink);
+  }
+  .fg{
+    display:flex;flex-direction:column;
+    padding:clamp(26px,3vw,38px);
+    border-left:1px solid var(--line);
+    transition:background .15s;
+    min-height:250px;
+  }
+  .fg:first-child{border-left:0}
+  .fg:hover{background:var(--cream)}
+  .fg .no{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
+  .fg h3{margin-top:12px;font-size:clamp(23px,2.5vw,30px);font-weight:800;letter-spacing:-0.035em;line-height:1.2}
+  .fg p{margin-top:10px;font-size:16px;color:var(--sub);line-height:1.62;max-width:34ch}
+  .fg .go{
+    margin-top:auto;padding-top:24px;
+    display:flex;align-items:center;gap:10px;
+    font-size:16px;font-weight:800;color:var(--blue-deep);
+  }
+  .fg .go::after{content:"→";font-weight:400;font-size:16px}
+  .fg.solid{background:var(--blue);color:#fff}
+  .fg.solid:hover{background:var(--blue-deep)}
+  .fg.solid .no{color:var(--yellow)}
+  .fg.solid p{color:rgba(255,255,255,.86)}
+  .fg.solid .go{color:#fff}
+  .fg-aux{
+    grid-column:1/-1;display:flex;align-items:center;gap:clamp(14px,2.2vw,26px);
+    padding:18px clamp(22px,3vw,38px);
+    border-top:1px solid var(--line);background:var(--blue-pale);
+    transition:background .15s;
+  }
+  .fg-aux:hover{background:#E8F2FD}
+  .fg-aux .no{flex:none;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
+  .fg-aux .txt{flex:1;min-width:0}
+  .fg-aux h3{font-size:clamp(18px,1.6vw,21px);font-weight:800;letter-spacing:-0.03em;line-height:1.3}
+  .fg-aux p{margin-top:5px;font-size:14.5px;color:var(--sub);line-height:1.55}
+  .fg-aux .go{
+    margin-top:0;padding-top:0;flex:none;
+    display:flex;align-items:center;gap:10px;
+    font-size:15px;font-weight:800;color:var(--blue-deep);
+  }
+  .fg-aux .go::after{content:"→";font-weight:400;font-size:15px}
+
+  /* ---------- subhead ---------- */
+  .subhead{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+    margin-top:clamp(40px,4.8vw,64px);padding-top:clamp(30px,3.6vw,44px);
+    border-top:1px solid var(--line);
+    margin-bottom:clamp(20px,2.4vw,28px);
+  }
+  .subhead .lab{
+    display:flex;align-items:center;gap:10px;
+    font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--blue);
+  }
+  .subhead h3{margin-top:10px;font-size:clamp(21px,2.3vw,27px);font-weight:800;letter-spacing:-0.035em;line-height:1.2}
+  .subhead p{font-size:15px;color:var(--sub);line-height:1.6;text-align:right;max-width:34ch}
+  .subhead p b{color:var(--ink);font-weight:600}
+
+  /* ---------- documents ---------- */
+  .docs{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,4vw,56px)}
+  .doc-block+.doc-block{margin-top:30px;padding-top:30px;border-top:1px solid var(--line)}
+  .doc-block h3{
+    display:flex;align-items:center;gap:10px;
+    font-size:17.5px;font-weight:800;letter-spacing:-0.02em;
+  }
+  .doc-block h3 i{width:6px;height:6px;background:var(--blue);display:block;flex:none}
+  .doc-block.customer h3 i{background:var(--orange)}
+  .doc-block.insurer h3 i{background:var(--sub)}
+  .doc-list{list-style:none;margin:14px 0 0;padding:0}
+  .doc-list li{
+    display:flex;gap:14px;align-items:baseline;
+    font-size:16.5px;padding:11px 0;border-bottom:1px solid var(--line);
+  }
+  .doc-list li span{flex:none;font-size:13px;font-weight:800;color:var(--sub);letter-spacing:.04em;min-width:36px}
+  .doc-list li em{font-style:normal;color:var(--sub);font-size:14.5px;margin-left:auto;text-align:right}
+  .doc-note{margin-top:16px;font-size:14.5px;color:var(--sub);line-height:1.65}
+  .doc-note b{color:var(--ink);font-weight:600}
+
+  .account{background:var(--cream);border-top:3px solid var(--ink);padding:clamp(24px,3vw,32px);align-self:start}
+  .account .lab{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--blue-deep)}
+  .account .fee{margin-top:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .account .fee b{font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.1}
+  .account .fee em{font-style:normal;font-size:13.5px;color:var(--sub)}
+  .account .bank{margin-top:16px;font-size:15px;font-weight:600}
+  .account .num{
+    font-size:clamp(23px,2.6vw,28px);font-weight:800;letter-spacing:-0.02em;
+    margin-top:2px;word-break:break-all;
+  }
+  .account .who{margin-top:8px;font-size:15px;color:var(--sub)}
+  .account .who b{color:var(--ink);font-weight:600}
+  .account hr{border:0;border-top:1px solid #E9E2CE;margin:20px 0}
+  .account p{font-size:14px;color:#5C4A12;line-height:1.65}
+
+  /* ---------- worklog ---------- */
+  .log-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,28px)}
+  .log{
+    display:flex;flex-direction:column;
+    border:1px solid var(--line);
+  }
+  .log .shot{
+    aspect-ratio:3/2;overflow:hidden;background:var(--blue-pale);
+    border-bottom:1px solid var(--line);
+  }
+  .log .shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .log .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
+  .log h3{font-size:19.5px;font-weight:800;letter-spacing:-0.03em}
+  .log h3 small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:5px;letter-spacing:0}
+  .log .file-acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+  .fbtn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:14.5px;font-weight:800;padding:11px 15px;
+    border:1.5px solid var(--ink);
+  }
+  .fbtn.pdf{background:var(--blue);border-color:var(--blue);color:#fff}
+  .fbtn.pdf:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+  .fbtn.jpg:hover{background:var(--ink);color:#fff}
+  .fbtn i{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.04em;opacity:.8}
+  .log-note{
+    margin-top:24px;font-size:14.5px;color:var(--sub);line-height:1.7;
+    border-left:2px solid var(--yellow);padding-left:14px;
+  }
+
+  /* ---------- contact ---------- */
+  .contact{
+    display:grid;grid-template-columns:1fr;
+    margin-top:clamp(34px,4.4vw,54px);border-top:2px solid var(--ink);
+  }
+  .contact .c{
+    display:flex;flex-direction:column;gap:8px;
+    padding:26px clamp(24px,3vw,34px) 24px 0;
+    border-left:1px solid var(--line);
+  }
+  .contact .c:first-child{border-left:0;padding-left:0}
+  .contact .c:last-child{padding-left:clamp(24px,3vw,34px);padding-right:0}
+  .contact .k1{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
+  .contact .big{font-size:clamp(20px,2.3vw,27px);font-weight:800;letter-spacing:-0.03em;line-height:1.25}
+  .contact .big small{display:block;font-size:14.5px;font-weight:400;color:var(--sub);letter-spacing:0;margin-top:4px}
+  .contact .c:hover .big{color:var(--blue-deep)}
+  .contact .kc{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    align-self:flex-start;margin-top:auto;
+    width:min(100%,320px);
+    background:#FEE500;color:#191919;
+    border:1.5px solid #191919;
+    padding:14px 22px;font-size:16px;font-weight:800;letter-spacing:-0.015em;
+    transition:background .15s;
+  }
+  .contact .kc::after{content:"→";font-weight:800;font-size:15px}
+  .contact .c:hover .kc{background:#F7DE00}
+
+  /* ---------- band ---------- */
+  .band{background:var(--blue);color:#fff;padding:clamp(36px,4.8vw,58px) 0}
+  .band-in{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:30px;flex-wrap:wrap;
+  }
+  .band .t1{font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--yellow)}
+  .band .t2{
+    margin-top:10px;font-size:clamp(24px,3.2vw,37px);font-weight:800;
+    letter-spacing:-0.035em;line-height:1.22;
+  }
+  .band .t3{margin-top:10px;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.88);max-width:44ch}
+  .band .right{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .band .links{display:flex;gap:10px;flex-wrap:wrap}
+  .band .tel{font-size:clamp(26px,3.2vw,36px);font-weight:800;letter-spacing:-0.03em}
+  .band .tel small{display:block;font-size:13px;font-weight:400;letter-spacing:.02em;opacity:.78;text-align:right;margin-top:2px}
+  .band .k{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1.5px solid rgba(255,255,255,.65);padding:13px 20px;
+    font-size:15px;font-weight:800;
+  }
+  .band .k:hover{background:#fff;color:var(--blue);border-color:#fff}
+
+  /* ---------- footer ---------- */
+  footer{padding:clamp(32px,4vw,50px) 0 clamp(42px,5vw,64px)}
+  .ft-in{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+  .ft-brand{font-size:19.5px;font-weight:800;letter-spacing:-0.03em}
+  .ft-info{margin-top:16px;font-size:15px;color:var(--sub);line-height:1.85}
+  .ft-info b{color:var(--ink);font-weight:600;white-space:nowrap}
+  .ft-info .sep{color:#C9CED6;padding:0 9px}
+  .ft-copy{margin-top:18px;font-size:13px;color:#9AA1AC}
+  .ft-right{text-align:right;font-size:15px;color:var(--sub);line-height:1.85}
+  .ft-right .tik{display:inline-flex;gap:3px;margin-bottom:14px}
+  .ft-right .tik i{display:block;height:3px}
+  .ft-right .tik i:nth-child(1){width:28px;background:var(--blue)}
+  .ft-right .tik i:nth-child(2){width:11px;background:var(--yellow)}
+  .ft-right .tik i:nth-child(3){width:7px;background:var(--orange)}
+  .ft-info .reg,
+  .ft-info .mail{display:inline}
+  .ft-links{
+    display:flex;gap:12px;justify-content:flex-end;align-items:center;
+    font-size:14.5px;font-weight:600;color:var(--blue-deep);margin-bottom:12px;
+  }
+  .ft-links .bar{color:#C9CED6;font-weight:400}
+  .ft-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- faq (접이식) ---------- */
+  .faq-hint{
+    display:flex;align-items:center;gap:9px;
+    font-size:13.5px;color:var(--sub);margin-bottom:14px;
+  }
+  .faq-hint i{
+    width:16px;height:16px;flex:none;position:relative;
+    border:1.5px solid #C9CED6;
+  }
+  .faq-hint i::before,
+  .faq-hint i::after{content:"";position:absolute;top:50%;left:50%;background:#9AA1AC}
+  .faq-hint i::before{width:7px;height:1.5px;transform:translate(-50%,-50%)}
+  .faq-hint i::after{width:1.5px;height:7px;transform:translate(-50%,-50%)}
+
+  .faq-list{border-top:2px solid var(--ink)}
+  .qa{border-bottom:1px solid var(--line)}
+  .qa .qh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
+  .qa .qbtn{
+    display:flex;align-items:flex-start;gap:16px;
+    width:100%;margin:0;padding:23px 0;
+    background:none;border:0;font:inherit;color:inherit;letter-spacing:inherit;
+    text-align:left;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .qa .mk{
+    flex:none;min-width:26px;padding-top:3px;
+    font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--blue);
+    transition:color .2s;
+  }
+  .qa .qt{
+    flex:1;min-width:0;
+    font-size:clamp(17px,1.85vw,20px);font-weight:800;
+    letter-spacing:-0.03em;line-height:1.45;
+    transition:color .2s;
+  }
+  .qa .tg{
+    flex:none;position:relative;width:30px;height:30px;margin-top:1px;
+    border:1.5px solid var(--ink);
+    transition:background .2s,border-color .2s;
+  }
+  .qa .tg::before,
+  .qa .tg::after{content:"";position:absolute;top:50%;left:50%;background:var(--ink);transition:transform .26s,background .2s}
+  .qa .tg::before{width:12px;height:1.5px;transform:translate(-50%,-50%)}
+  .qa .tg::after{width:1.5px;height:12px;transform:translate(-50%,-50%)}
+  .qa .qbtn:hover .qt{color:var(--blue-deep)}
+  .qa .qbtn:hover .tg{border-color:var(--blue)}
+  .qa .qbtn:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+  .qa.open .mk{color:var(--blue-deep)}
+  .qa.open .tg{background:var(--blue);border-color:var(--blue)}
+  .qa.open .tg::before,
+  .qa.open .tg::after{background:#fff}
+  .qa.open .tg::after{transform:translate(-50%,-50%) rotate(90deg)}
+
+  .qa .a{
+    max-height:0;overflow:hidden;
+    transition:max-height .34s cubic-bezier(.4,0,.2,1);
+  }
+  .qa .a-in{display:flex;gap:16px;padding:0 0 26px}
+  .qa .a-in>.mk{
+    flex:none;min-width:26px;padding-top:3px;
+    font-size:13px;font-weight:800;letter-spacing:.1em;color:#AEB6C1;
+  }
+  .qa .tx{flex:1;min-width:0;font-size:16.5px;color:#3B414B;line-height:1.72;max-width:74ch}
+  .qa .tx b{color:var(--ink);font-weight:600}
+  .qa .tx .tm{font-weight:600;color:var(--ink);white-space:nowrap}
+
+  .faq-table{
+    width:100%;max-width:760px;table-layout:fixed;
+    border-collapse:collapse;margin-top:16px;
+    font-size:14.5px;line-height:1.55;
+  }
+  .faq-table th{
+    background:var(--blue-pale);color:var(--blue-deep);
+    font-size:12px;font-weight:800;letter-spacing:.06em;
+    text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);
+  }
+  .faq-table td{padding:11px 12px;border-bottom:1px solid var(--line);color:#3B414B;vertical-align:top}
+  .faq-table td:first-child{font-weight:700;color:var(--ink)}
+  .faq-table.q3 th:nth-child(1){width:27%}
+  .faq-table.q3 th:nth-child(2){width:30%}
+  .faq-table.q3 th:nth-child(3){width:43%}
+  .faq-table.q7 th:nth-child(1){width:34%}
+  .faq-table.q7 th:nth-child(2){width:66%}
+
+  .faq-note{
+    margin-top:26px;padding-left:14px;border-left:2px solid var(--yellow);
+    font-size:14px;color:var(--sub);line-height:1.72;max-width:80ch;
+  }
+  .faq-note b{color:var(--ink);font-weight:600}
+
+  @media (prefers-reduced-motion:reduce){
+    .qa .a{transition:none}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .cta-row{grid-template-columns:1fr}
+    .formgrid{grid-template-columns:1fr}
+    .fg{border-left:0;min-height:0}
+    .fg+.fg{border-top:1px solid var(--line)}
+    .hero-lead{grid-template-columns:1fr;gap:20px;align-items:start}
+    .sec-head{grid-template-columns:1fr;gap:16px;align-items:start}
+    .docs{grid-template-columns:1fr}
+    .ft-in{grid-template-columns:1fr}
+    .ft-right{text-align:left}
+    .hd-nav .nav-link{display:none}
+  }
+  @media (max-width:680px){
+    body{font-size:16.5px}
+    .tb-in{padding-top:9px;padding-bottom:10px;gap:4px}
+    .tb-k{font-size:16.5px;gap:8px}
+    .tb-k i{width:7px;height:7px}
+    .tb-t{font-size:12.5px}
+    .hero{padding-top:24px}
+    .hd-in{height:60px}
+    .brand b{font-size:19px}
+    .brand span{display:none}
+    .hd-nav{gap:14px}
+    .btn-kakao{padding:9px 13px;font-size:12.5px}
+    .hero-top{flex-direction:column;align-items:flex-start;gap:9px;font-size:13px;padding-bottom:16px}
+    .hero-top .ht-label{font-size:12.5px}
+    .hero-top .ht-main{font-size:18.5px;gap:9px;letter-spacing:-0.035em}
+    .hero-top .ht-main .ht-sep{width:4px;height:4px}
+    .badge .bx em{display:block;margin-left:0}
+    h1{font-size:clamp(33px,9vw,42px);margin-top:16px}
+    .badge{padding:9px 14px;font-size:15.5px}
+    .keynote{grid-template-columns:1fr;gap:10px}
+    .cta-row{grid-template-columns:1fr;margin-top:22px}
+    .btn{width:100%;min-width:0;padding:15px 18px}
+    .btn-hero{padding:18px 18px;gap:5px}
+    .btn-hero span{font-size:19.5px}
+    .btn-hero small{font-size:12.5px;line-height:1.45}
+    .formgrid{grid-template-columns:1fr}
+    .fg{border-left:0;min-height:0;padding:26px 22px}
+    .fg+.fg{border-top:1px solid var(--line)}
+    .cta-more{margin-left:0;align-self:flex-start;margin-top:4px}
+    .fg-aux{flex-direction:column;align-items:flex-start;gap:0;padding:20px 22px}
+    .fg-aux h3{margin-top:8px}
+    .fg-aux .go{margin-top:10px;font-size:15px}
+    .subhead{flex-direction:column;align-items:flex-start;gap:10px}
+    .subhead p{text-align:left;max-width:none}
+    .log-grid{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr}
+    .contact .c{padding-left:0;padding-right:0}
+    .contact .c+.c{border-left:0;border-top:1px solid var(--line)}
+    .contact .kc{width:100%;margin-top:14px;padding:15px 18px;font-size:16.5px}
+    .band-in{flex-direction:column;align-items:flex-start}
+    .band .right{gap:16px;width:100%}
+    .band .tel small{text-align:left}
+    .band .links{width:100%;gap:8px}
+    .band .links .k{flex:1 1 0;padding:13px 8px;font-size:14px;justify-content:center}
+    .doc-list li{flex-wrap:wrap}
+    .doc-list li em{flex-basis:100%;text-align:left;margin-left:50px;margin-top:0}
+    .ft-info .sep{padding:0 6px}
+    .ft-info .reg,
+    .ft-info .mail{display:block;margin-top:3px}
+    .ft-info .reg .sep,
+    .ft-info .mail .sep{display:none}
+    .faq-hint{font-size:13px;margin-bottom:11px}
+    .qa .qbtn{padding:19px 0;gap:11px}
+    .qa .mk{min-width:22px;padding-top:2px;font-size:12px}
+    .qa .qt{font-size:16.5px;line-height:1.42}
+    .qa .tg{width:25px;height:25px;margin-top:0}
+    .qa .tg::before{width:10px;height:1.5px}
+    .qa .tg::after{width:1.5px;height:10px}
+    .qa .a-in{gap:11px;padding:0 0 22px}
+    .qa .a-in>.mk{min-width:22px;padding-top:2px;font-size:12px}
+    .qa .tx{font-size:15.5px;line-height:1.68}
+    .faq-table{font-size:13px;line-height:1.5;margin-top:14px}
+    .faq-table th{font-size:11px;padding:8px 8px}
+    .faq-table td{padding:9px 8px}
+    .faq-table th.col3,.faq-table td.col3{padding-left:6px;padding-right:6px}
+    .faq-note{margin-top:22px;font-size:13.5px;line-height:1.68}
+    .ft-links{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top">
+      <b>효효간병</b>
+      <span>가족간병 서류 발급</span>
+    </a>
+    <nav class="hd-nav">
+      <a class="nav-link" href="#connect">바로 연결</a>
+      <a class="nav-link" href="#worklog">간병일지</a>
+      <a class="nav-link" href="#docs">서류 안내</a>
+      <a class="nav-link" href="#faq">자주 묻는 질문</a>
+      <a class="btn-kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="topband">
+    <div class="wrap tb-in">
+      <span class="tb-k"><i></i>가족간병 서류</span>
+      <span class="tb-t">발급 공식업체 · 입원 전 등록부터 퇴원 접수까지</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="ht-label">효효간병 — 가족간병 서류</span>
+        <span class="ht-main"><u>전국 어디서나</u><i class="ht-sep"></i><u>24시간 비대면 접수</u></span>
+      </div>
+
+      <div class="hero-lead">
+        <div>
+          <div class="badge"><i></i><span class="bx">전국 정식등록 유료직업소개소<em>(가족간병서류발급 공식업체)</em></span></div>
+          <h1>간병은 곁에서,<br>서류는 하루 만에<span class="dot">.</span></h1>
+        </div>
+        <p class="lead">
+          입원 전 간병인 등록부터 퇴원 후 보험 청구 서류 발급까지,
+          간편하게 이용할 수 있는 <b>가족간병 서류 전문업체</b>입니다.
+          등록부터 퇴원 정산까지, 24시간 자동 발급 시스템으로 운영합니다.
+        </p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn primary btn-hero" href="/apply">
+          <span>가족간병 접수하기</span>
+          <small>간병인등록 · 퇴원접수 · 서류발급 바로가기 클릭</small>
+        </a>
+        <a class="cta-more" href="#worklog">간병일지 양식 · 작성예시</a>
+      </div>
+
+      <div class="keynote">
+        <div class="kn-lab"><i></i>꼭 확인해 주세요</div>
+        <p class="kn-txt">
+          비대면 자동 발송을 원하시면 입원 전 등록을 <em>폼으로 신청</em>해 주세요.
+          <span class="kn-sub">(폼 이용이 어려우신 분은 오른쪽 위 <span class="kn-kakao">카카오톡 채널 ↗</span> 버튼을 누르면 카톡으로 바로 접수됩니다. 문자로도 됩니다.)</span>
+        </p>
+      </div>
+
+      <p class="micro">
+        실제 간병비는 간병인 계좌로 직접 이체되고, 효효간병은 서류 발급 수수료만 받습니다.
+        보내주신 입·퇴원확인서와 간병비 계좌이체증을 확인해 보험 청구 서류를 발급하고, 이메일로 보내 드립니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 01 바로 연결 -->
+  <section class="sec" id="connect">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>01</em> 바로 연결</div>
+          <h2>등록도, 서류 신청도<br>여기서 바로.</h2>
+        </div>
+        <p class="sec-sub">
+          입원 전 등록은 <b>1번</b>, 이미 등록하신 분은 <b>2번</b>에서 확인·수정, 퇴원 후 서류는 <b>3번</b>으로 받습니다.
+          간병일지 양식과 작성예시도 같은 자리에서 내려받으세요.
+        </p>
+      </div>
+
+      <div class="formgrid">
+        <a class="fg solid" href="/apply">
+          <div class="no">01 · 입원 전</div>
+          <h3>1. 입원 전 간병인 등록</h3>
+          <p>간병인 등록 시 입력한 정보와 퇴원 접수 정보가 같으면, 정산 서류가 자동으로 발송됩니다.</p>
+          <div class="go">바로가기</div>
+        </a>
+
+        <a class="fg" href="/apply?mode=check">
+          <div class="no">02 · 확인 · 수정</div>
+          <h3>2. 내 접수 확인 · 병실 수정</h3>
+          <p>이미 등록하신 분은 환자 성명과 안내문자 받은 번호로 확인하고, 병원·호실을 고치거나 퇴원 서류를 올리실 수 있습니다.</p>
+          <div class="go">바로가기</div>
+        </a>
+
+        <a class="fg" href="/settle">
+          <div class="no">03 · 퇴원 후</div>
+          <h3>3. 퇴원 접수</h3>
+          <p>입·퇴원확인서와 간병비 계좌이체증을 올려 주시면 청구 서류가 자동 발송됩니다.</p>
+          <div class="go">바로가기</div>
+        </a>
+      </div>
+
+      <!-- 간병일지 (위로 이동) -->
+      <div class="subhead" id="worklog">
+        <div>
+          <div class="lab"><span class="tick"><i></i><i></i><i></i></span>간병일지</div>
+          <h3>간병일지 양식 · 작성예시</h3>
+        </div>
+        <p><b>PDF로 인쇄</b>하거나 <b>이미지로 바로 확인</b>하세요. 간병인이 매일 직접 작성해 보험사에 제출합니다.</p>
+      </div>
+
+      <div class="log-grid">
+        <article class="log">
+          <div class="shot"><img src="files/일지_미리보기_양식.jpg" alt="효효간병 간병인 근무일지 양식 미리보기"></div>
+          <div class="body">
+            <h3>간병일지 양식<small>빈 양식 · 최대 15일 기록</small></h3>
+            <div class="file-acts">
+              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_양식.pdf" download><i>PDF</i>양식 다운로드</a>
+              <a class="fbtn jpg" href="files/효효간병_간병인_근무일지_양식.jpg" target="_blank" rel="noopener"><i>JPG</i>양식 이미지 열기</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="log">
+          <div class="shot"><img src="files/일지_미리보기_작성예시.jpg" alt="효효간병 간병인 근무일지 작성예시 미리보기"></div>
+          <div class="body">
+            <h3>간병일지 작성예시<small>작성 방법 · 시간 계산 예시</small></h3>
+            <div class="file-acts">
+              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_작성예시.pdf" download><i>PDF</i>작성예시 보기</a>
+              <a class="fbtn jpg" href="files/효효간병_간병인_근무일지_작성예시.jpg" target="_blank" rel="noopener"><i>JPG</i>예시 이미지 열기</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="log-note">
+        간병일지는 보험사 청구 때 고객님이 직접 제출하는 서류입니다. 효효간병은 양식과 작성예시만 제공하며,
+        작성 내용은 실제 간병한 시간과 업무를 기준으로 기재해 주세요.
+      </p>
+
+      <div class="contact">
+        <a class="c" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">
+          <span class="k1">카카오톡 1:1 상담</span>
+          <span class="big">채널 <b>효효간병</b> 추가<small>수기 작성 후 사진 찍어 전송 가능 · 24시간 접수</small></span>
+          <span class="kc">카카오톡 상담 바로가기</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 서류 안내 -->
+  <section class="sec" id="docs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>02</em> 서류 안내</div>
+          <h2>간병 서류, 이렇게 진행됩니다.</h2>
+        </div>
+        <p class="sec-sub">
+          <b>보내주시는 서류</b>와 <b>효효간병이 발급하는 서류</b>가 다릅니다.
+          보험사별 요구 서류도 다르니 청구 전에 한 번 확인해 주세요.
+        </p>
+      </div>
+
+      <div class="docs">
+        <div>
+          <div class="doc-block customer">
+            <h3><i></i>① 효효간병에 보내주실 서류</h3>
+            <ul class="doc-list">
+              <li><span>01</span>입·퇴원확인서 (병원 원무과)</li>
+              <li><span>02</span>간병비 계좌이체증 (은행·앱)</li>
+            </ul>
+            <p class="doc-note">
+              퇴원 후 <b>카카오톡 · 문자 · 이메일</b> 또는 <b>서류 신청 폼</b>으로 보내 주세요.
+              퇴원일로부터 <b>2주 안에</b> 접수해 주세요.
+            </p>
+          </div>
+
+          <div class="doc-block issue">
+            <h3><i></i>② 효효간병이 발급해 드리는 서류</h3>
+            <ul class="doc-list">
+              <li><span>01</span>간병인등록확인서<em>등록 기간 확인</em></li>
+              <li><span>02</span>이용영수증<em>간병비 · 일수 기준</em></li>
+              <li><span>03</span>사업자등록증<em>발급 업체 확인용</em></li>
+            </ul>
+            <p class="doc-note">
+              접수 후 <b>이메일로 3종을 한 번에</b> 보내 드립니다.
+              간병인 등록 시 입력한 정보와 퇴원 접수 정보가 같으면 별도 확인 없이 자동으로 발송됩니다.
+            </p>
+          </div>
+
+          <div class="doc-block insurer">
+            <h3><i></i>③ 퇴원 후 함께 챙기실 서류 (보험사 확인용)</h3>
+            <ul class="doc-list">
+              <li><span>01</span>효효간병 발급서류<em>당사 발급 3종</em></li>
+              <li><span>02</span>입·퇴원확인서 · 간병비 계좌이체증<em>보내주신 서류</em></li>
+              <li><span>03</span>영수증 · 세부내역 · 소견서 등<em>보험사 확인</em></li>
+              <li><span>04</span>간병일지<em>간병인 직접 작성</em></li>
+            </ul>
+            <p class="doc-note">보험사마다 요구 서류가 다르니 청구 전에 한 번 확인해 주세요.</p>
+          </div>
+        </div>
+
+        <aside class="account">
+          <div class="lab">서류 발급 수수료</div>
+          <div class="fee"><b>접수 시 안내</b><em>간병 일수에 따라 안내드립니다</em></div>
+          <hr>
+          <div class="lab">서류 수수료 전용 계좌</div>
+          <div class="bank">카카오뱅크</div>
+          <div class="num">3333-38-9753961</div>
+          <div class="who">예금주 <b>권효정(효효간병)</b></div>
+          <hr>
+          <p>입금 후 서류를 접수해 주시면 순서대로 발급이 진행됩니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 자주 묻는 질문 (접이식) -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>03</em> 자주 묻는 질문</div>
+          <h2>고객님이 가장 많이<br>물어보시는 것.</h2>
+        </div>
+        <p class="sec-sub">
+          간병보험 청구에서 헷갈리는 부분만 골라 짧게 정리했습니다.
+          보험사·상품·가입 시기에 따라 달라질 수 있으니 <b>증권과 함께</b> 확인해 주세요.
+        </p>
+      </div>
+
+      <p class="faq-hint"><i aria-hidden="true"></i>질문을 누르면 답변이 펼쳐집니다.</p>
+
+      <div class="faq-list">
+
+        <article class="qa">
+          <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+            <span class="mk">Q1</span>
+            <span class="qt">효효간병은 어떤 순서로 이용하나요?</span>
+            <span class="tg" aria-hidden="true"></span>
+          </button></h3>
+          <div class="a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+            <div class="a-in">
+              <span class="mk">A</span>
+              <div class="tx">
+                <b>1. 입원 전 간병인 등록</b>을 먼저 신청하시고, <b>3. 퇴원 접수</b>로 서류를 보내주시면 발급 서류를 발송해 드립니다.
+                병원·호실은 <b>2. 내 접수 확인 · 병실 수정</b>에서 고칠 수 있고, 간병인 등록 시 입력한 정보와 퇴원 접수 정보가 같아야 자동 발송됩니다.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+            <span class="mk">Q2</span>
+            <span class="qt">나의 간병보험이 '시간 기준'인지 '금액 기준'인지 어떻게 알 수 있나요?</span>
+            <span class="tg" aria-hidden="true"></span>
+          </button></h3>
+          <div class="a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+            <div class="a-in">
+              <span class="mk">A</span>
+              <div class="tx">
+                담보명 괄호에 <span class="tm">8시간 이상</span>이 적혀 있으면 <b>시간 기준</b>, 설명 줄에 <b>1일당 8만~10만원 미만 시 50%</b> 같은 금액 기준이 있으면 <b>금액 기준</b>입니다.
+                담보명 괄호와 설명 줄을 꼭 함께 확인해 보세요.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+            <span class="mk">Q3</span>
+            <span class="qt">담보 이름만 봐서는 조건이 없어 보이는데요?</span>
+            <span class="tg" aria-hidden="true"></span>
+          </button></h3>
+          <div class="a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+            <div class="a-in">
+              <span class="mk">A</span>
+              <div class="tx">
+                이름에 조건이 없어도 설명 줄이나 약관에 시간·금액 기준이 숨어 있는 경우가 많습니다.
+                <span class="tm">간병인지원일당</span>은 가족간병 대상이 아니니 약관이나 증권을 꼭 확인해 보세요.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+            <span class="mk">Q4</span>
+            <span class="qt">하루는 어떻게 인정되나요?</span>
+            <span class="tg" aria-hidden="true"></span>
+          </button></h3>
+          <div class="a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+            <div class="a-in">
+              <span class="mk">A</span>
+              <div class="tx">
+                시간 기준은 하루 8시간(일부 6시간) 이상, 금액 기준은 하루 평균 8만~10만원(상품별 기준 상이) 이상 이체해야 전액 인정됩니다.
+                기준에 못 미치면 일당이 줄거나 제외될 수 있습니다.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+            <span class="mk">Q5</span>
+            <span class="qt">금액 기준의 '하루 평균'은 어떻게 계산하나요?</span>
+            <span class="tg" aria-hidden="true"></span>
+          </button></h3>
+          <div class="a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+            <div class="a-in">
+              <span class="mk">A</span>
+              <div class="tx">
+                연속으로 간병한 기간의 총 이체 금액을 사용일수로 나누어 계산합니다.
+                중간에 간병하지 않은 날이 끼면 기간이 나뉘니 주의하세요.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+            <span class="mk">Q6</span>
+            <span class="qt">가족이 간병해도 청구되나요?</span>
+            <span class="tg" aria-hidden="true"></span>
+          </button></h3>
+          <div class="a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+            <div class="a-in">
+              <span class="mk">A</span>
+              <div class="tx">
+                네, 다만 간병업체를 통한 사전 등록과 계좌이체 기록이 있어야 청구되는 경우가 많습니다.
+                간병비는 간병인 계좌로 직접 계좌이체하시고, 이체 확인증을 꼭 챙겨 두세요.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
+            <span class="mk">Q7</span>
+            <span class="qt">간병일지에는 무엇을 적어야 하나요?</span>
+            <span class="tg" aria-hidden="true"></span>
+          </button></h3>
+          <div class="a" id="faq-a7" role="region" aria-labelledby="faq-q7">
+            <div class="a-in">
+              <span class="mk">A</span>
+              <div class="tx">
+                간병한 사람, 시작·종료 시각, 자리 비운 시간, 실제 한 일, 하루 총 간병시간을 당일에 적어 주세요.
+                <b>삼성생명은 간병일지 양식이 다르니, 삼성생명 가입자분은 일반 양식 대신 삼성생명 전용 일지로 작성하셔야 합니다.</b>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">
+            <span class="mk">Q8</span>
+            <span class="qt">보험사는 간병일지를 무엇과 대조하며, 기록이 어긋나면 어떻게 되나요?</span>
+            <span class="tg" aria-hidden="true"></span>
+          </button></h3>
+          <div class="a" id="faq-a8" role="region" aria-labelledby="faq-q8">
+            <div class="a-in">
+              <span class="mk">A</span>
+              <div class="tx">
+                병원 간호기록, 입퇴원 기록, 계좌이체 내역, 간병 사용확인서를 함께 대조합니다.
+                실제 사실과 다르거나 외출·외박이 겹친 날을 적으면 지급이 보류되거나 거절될 수 있으니 날짜와 사람, 이체 내역을 꼭 맞춰 주세요.
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="faq-note">
+        보장 여부와 지급 기준은 <b>보험사·상품·가입 시기(약관 차수)</b>에 따라 다릅니다. 청구 전에 해당 보험사 고객센터나 약관으로 확인해 주세요.
+        효효간병은 서류를 발급하는 업체이며, 보험금 지급 여부는 보험사 심사에 따릅니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- BAND -->
+  <section class="band">
+    <div class="wrap band-in">
+      <div>
+        <div class="t1">중요 안내</div>
+        <div class="t2">입원 전에 등록하는 게<br>가장 중요합니다.</div>
+        <p class="t3">간병인 등록 시 입력한 정보와 퇴원 접수 정보가 같으면, 정산 서류가 자동으로 발송됩니다. 폼이 어려우시면 카카오톡·문자로 접수해 주세요.</p>
+      </div>
+      <div class="right">
+        <a class="tel" href="tel:01084772264">010-8477-2264<small>전화 · 문자 24시간 접수</small></a>
+        <div class="links">
+          <a class="k" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널 →</a>
+          <a class="k" href="https://m.place.naver.com/place/3825599777/home" target="_blank" rel="noopener">네이버 플레이스 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap ft-in">
+      <div>
+        <div class="ft-brand">효효간병</div>
+        <div class="ft-info">
+          대표 <b>권효정</b><span class="reg"><span class="sep">·</span>유료직업소개 <b>제 2026-5670566-14-5-00013 호</b></span><br>
+          팩스 <b>0504-499-1503</b><br>
+          이메일 <b>ekek3458@gmail.com</b>
+        </div>
+        <div class="ft-copy">© 2026 효효간병. All rights reserved.</div>
+      </div>
+      <div class="ft-right">
+        <div class="tik"><i></i><i></i><i></i></div>
+        <div class="ft-links">
+          <a href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널</a>
+          <span class="bar">|</span>
+          <a href="https://m.place.naver.com/place/3825599777/home" target="_blank" rel="noopener">네이버 플레이스</a>
+        </div>
+        가족간병 서류 발급 · 전국 비대면 접수<br>
+        입원 전 등록, 퇴원 후 서류까지 한 번에.
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var items = document.querySelectorAll('.qa');
+
+  function openPanel(panel){
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+    var done = function(e){
+      if(e.propertyName !== 'max-height') return;
+      if(panel.parentNode.classList.contains('open')) panel.style.maxHeight = 'none';
+      panel.removeEventListener('transitionend', done);
+    };
+    panel.addEventListener('transitionend', done);
+  }
+
+  function closePanel(panel){
+    if(panel.style.maxHeight === 'none' || panel.style.maxHeight === ''){
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      void panel.offsetHeight;
+    }
+    panel.style.maxHeight = '0px';
+  }
+
+  Array.prototype.forEach.call(items, function(item){
+    var btn = item.querySelector('.qbtn');
+    var panel = item.querySelector('.a');
+    if(!btn || !panel) return;
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if(isOpen){ openPanel(panel); } else { closePanel(panel); }
+    });
+  });
+
+  // 화면 폭이 바뀌면 펼쳐진 답변 높이를 다시 계산
+  var t;
+  window.addEventListener('resize', function(){
+    clearTimeout(t);
+    t = setTimeout(function(){
+      Array.prototype.forEach.call(items, function(item){
+        var panel = item.querySelector('.a');
+        if(item.classList.contains('open') && panel) panel.style.maxHeight = 'none';
+      });
+    }, 150);
+  });
+})();
+</script>
+</body>
+</html>
