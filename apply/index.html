@@ -43,15 +43,16 @@
 
   /* ---------- bottom nav ---------- */
   /* 2026-12-06 — 퇴원 접수 탭 추가로 5칸 (관리자만 조금 작게) */
-  .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr 1fr .72fr;padding-bottom:env(safe-area-inset-bottom)}
-  .bottomnav button,.bottomnav a{background:none;border:0;padding:8px 1px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#8A93A0;white-space:nowrap;letter-spacing:-.02em}
-  .bottomnav button svg,.bottomnav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:square;stroke-linejoin:miter}
-  .bottomnav button.on,.bottomnav a.on{color:var(--blue)}
-  .bottomnav button.on svg,.bottomnav a.on svg{stroke:var(--blue)}
-  .bottomnav button.on::before,.bottomnav a.on::before{content:"";position:absolute;top:0;width:34px;height:3px;background:var(--blue)}
+  /* 2026-12-07 — 상단 전환 바 제거, 하단 5탭을 크게 강조 (높이·아이콘·글씨 확대) */
+  .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:2px solid #DCE3EC;display:grid;grid-template-columns:1fr 1fr 1fr 1fr .72fr;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(16,42,77,.09)}
+  .bottomnav button,.bottomnav a{background:none;border:0;padding:11px 1px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:700;color:#374151;white-space:nowrap;letter-spacing:-.03em;transition:background .15s,color .15s}
+  .bottomnav button svg,.bottomnav a svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:square;stroke-linejoin:miter;transition:stroke .15s}
+  .bottomnav button.on,.bottomnav a.on{color:#fff;background:var(--blue);font-weight:800}
+  .bottomnav button.on svg,.bottomnav a.on svg{stroke:#fff;stroke-width:2.4}
+  .bottomnav button.on::before,.bottomnav a.on::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--yellow)}
   .bottomnav button,.bottomnav a{position:relative}
-  .bottomnav .tab-admin{font-size:10px;color:#A6AEB9}
-  .bottomnav .tab-admin svg{width:19px;height:19px;stroke-width:1.8}
+  .bottomnav .tab-admin{font-size:10.5px;color:#5A6472}
+  .bottomnav .tab-admin svg{width:21px;height:21px;stroke-width:1.9}
 
   /* ---------- hero ---------- */
   .hero{padding:26px 0 4px}
@@ -357,7 +358,7 @@
   .status-set button{height:42px;padding:0 14px;border:1px solid #D7DCE3;background:#fff;font-size:13.5px;font-weight:700}
   .status-set button.on{border-color:var(--blue);background:var(--blue-pale);color:var(--blue-deep);box-shadow:inset 0 0 0 1px var(--blue)}
 
-  .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(12px);background:#0A0A0B;color:#fff;font-size:13.5px;font-weight:700;padding:12px 18px;z-index:80;opacity:0;pointer-events:none;transition:.22s;max-width:88vw;text-align:center}
+  .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(12px);background:#0A0A0B;color:#fff;font-size:13.5px;font-weight:700;padding:12px 18px;z-index:80;opacity:0;pointer-events:none;transition:.22s;max-width:88vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   @media(min-width:800px){
@@ -376,10 +377,10 @@
     .card{padding:18px 16px}
     .sec-desc{padding-left:0}
   }
-  @media(max-width:799px){body{padding-bottom:78px}}
+  @media(max-width:799px){body{padding-bottom:96px}}
   /* Netlify 미리보기 배지가 오른쪽 아래 탭을 가리지 않도록 */
   body.nlbadge .bottomnav{bottom:64px}
-  body.nlbadge{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
+  body.nlbadge{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
   body.nlbadge::after{content:"";position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;z-index:44}
 </style>
 </head>
@@ -400,6 +401,8 @@
   </div>
 </header>
 
+<!-- (2026-12-07) 모바일 상단 전환 바는 협의 후 제거 — 이동은 하단 5탭으로 통일 -->
+
 <!-- ============ 1. 신규 신청 ============ -->
 <main id="v-apply" class="view">
   <div class="wrap">
@@ -410,7 +413,7 @@
       <div class="meta">
         <span class="chip"><b>전국</b> 비대면 접수</span>
         <span class="chip"><b>퇴원 후</b> 서류 발급</span>
-        <span class="chip"><b>24시간</b> 전화·카톡</span>
+        <span class="chip"><b>24시간</b> 간병인 등록 가능</span>
       </div>
     </div>
 
@@ -613,7 +616,7 @@
       <h2>접수가 완료되었습니다</h2>
       <div class="no" id="successNo">H-00000000-000</div>
       <ul class="care-sum" id="successList"></ul>
-      <p id="successMsg">등록 확인서는 퇴원 후 서류 확인을 거쳐 발급됩니다. 아래 '내 접수 확인'에서 병원·호실을 적고, 퇴원 서류를 올려 주세요.</p>
+      <p id="successMsg">등록 확인서는 퇴원 후 서류 확인을 거쳐 발급됩니다. 병원·호실 수정은 '접수 확인'에서 하실 수 있습니다.</p>
 
       <div class="capture" id="captureCard">
         <div class="cap-hd">📸 이 화면을 캡처해 두세요 (퇴원 시 안내)</div>
@@ -645,7 +648,7 @@
       <div class="nextbox">
         <b>다음 순서</b><br>
         1. 병원·호실이 정해지면 '내 접수 확인'에서 적고 저장하시면 됩니다.<br>
-        2. 퇴원 후 입·퇴원확인서·간병비 계좌이체증을 '내 접수 확인'에서 올려 주세요.<br>
+        2. 퇴원 서류(입·퇴원확인서·간병비 계좌이체증)는 '퇴원 접수' 탭에서 올려 주세요.<br>
         3. <b>카카오톡으로 받으실 분은 아래 버튼으로 '효효간병' 채널 추가 후 대화를 먼저 걸어 주세요. 간병일지·서류 안내를 바로 보내드려요.</b>
       </div>
       <div class="actions">
@@ -672,7 +675,7 @@
     <div class="hero">
       <div class="eyebrow"><i></i><i></i>접수 확인</div>
       <h1>내 접수, 여기서<br>이어서 하세요.</h1>
-      <p>접수하실 때 적은 환자 성명과 안내문자 번호를 넣으면 진행 상태를 보고, 병원·호실을 적거나 퇴원 서류를 올리실 수 있습니다.</p>
+      <p>접수하실 때 적은 환자 성함과 연락처를 넣으면 접수 내역을 확인하고, 병원·호실을 적거나 수정하실 수 있습니다.</p>
       <div class="readmit">※ 퇴원 후 다시 입원(재입원)하실 때는 이전 기록을 수정하지 마시고 <b>'신규 신청'</b>으로 새로 등록해 주세요.</div>
     </div>
 
@@ -1349,7 +1352,7 @@ $('applyForm').addEventListener('submit', function(ev){
     $('successList').innerHTML = list.length > 1
       ? list.map(function(x){ return '<li><b>' + esc(x.caregiver) + '</b><span>' + esc(x.no) + '</span></li>'; }).join('')
       : '';
-    $('successMsg').textContent = "등록 확인서는 퇴원 후 서류 확인을 거쳐 발급됩니다. 아래 '내 접수 확인'에서 병원·호실을 적고, 퇴원 서류를 올려 주세요.";
+    $('successMsg').textContent = "등록 확인서는 퇴원 후 서류 확인을 거쳐 발급됩니다. 병원·호실 수정은 '접수 확인'에서 하실 수 있습니다.";
   });
 });
 function resetApply(){

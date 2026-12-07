@@ -195,6 +195,15 @@
   .kn-txt b{color:#fff;font-weight:800}
   .kn-txt em{font-style:normal;color:var(--yellow);font-weight:800}
   .kn-sub{display:block;margin-top:4px;color:#AEB6C1;font-weight:400}
+  .kn-sub .kn-easy{color:var(--yellow);font-weight:800}
+  .kn-sub .kn-tel{color:#fff;font-weight:800}
+  .kn-ex{
+    display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+    background:var(--yellow);color:#1A1200;
+    font-size:15px;font-weight:800;letter-spacing:-0.02em;
+    padding:11px 17px;
+  }
+  .kn-ex:hover{background:#fff}
   .kn-txt .kn-kakao{
     display:inline-block;white-space:nowrap;
     background:#FEE500;color:#191919;font-weight:800;
@@ -206,7 +215,8 @@
   .cta-row .btn{min-width:0}
   .btn-hero{padding:22px 26px;gap:7px}
   .btn-hero span{font-size:22px}
-  .btn-hero small{font-size:14px;opacity:.86}
+  .btn.primary.btn-hero small{font-size:15px;font-weight:700;color:#fff;opacity:.97;letter-spacing:-0.01em;line-height:1.4;word-break:keep-all}
+  .btn.primary.btn-hero small b{font-weight:700;white-space:nowrap}
   .btn{
     display:flex;flex-direction:column;justify-content:center;gap:4px;
     padding:18px 24px;min-width:250px;
@@ -304,8 +314,10 @@
   .subhead p b{color:var(--ink);font-weight:600}
 
   /* ---------- documents ---------- */
-  .docs{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,4vw,56px)}
+  /* 2026-12-07 — 계좌 박스 삭제로 1열 풀폭 (안쪽 목록은 읽기 좋게 폭 제한) */
+  .docs{display:grid;grid-template-columns:1fr}
   .doc-block+.doc-block{margin-top:30px;padding-top:30px;border-top:1px solid var(--line)}
+  .doc-block .doc-note{max-width:82ch}
   .doc-block h3{
     display:flex;align-items:center;gap:10px;
     font-size:17.5px;font-weight:800;letter-spacing:-0.02em;
@@ -350,6 +362,11 @@
   }
   .log .shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
   .log .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
+  /* 2026-12-07 — 미리보기 사진 없이 텍스트+버튼만 있는 컴팩트 카드 */
+  .log.compact{border-top:3px solid var(--blue)}
+  .log.compact .body{padding:22px 24px;gap:14px;justify-content:center}
+  .log.compact .file-acts{margin-top:2px}
+  .log.compact .fbtn{width:100%;justify-content:center;padding:13px 15px;font-size:15px}
   .log h3{font-size:19.5px;font-weight:800;letter-spacing:-0.03em}
   .log h3 small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:5px;letter-spacing:0}
   .log .file-acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
@@ -366,6 +383,8 @@
     margin-top:24px;font-size:14.5px;color:var(--sub);line-height:1.7;
     border-left:2px solid var(--yellow);padding-left:14px;
   }
+
+  .log-note b{font-weight:700;color:var(--ink)}
 
   /* ---------- contact ---------- */
   .contact{
@@ -570,9 +589,9 @@
     .keynote{grid-template-columns:1fr;gap:10px}
     .cta-row{grid-template-columns:1fr;margin-top:22px}
     .btn{width:100%;min-width:0;padding:15px 18px}
-    .btn-hero{padding:18px 18px;gap:5px}
+    .btn-hero{padding:20px 18px;gap:7px}
     .btn-hero span{font-size:19.5px}
-    .btn-hero small{font-size:12.5px;line-height:1.45}
+    .btn.primary.btn-hero small{font-size:15.5px;font-weight:700;color:#fff;opacity:.97;line-height:1.42;letter-spacing:-0.015em;word-break:keep-all}
     .formgrid{grid-template-columns:1fr}
     .fg{border-left:0;min-height:0;padding:26px 22px}
     .fg+.fg{border-top:1px solid var(--line)}
@@ -592,8 +611,9 @@
     .band .tel small{text-align:left}
     .band .links{width:100%;gap:8px}
     .band .links .k{flex:1 1 0;padding:13px 8px;font-size:14px;justify-content:center}
-    .doc-list li{flex-wrap:wrap}
-    .doc-list li em{flex-basis:100%;text-align:left;margin-left:50px;margin-top:0}
+    .doc-list li{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:2px;padding:11px 0;align-items:start}
+    .doc-list li span{grid-column:1;grid-row:1;min-width:0;line-height:1.5}
+    .doc-list li em{grid-column:2;grid-row:2;margin:0;text-align:left;font-size:12.5px;color:#7C8593;line-height:1.45}
     .ft-info .sep{padding:0 6px}
     .ft-info .reg,
     .ft-info .mail{display:block;margin-top:3px}
@@ -668,7 +688,7 @@
       <div class="cta-row">
         <a class="btn primary btn-hero" href="/apply">
           <span>가족간병 접수하기</span>
-          <small>간병인등록 · 퇴원접수 · 서류발급 바로가기 클릭</small>
+          <small>간병인등록 · 퇴원접수 · <b class="nw">서류발급 바로가기 클릭</b></small>
         </a>
         <a class="cta-more" href="#worklog">간병일지 양식 · 작성예시</a>
       </div>
@@ -677,7 +697,9 @@
         <div class="kn-lab"><i></i>꼭 확인해 주세요</div>
         <p class="kn-txt">
           비대면 자동 발송을 원하시면 입원 전 등록을 <em>폼으로 신청</em>해 주세요.
-          <span class="kn-sub">(폼 이용이 어려우신 분은 오른쪽 위 <span class="kn-kakao">카카오톡 채널 ↗</span> 버튼을 누르면 카톡으로 바로 접수됩니다. 문자로도 됩니다.)</span>
+          <span class="kn-sub">입원 전 <b class="kn-tel">문자 신청만</b> 해 주시면 친절하게 전화로 안내해 드립니다.</span>
+          <span class="kn-sub"><b class="kn-easy">스마트폰 사용이 서툴러도 문제없어요.</b> (폼 이용이 어려우신 분은 종이에 수기 작성 후 사진 찍어 <span class="kn-kakao">카카오톡 채널 ↗</span> 또는 문자로 보내 주세요.)</span>
+          <a class="kn-ex" href="/files/수기작성_예시.jpg" target="_blank" rel="noopener">📄 수기 작성 예시 보기 (JPG)</a>
         </p>
       </div>
 
@@ -698,7 +720,6 @@
         </div>
         <p class="sec-sub">
           입원 전 등록은 <b>1번</b>, 이미 등록하신 분은 <b>2번</b>에서 확인·수정, 퇴원 후 서류는 <b>3번</b>으로 받습니다.
-          간병일지 양식과 작성예시도 같은 자리에서 내려받으세요.
         </p>
       </div>
 
@@ -713,7 +734,7 @@
         <a class="fg" href="/apply?mode=check">
           <div class="no">02 · 확인 · 수정</div>
           <h3>2. 내 접수 확인 · 병실 수정</h3>
-          <p>이미 등록하신 분은 환자 성명과 안내문자 받은 번호로 확인하고, 병원·호실을 고치거나 퇴원 서류를 올리실 수 있습니다.</p>
+          <p>이미 등록하신 분은 환자 성명과 안내문자 받은 번호로 접수 내역을 확인하고, 병원·호실을 수정하실 수 있습니다.</p>
           <div class="go">바로가기</div>
         </a>
 
@@ -731,28 +752,24 @@
           <div class="lab"><span class="tick"><i></i><i></i><i></i></span>간병일지</div>
           <h3>간병일지 양식 · 작성예시</h3>
         </div>
-        <p><b>PDF로 인쇄</b>하거나 <b>이미지로 바로 확인</b>하세요. 간병인이 매일 직접 작성해 보험사에 제출합니다.</p>
+        <p><b>JPG로 내려받아</b> 바로 확인하거나 저장하세요.</p>
       </div>
 
       <div class="log-grid">
-        <article class="log">
-          <div class="shot"><img src="files/일지_미리보기_양식.jpg" alt="효효간병 간병인 근무일지 양식 미리보기"></div>
+        <article class="log compact">
           <div class="body">
-            <h3>간병일지 양식<small>빈 양식 · 최대 15일 기록</small></h3>
+            <h3>1 간병일지 양식<small>빈 양식 · 최대 15일 기록</small></h3>
             <div class="file-acts">
-              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_양식.pdf" download><i>PDF</i>양식 다운로드</a>
-              <a class="fbtn jpg" href="files/효효간병_간병인_근무일지_양식.jpg" target="_blank" rel="noopener"><i>JPG</i>양식 이미지 열기</a>
+              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_양식.jpg" download="효효간병_간병인_근무일지_양식.jpg">JPG 다운로드</a>
             </div>
           </div>
         </article>
 
-        <article class="log">
-          <div class="shot"><img src="files/일지_미리보기_작성예시.jpg" alt="효효간병 간병인 근무일지 작성예시 미리보기"></div>
+        <article class="log compact">
           <div class="body">
-            <h3>간병일지 작성예시<small>작성 방법 · 시간 계산 예시</small></h3>
+            <h3>2 간병일지 작성예시<small>작성 방법 · 시간 계산 예시</small></h3>
             <div class="file-acts">
-              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_작성예시.pdf" download><i>PDF</i>작성예시 보기</a>
-              <a class="fbtn jpg" href="files/효효간병_간병인_근무일지_작성예시.jpg" target="_blank" rel="noopener"><i>JPG</i>예시 이미지 열기</a>
+              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_작성예시.jpg" target="_blank" rel="noopener">JPG 열기</a>
             </div>
           </div>
         </article>
@@ -760,7 +777,8 @@
 
       <p class="log-note">
         간병일지는 보험사 청구 때 고객님이 직접 제출하는 서류입니다. 효효간병은 양식과 작성예시만 제공하며,
-        작성 내용은 실제 간병한 시간과 업무를 기준으로 기재해 주세요.
+        작성 내용은 실제 간병한 시간과 업무를 기준으로 기재해 주세요.<br>
+        <b>프린터가 없으시면 카톡·문자(010-8477-2264)로 병원 팩스 번호를 알려 주세요. 바로 팩스로 보내드립니다.</b>
       </p>
 
       <div class="contact">
@@ -796,7 +814,7 @@
               <li><span>02</span>간병비 계좌이체증 (은행·앱)</li>
             </ul>
             <p class="doc-note">
-              퇴원 후 <b>카카오톡 · 문자 · 이메일</b> 또는 <b>서류 신청 폼</b>으로 보내 주세요.
+              퇴원 후 <b>카카오톡 · 문자</b> 또는 <b>퇴원 접수</b>로 보내 주세요.
               퇴원일로부터 <b>2주 안에</b> 접수해 주세요.
             </p>
           </div>
@@ -804,12 +822,13 @@
           <div class="doc-block issue">
             <h3><i></i>② 효효간병이 발급해 드리는 서류</h3>
             <ul class="doc-list">
-              <li><span>01</span>간병인등록확인서<em>등록 기간 확인</em></li>
-              <li><span>02</span>이용영수증<em>간병비 · 일수 기준</em></li>
-              <li><span>03</span>사업자등록증<em>발급 업체 확인용</em></li>
+              <li><span>01</span>간병인 회원가입 확인서<em>등록 기간 확인</em></li>
+              <li><span>02</span>영수증<em>간병비 · 일수 기준</em></li>
+              <li><span>03</span>간병인 사용 확인서<em>간병 사실 확인</em></li>
+              <li><span>04</span>사업자등록증<em>발급 업체 확인용</em></li>
             </ul>
             <p class="doc-note">
-              접수 후 <b>이메일로 3종을 한 번에</b> 보내 드립니다.
+              접수 후 <b>이메일로 4종을 한 번에</b> 보내 드립니다.
               간병인 등록 시 입력한 정보와 퇴원 접수 정보가 같으면 별도 확인 없이 자동으로 발송됩니다.
             </p>
           </div>
@@ -817,7 +836,7 @@
           <div class="doc-block insurer">
             <h3><i></i>③ 퇴원 후 함께 챙기실 서류 (보험사 확인용)</h3>
             <ul class="doc-list">
-              <li><span>01</span>효효간병 발급서류<em>당사 발급 3종</em></li>
+              <li><span>01</span>효효간병 발급서류<em>당사 발급 4종</em></li>
               <li><span>02</span>입·퇴원확인서 · 간병비 계좌이체증<em>보내주신 서류</em></li>
               <li><span>03</span>영수증 · 세부내역 · 소견서 등<em>보험사 확인</em></li>
               <li><span>04</span>간병일지<em>간병인 직접 작성</em></li>
@@ -825,18 +844,6 @@
             <p class="doc-note">보험사마다 요구 서류가 다르니 청구 전에 한 번 확인해 주세요.</p>
           </div>
         </div>
-
-        <aside class="account">
-          <div class="lab">서류 발급 수수료</div>
-          <div class="fee"><b>접수 시 안내</b><em>간병 일수에 따라 안내드립니다</em></div>
-          <hr>
-          <div class="lab">서류 수수료 전용 계좌</div>
-          <div class="bank">카카오뱅크</div>
-          <div class="num">3333-38-9753961</div>
-          <div class="who">예금주 <b>권효정(효효간병)</b></div>
-          <hr>
-          <p>입금 후 서류를 접수해 주시면 순서대로 발급이 진행됩니다.</p>
-        </aside>
       </div>
     </div>
   </section>
