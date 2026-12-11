@@ -367,16 +367,27 @@
   /* 2026-12-11 — 설계사·병원 전달용 홍보지 다운로드 칸 (FAQ 아래·중요 안내 위) */
   .flyer{background:var(--blue-pale);border-top:1px solid var(--line);padding:clamp(28px,3.6vw,44px) 0}
   .flyer-card{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:18px 32px;flex-wrap:wrap;
     background:#fff;border:1px solid var(--line);
-    padding:22px 26px;
+    padding:24px 26px 20px;
   }
-  .flyer-card .fc-txt{min-width:0;flex:1 1 320px}
   .flyer-card h3{font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.35}
   .flyer-card h3 small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:5px;letter-spacing:0;line-height:1.55}
-  .flyer-card .fc-acts{display:flex;flex-wrap:wrap;gap:9px;flex:none}
-  .flyer-card .fbtn{white-space:nowrap}
+  .flyer-card .fc-head{padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .flyer-card .fc-row{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px 24px;flex-wrap:wrap;
+    padding:14px 0;border-bottom:1px dashed var(--line);
+  }
+  .flyer-card .fc-row:last-of-type{border-bottom:0;padding-bottom:0}
+  .flyer-card .fc-lab{min-width:0;flex:1 1 250px;display:flex;flex-direction:column;gap:2px}
+  .flyer-card .fc-lab b{font-size:15px;font-weight:800;letter-spacing:-0.02em;line-height:1.35}
+  .flyer-card .fc-lab span{font-size:13px;color:var(--sub);line-height:1.5;letter-spacing:0}
+  .flyer-card .fc-acts{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+  .flyer-card .fbtn{white-space:nowrap;padding:10px 14px;font-size:14px}
+  .flyer-card .fbtn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .flyer-card .fbtn.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+  .flyer-card .fbtn.line:hover{background:var(--ink);color:#fff}
+  .flyer-card .fc-note{margin-top:12px;font-size:12.5px;color:var(--sub);letter-spacing:0;line-height:1.55}
 
   /* 2026-12-11 — 카카오톡 1:1 상담 배너 (기존 contact 대체) */
   .kakao-band{
@@ -585,10 +596,15 @@
     .cta-more{margin-left:0;align-self:flex-start;margin-top:4px}
     .log-grid{grid-template-columns:1fr}
     .flyer{padding:24px 0}
-    .flyer-card{padding:20px 18px}
+    .flyer-card{padding:20px 18px 16px}
     .flyer-card h3{font-size:18px}
-    .flyer-card .fc-acts{width:100%;display:grid;grid-template-columns:1fr;gap:8px}
-    .flyer-card .fbtn{width:100%;justify-content:center;padding:13px 15px;font-size:15px}
+    .flyer-card .fc-row{flex-direction:column;align-items:stretch;gap:9px;padding:13px 0}
+    .flyer-card .fc-lab{flex:none}
+    .flyer-card .fc-lab b{font-size:14.5px}
+    .flyer-card .fc-lab span{font-size:12.5px}
+    .flyer-card .fc-acts{width:100%;display:grid;grid-template-columns:1fr;gap:7px}
+    .flyer-card .fbtn{width:100%;justify-content:center;padding:12px 14px;font-size:14.5px}
+    .flyer-card .fc-note{margin-top:11px;font-size:12px}
     .log .file-acts.two{grid-template-columns:1fr;gap:8px}
     .log .file-acts.two .fbtn{padding:14px 15px;font-size:15.5px}
     .kakao-band{flex-direction:column;align-items:stretch;gap:16px}
@@ -960,13 +976,44 @@
   <section class="flyer" id="flyer">
     <div class="wrap">
       <div class="flyer-card">
-        <div class="fc-txt">
-          <h3>설계사 · 병원 전달용 홍보지<small>보호자·고객님께 바로 전달하실 수 있는 안내 이미지입니다.</small></h3>
+        <div class="fc-head">
+          <h3>설계사 · 병원 전달용 홍보지<small>보호자·고객님께 바로 전달하거나 인쇄해서 쓰실 수 있는 안내지입니다.</small></h3>
         </div>
-        <div class="fc-acts">
-          <a class="fbtn pdf" href="/files/효효간병_홍보지_전달용.jpg" download="효효간병_홍보지_전달용.jpg">홍보지 다운로드 (JPG)</a>
-          <a class="fbtn jpg" href="/files/효효간병_홍보지_전달용.jpg" target="_blank" rel="noopener">미리보기 (새 창)</a>
+
+        <div class="fc-row">
+          <div class="fc-lab">
+            <b>카톡·문자 전달용</b>
+            <span>보호자·고객님께 바로 보내실 때</span>
+          </div>
+          <div class="fc-acts">
+            <a class="fbtn primary" href="/files/효효간병_홍보지_전달용.jpg" download="효효간병_홍보지_전달용.jpg">홍보지 다운로드 (JPG)</a>
+            <a class="fbtn line" href="/files/효효간병_홍보지_전달용.jpg" target="_blank" rel="noopener">미리보기</a>
+          </div>
         </div>
+
+        <div class="fc-row">
+          <div class="fc-lab">
+            <b>A5 반절 인쇄용 · 컬러</b>
+            <span>148×210mm · 1장에 2장 인쇄 후 반 잘라 사용</span>
+          </div>
+          <div class="fc-acts">
+            <a class="fbtn line" href="/files/효효간병_홍보지_A5_컬러.jpg" download="효효간병_홍보지_A5_컬러.jpg">A5 단면 (JPG)</a>
+            <a class="fbtn primary" href="/files/효효간병_홍보지_A5_컬러_2분할_A4인쇄용.pdf" download="효효간병_홍보지_A5_컬러_2분할_A4인쇄용.pdf">A4 2분할 인쇄 (PDF)</a>
+          </div>
+        </div>
+
+        <div class="fc-row">
+          <div class="fc-lab">
+            <b>A5 반절 인쇄용 · 흑백</b>
+            <span>복사기·레이저 인쇄 절약용</span>
+          </div>
+          <div class="fc-acts">
+            <a class="fbtn line" href="/files/효효간병_홍보지_A5_흑백.jpg" download="효효간병_홍보지_A5_흑백.jpg">A5 단면 (JPG)</a>
+            <a class="fbtn primary" href="/files/효효간병_홍보지_A5_흑백_2분할_A4인쇄용.pdf" download="효효간병_홍보지_A5_흑백_2분할_A4인쇄용.pdf">A4 2분할 인쇄 (PDF)</a>
+          </div>
+        </div>
+
+        <p class="fc-note">인쇄하실 때는 용지 크기 A4, 배율 ‘실제 크기 100%’로 설정해 주세요.</p>
       </div>
     </div>
   </section>
