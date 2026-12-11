@@ -173,12 +173,12 @@
     background:var(--ink);color:#fff;
     padding:clamp(22px,2.6vw,30px) clamp(22px,2.8vw,34px);
     display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.4vw,34px);
-    align-items:center;
+    align-items:start;
   }
   .kn-lab{
     display:inline-flex;align-items:center;gap:10px;
     font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--yellow);
-    white-space:nowrap;
+    white-space:nowrap;padding-top:6px;
   }
   .kn-lab i{width:7px;height:7px;background:var(--yellow);display:block;flex:none}
   .kn-txt{
@@ -204,7 +204,7 @@
   }
   .nw{white-space:nowrap}
 
-  .cta-row{display:grid;grid-template-columns:minmax(0,560px);gap:12px;margin-top:clamp(26px,3vw,34px)}
+  .cta-row{display:grid;grid-template-columns:minmax(0,640px);gap:12px;margin-top:clamp(26px,3vw,34px)}
   .cta-row .btn{min-width:0}
   .btn{
     display:flex;flex-direction:column;justify-content:center;gap:4px;
@@ -237,22 +237,23 @@
   .btn.sub:hover{background:var(--blue);border-color:var(--blue);color:#fff}
   .btn.sub:hover small{color:rgba(255,255,255,.85)}
 
-  /* 2026-12-11 — 히어로 버튼 가운데 정렬 · 화살표 확대 */
+  /* 2026-12-11 — 히어로 버튼 가운데 정렬 · 화살표 확대 · 버튼 크기 업 */
   .btn-hero{
-    padding:22px 26px;gap:7px;
+    padding:28px 30px;gap:10px;
     text-align:center;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(45,123,223,.22);
   }
   .btn-hero span{
     width:100%;display:inline-flex;align-items:center;justify-content:center;
-    gap:10px;font-size:22px;
+    gap:12px;font-size:27px;letter-spacing:-0.03em;
   }
   .btn-hero span::after{
-    content:"→";margin-left:7px;
-    font-size:26px;font-weight:800;line-height:1;
+    content:"→";margin-left:8px;
+    font-size:32px;font-weight:800;line-height:1;
   }
   .btn.primary.btn-hero small{
     width:100%;text-align:center;
-    font-size:17px;font-weight:800;color:#fff;opacity:1;letter-spacing:-0.015em;line-height:1.4;white-space:nowrap;word-break:keep-all;
+    font-size:20px;font-weight:800;color:#fff;opacity:1;letter-spacing:-0.02em;line-height:1.4;white-space:nowrap;word-break:keep-all;
   }
   .btn.primary.btn-hero small b{font-weight:800;white-space:nowrap}
 
@@ -301,6 +302,13 @@
   .doc-note{margin-top:16px;font-size:14.5px;color:var(--sub);line-height:1.65}
   .doc-note b{color:var(--ink);font-weight:600}
 
+  /* 2026-12-11 — 01 서류 안내: 줄·항목 행·단계 블록 간격 축소 */
+  #docs .doc-block+.doc-block{margin-top:20px;padding-top:20px}
+  #docs .doc-block h3{font-size:17px}
+  #docs .doc-list{margin-top:8px}
+  #docs .doc-list li{padding:7px 0;line-height:1.5}
+  #docs .doc-note{margin-top:10px;line-height:1.55}
+
   .account{background:var(--cream);border-top:3px solid var(--ink);padding:clamp(24px,3vw,32px);align-self:start}
   .account .lab{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--blue-deep)}
   .account .fee{margin-top:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -318,6 +326,10 @@
 
   /* ---------- worklog ---------- */
   .log-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,28px)}
+  /* 2026-12-11 — 간병일지 양식·작성예시를 카드 1개로 통합 */
+  .log-grid.single{grid-template-columns:1fr}
+  .log .file-acts.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .log .file-acts.two .fbtn{justify-content:center;text-align:center;padding:15px 16px;font-size:16px;line-height:1.3}
   .log{
     display:flex;flex-direction:column;
     border:1px solid var(--line);
@@ -388,7 +400,7 @@
     letter-spacing:-0.035em;line-height:1.22;
   }
   .band .t3{margin-top:10px;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.88);max-width:44ch}
-  .band .right{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .band .right{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
   .band .links{display:flex;gap:10px;flex-wrap:wrap}
   .band .tel{font-size:clamp(26px,3.2vw,36px);font-weight:800;letter-spacing:-0.03em}
   .band .tel small{display:block;font-size:13px;font-weight:400;letter-spacing:.02em;opacity:.78;text-align:right;margin-top:2px}
@@ -415,8 +427,10 @@
   .ft-right .tik i:nth-child(3){width:7px;background:var(--orange)}
   .ft-info .reg,
   .ft-info .mail{display:inline}
+  .ft-info .hp{color:var(--blue-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .ft-info .hp:hover{color:var(--ink)}
   .ft-links{
-    display:flex;gap:12px;justify-content:flex-end;align-items:center;
+    display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:flex-end;align-items:center;
     font-size:14.5px;font-weight:600;color:var(--blue-deep);margin-bottom:12px;
   }
   .ft-links .bar{color:#C9CED6;font-weight:400}
@@ -547,21 +561,25 @@
     .keynote{grid-template-columns:1fr;gap:10px}
     .cta-row{grid-template-columns:1fr;margin-top:22px}
     .btn{width:100%;min-width:0;padding:15px 18px}
-    .btn-hero{padding:20px 18px;gap:8px}
-    .btn-hero span{font-size:19.5px}
-    .btn.primary.btn-hero small{font-size:18px;font-weight:800;color:#fff;opacity:1;line-height:1.4;letter-spacing:-0.02em;white-space:nowrap;word-break:keep-all}
+    .btn-hero{padding:24px 16px;gap:9px}
+    .btn-hero span{font-size:23px}
+    .btn-hero span::after{font-size:27px;margin-left:6px}
+    .btn.primary.btn-hero small{font-size:19px;font-weight:800;color:#fff;opacity:1;line-height:1.4;letter-spacing:-0.025em;white-space:nowrap;word-break:keep-all}
     .micro-row{flex-direction:column;align-items:stretch;gap:14px;margin-top:20px}
     .micro{flex:none;font-size:14.5px}
     .micro-kakao{justify-content:center;width:100%}
     .cta-more{margin-left:0;align-self:flex-start;margin-top:4px}
     .log-grid{grid-template-columns:1fr}
+    .log .file-acts.two{grid-template-columns:1fr;gap:8px}
+    .log .file-acts.two .fbtn{padding:14px 15px;font-size:15.5px}
     .kakao-band{flex-direction:column;align-items:stretch;gap:16px}
     .kb-btn{width:100%;padding:15px 18px;font-size:16px}
     .band-in{flex-direction:column;align-items:flex-start}
-    .band .right{gap:16px;width:100%}
+    .band .right{gap:16px;width:100%;align-items:flex-start}
     .band .tel small{text-align:left}
-    .band .links{width:100%;gap:8px}
-    .band .links .k{flex:1 1 0;padding:13px 8px;font-size:14px;justify-content:center}
+    .band .links{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .band .links .k{padding:13px 8px;font-size:13.5px;justify-content:center;white-space:nowrap}
+    .band .links .k.wide{grid-column:1/-1}
     .doc-list li{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:2px;padding:11px 0;align-items:start}
     .doc-list li span{grid-column:1;grid-row:1;min-width:0;line-height:1.5}
     .doc-list li em{grid-column:2;grid-row:2;margin:0;text-align:left;font-size:12.5px;color:#7C8593;line-height:1.45}
@@ -639,22 +657,20 @@
           <span>가족간병 접수하기</span>
           <small>여기 클릭해서 바로 접수하기</small>
         </a>
-        <a class="cta-more" href="#worklog">간병일지 양식 · 작성예시</a>
       </div>
 
       <div class="keynote">
-        <div class="kn-lab"><i></i>꼭 확인해 주세요</div>
+        <div class="kn-lab"><i></i>온라인 접수가 어려우신 분</div>
         <p class="kn-txt">
-          비대면 자동 발송을 원하시면 입원 전 등록을 <em>폼으로 신청</em>해 주세요.
-          <span class="kn-sub">입원 전 <b class="kn-tel">문자 신청만</b> 해 주시면 친절하게 전화로 안내해 드립니다.</span>
-          <span class="kn-sub"><b class="kn-easy">스마트폰 사용이 서툴러도 문제없어요.</b> (폼 이용이 어려우신 분은 종이에 수기 작성 후 사진 찍어 <span class="kn-kakao">카카오톡 채널 ↗</span> 또는 문자로 보내 주세요.)</span>
+          입원 전 <b class="kn-tel">문자 신청만</b> 해 주시면 친절하게 전화로 안내해 드립니다.
+          <span class="kn-sub"><b class="kn-easy">스마트폰 사용이 서툴러도 문제없어요.</b> 종이에 수기 작성 후 사진 찍어 <span class="kn-kakao">카카오톡 채널 ↗</span> 또는 문자로 보내 주세요.</span>
           <a class="kn-ex" href="/files/수기작성_예시.jpg" target="_blank" rel="noopener">📄 수기 작성 예시 보기 (JPG)</a>
         </p>
       </div>
 
       <div class="micro-row">
         <p class="micro">
-          실제 간병비는 간병인 계좌로 직접 이체되고, 효효간병은 서류 발급 수수료만 받습니다.
+          실제 간병비는 간병인 계좌로 직접 이체하시고, 효효간병은 서류 발급 수수료만 받습니다.
           보내주신 <b>입·퇴원확인서</b>와 <b>간병비 계좌이체증</b>을 확인해 <em class="hl">서류 4종 세트</em>를 발급하고, 이메일로 보내 드립니다.
         </p>
         <a class="micro-kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
@@ -730,21 +746,13 @@
         <p class="sec-sub"><b>JPG로 내려받아</b> 바로 확인하거나 저장하세요.</p>
       </div>
 
-      <div class="log-grid">
+      <div class="log-grid single">
         <article class="log compact">
           <div class="body">
-            <h3>1 간병일지 양식<small>빈 양식 · 최대 15일 기록</small></h3>
-            <div class="file-acts">
-              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_양식.jpg" download="효효간병_간병인_근무일지_양식.jpg">JPG 다운로드</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="log compact">
-          <div class="body">
-            <h3>2 간병일지 작성예시<small>작성 방법 · 시간 계산 예시</small></h3>
-            <div class="file-acts">
-              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_작성예시.jpg" target="_blank" rel="noopener">JPG 열기</a>
+            <h3>간병일지 양식 · 작성예시<small>빈 양식(최대 15일 기록)과 작성 방법 · 시간 계산 예시를 JPG로 받아 보세요.</small></h3>
+            <div class="file-acts two">
+              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_양식.jpg" download="효효간병_간병인_근무일지_양식.jpg">간병일지 양식 JPG 다운로드</a>
+              <a class="fbtn jpg" href="files/효효간병_간병인_근무일지_작성예시.jpg" target="_blank" rel="noopener">간병일지 작성예시 JPG 열기</a>
             </div>
           </div>
         </article>
@@ -753,7 +761,7 @@
       <p class="log-note">
         간병일지는 보험사 청구 때 고객님이 직접 제출하는 서류입니다. 효효간병은 양식과 작성예시만 제공하며,
         작성 내용은 실제 간병한 시간과 업무를 기준으로 기재해 주세요.<br>
-        <b>프린터가 없으시면 카톡·문자(010-8477-2264)로 병원 팩스 번호를 알려 주세요. 바로 팩스로 보내드립니다.</b>
+        <b>프린터가 없으시면 카톡·문자(010-8477-2264)로 병원 팩스 번호를 알려 주세요. 팩스로 보내드립니다.</b>
       </p>
 
       <div class="kakao-band">
@@ -776,7 +784,7 @@
         </div>
         <p class="sec-sub">
           간병보험 청구에서 헷갈리는 부분만 골라 짧게 정리했습니다.
-          보험사·상품·가입 시기에 따라 달라질 수 있으니 <b>증권과 함께</b> 확인해 주세요.
+          보험사·상품·가입 시기에 따라 달라질 수 있으니 확인해 주세요.
         </p>
       </div>
 
@@ -942,6 +950,7 @@
         <div class="links">
           <a class="k" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널 →</a>
           <a class="k" href="https://m.place.naver.com/place/3825599777/home" target="_blank" rel="noopener">네이버 플레이스 →</a>
+          <a class="k wide" href="https://www.instagram.com/hyohyo3458/" target="_blank" rel="noopener">인스타그램 바로가기 →</a>
         </div>
       </div>
     </div>
@@ -952,9 +961,10 @@
       <div>
         <div class="ft-brand">효효간병</div>
         <div class="ft-info">
-          대표 <b>권효정</b><span class="reg"><span class="sep">·</span>유료직업소개 <b>제 2026-5670566-14-5-00013 호</b></span><br>
-          팩스 <b>0504-499-1503</b><br>
-          이메일 <b>ekek3458@gmail.com</b>
+          <div class="ft-line">대표 <b>권효정</b><span class="reg"><span class="sep">·</span>유료직업소개 <b>제 2026-5670566-14-5-00013 호</b></span></div>
+          <div class="ft-line">홈페이지 <a class="hp" href="https://hyohyo.co.kr">https://hyohyo.co.kr</a></div>
+          <div class="ft-line">팩스 <b>0504-499-1503</b></div>
+          <div class="ft-line">이메일 <b>ekek3458@gmail.com</b></div>
         </div>
         <div class="ft-copy">© 2026 효효간병. All rights reserved.</div>
       </div>
@@ -964,6 +974,8 @@
           <a href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널</a>
           <span class="bar">|</span>
           <a href="https://m.place.naver.com/place/3825599777/home" target="_blank" rel="noopener">네이버 플레이스</a>
+          <span class="bar">|</span>
+          <a href="https://www.instagram.com/hyohyo3458/" target="_blank" rel="noopener">인스타그램 바로가기</a>
         </div>
         가족간병 서류 발급 · 전국 비대면 접수<br>
         입원 전 등록, 퇴원 후 서류까지 한 번에.
