@@ -35,6 +35,14 @@
   .brand .dot{width:9px;height:9px;background:var(--blue);flex:none}
   .brand .dot::after{content:"";display:block;width:4px;height:4px;background:var(--yellow);margin:2px 0 0 7px}
   .badge{font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);padding:4px 8px;white-space:nowrap}
+  /* 2026-12-11 — 상단 헤더 오른쪽 카카오톡 채널 상담 버튼 (홈페이지 .btn-kakao 와 같은 톤) */
+  .top-right{display:flex;align-items:center;gap:4px;margin-left:auto;min-width:0}
+  .btn-kakao{display:inline-flex;align-items:center;gap:7px;flex:none;
+    background:var(--blue);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;
+    padding:10px 14px;white-space:nowrap}
+  .btn-kakao::before{content:"";width:6px;height:6px;background:var(--yellow);flex:none}
+  .btn-kakao:hover{background:var(--blue-deep)}
+  .btn-kakao:active{background:var(--blue-deep)}
   .tabs-desktop{display:none;align-items:center;gap:4px}
   .tabs-desktop button,.tabs-desktop a{background:none;border:0;padding:10px 16px;font-size:15px;font-weight:700;color:var(--sub);position:relative;display:inline-block}
   .tabs-desktop button.on,.tabs-desktop a.on{color:var(--ink)}
@@ -387,6 +395,17 @@
     .adm-row .c-pdf{justify-self:start}
     .sheet{top:8vh;bottom:auto;max-height:84vh;border:1px solid var(--line)}
   }
+  /* 2026-12-11 — 390px 모바일에서 로고·배지·카톡 버튼이 한 줄에 들어가도록 미세 조정 */
+  @media(max-width:430px){
+    .top-in{height:60px;gap:6px}
+    .brand{gap:7px}
+    .brand b{font-size:17.5px;letter-spacing:-0.05em}
+    .brand .dot{width:7px;height:7px}
+    .brand .dot::after{width:3px;height:3px;margin:2px 0 0 5px}
+    .badge{font-size:10px;padding:3px 5px;letter-spacing:-0.03em}
+    .btn-kakao{font-size:10.5px;gap:4px;padding:7px 8px;letter-spacing:-0.03em}
+    .btn-kakao::before{width:4px;height:4px}
+  }
   @media(max-width:799px){
     .card{padding:18px 16px}
     .sec-desc{padding-left:0}
@@ -405,12 +424,15 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/" target="_top"><i class="dot"></i><b>효효간병</b><span class="badge">정식등록 유료직업소개소</span></a>
-    <div class="tabs-desktop">
-      <button data-tab="apply" onclick="go('apply')">1. 간병인 등록</button>
-      <button data-tab="check" onclick="go('check')">2. 접수 확인</button>
-      <a class="tab-settle" href="/settle" target="_top">3. 퇴원 접수</a>
-      <button data-tab="carelog" onclick="go('carelog')">4. 간병일지</button>
-      <button data-tab="admin" onclick="go('admin')">관리자</button>
+    <div class="top-right">
+      <div class="tabs-desktop">
+        <button data-tab="apply" onclick="go('apply')">1. 간병인 등록</button>
+        <button data-tab="check" onclick="go('check')">2. 접수 확인</button>
+        <a class="tab-settle" href="/settle" target="_top">3. 퇴원 접수</a>
+        <button data-tab="carelog" onclick="go('carelog')">4. 간병일지</button>
+        <button data-tab="admin" onclick="go('admin')">관리자</button>
+      </div>
+      <a class="btn-kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널 상담</a>
     </div>
   </div>
 </header>

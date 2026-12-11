@@ -26,6 +26,18 @@
 
     /* ── 상단 ── */
     .hero{padding:26px 4px 16px}
+    /* 2026-12-11 — 상단 오른쪽 카카오톡 채널 상담 버튼 */
+    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .kakao-btn{display:inline-flex;align-items:center;gap:6px;flex:none;
+      background:#2D7BDF;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.02em;
+      padding:9px 12px;border-radius:10px;white-space:nowrap;text-decoration:none;
+      box-shadow:0 2px 6px -2px rgba(26,92,184,.4)}
+    .kakao-btn::before{content:"";width:5px;height:5px;background:#FCE287;flex:none}
+    .kakao-btn:hover,.kakao-btn:active{background:#1A5CB8}
+    @media (max-width:360px){
+      .kakao-btn{font-size:11px;padding:8px 9px;gap:5px}
+      .brand-name{font-size:18px}
+    }
     .brand{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;color:inherit;cursor:pointer}
     .brand-name{font-size:19px;font-weight:800;letter-spacing:-.02em}
     .brand-en{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--orange)}
@@ -278,7 +290,10 @@
 
 <div class="page" id="formPage">
   <header class="hero">
-    <a class="brand" href="/" target="_top"><span class="brand-name">효효간병</span><span class="brand-en">HYOHYO CARE</span></a>
+    <div class="hero-top">
+      <a class="brand" href="/" target="_top"><span class="brand-name">효효간병</span><span class="brand-en">HYOHYO CARE</span></a>
+      <a class="kakao-btn" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널 상담</a>
+    </div>
     <h1>퇴원 접수</h1>
     <p class="hero-sub">입원일·퇴원일만 고르시면 <b>간병 일수와 수수료</b>가 바로 계산됩니다.<br>입퇴원확인서와 간병비 이체증을 함께 올려 주세요.</p>
     <div class="chips">
