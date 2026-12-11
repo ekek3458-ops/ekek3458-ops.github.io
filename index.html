@@ -365,29 +365,29 @@
   .log-note b{font-weight:700;color:var(--ink)}
 
   /* 2026-12-11 — 설계사·병원 전달용 홍보지 다운로드 칸 (FAQ 아래·중요 안내 위) */
-  .flyer{background:var(--blue-pale);border-top:1px solid var(--line);padding:clamp(28px,3.6vw,44px) 0}
+  .flyer{background:var(--blue-pale);border-top:1px solid var(--line);padding:clamp(22px,2.8vw,34px) 0}
   .flyer-card{
     background:#fff;border:1px solid var(--line);
-    padding:24px 26px 20px;
+    padding:20px 24px 16px;
   }
   .flyer-card h3{font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.35}
-  .flyer-card h3 small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:5px;letter-spacing:0;line-height:1.55}
-  .flyer-card .fc-head{padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .flyer-card h3 small{display:block;font-size:13.5px;font-weight:400;color:var(--sub);margin-top:4px;letter-spacing:0;line-height:1.5}
+  .flyer-card .fc-head{padding-bottom:11px;border-bottom:1px solid var(--line)}
   .flyer-card .fc-row{
     display:flex;align-items:center;justify-content:space-between;
-    gap:10px 24px;flex-wrap:wrap;
-    padding:14px 0;border-bottom:1px dashed var(--line);
+    gap:7px 20px;flex-wrap:wrap;
+    padding:11px 0;border-bottom:1px dashed var(--line);
   }
   .flyer-card .fc-row:last-of-type{border-bottom:0;padding-bottom:0}
-  .flyer-card .fc-lab{min-width:0;flex:1 1 250px;display:flex;flex-direction:column;gap:2px}
+  .flyer-card .fc-lab{min-width:0;flex:1 1 220px;display:flex;flex-direction:column;gap:1px}
   .flyer-card .fc-lab b{font-size:15px;font-weight:800;letter-spacing:-0.02em;line-height:1.35}
-  .flyer-card .fc-lab span{font-size:13px;color:var(--sub);line-height:1.5;letter-spacing:0}
-  .flyer-card .fc-acts{display:flex;flex-wrap:wrap;gap:8px;flex:none}
-  .flyer-card .fbtn{white-space:nowrap;padding:10px 14px;font-size:14px}
+  .flyer-card .fc-lab span{font-size:12.5px;color:var(--sub);line-height:1.45;letter-spacing:0}
+  .flyer-card .fc-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:none;min-width:296px}
+  .flyer-card .fbtn{white-space:nowrap;letter-spacing:-0.02em;padding:9px 14px;font-size:13.5px;justify-content:center;text-align:center}
   .flyer-card .fbtn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
   .flyer-card .fbtn.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
   .flyer-card .fbtn.line:hover{background:var(--ink);color:#fff}
-  .flyer-card .fc-note{margin-top:12px;font-size:12.5px;color:var(--sub);letter-spacing:0;line-height:1.55}
+  .flyer-card .fc-note{margin-top:10px;font-size:12px;color:var(--sub);letter-spacing:0;line-height:1.5}
 
   /* 2026-12-11 — 카카오톡 1:1 상담 배너 (기존 contact 대체) */
   .kakao-band{
@@ -595,16 +595,18 @@
     .micro-kakao{justify-content:center;width:100%}
     .cta-more{margin-left:0;align-self:flex-start;margin-top:4px}
     .log-grid{grid-template-columns:1fr}
-    .flyer{padding:24px 0}
-    .flyer-card{padding:20px 18px 16px}
-    .flyer-card h3{font-size:18px}
-    .flyer-card .fc-row{flex-direction:column;align-items:stretch;gap:9px;padding:13px 0}
+    .flyer{padding:20px 0}
+    .flyer-card{padding:16px 15px 14px}
+    .flyer-card h3{font-size:17.5px}
+    .flyer-card h3 small{font-size:12.5px;margin-top:3px}
+    .flyer-card .fc-head{padding-bottom:9px}
+    .flyer-card .fc-row{flex-direction:column;align-items:stretch;gap:7px;padding:10px 0}
     .flyer-card .fc-lab{flex:none}
-    .flyer-card .fc-lab b{font-size:14.5px}
-    .flyer-card .fc-lab span{font-size:12.5px}
-    .flyer-card .fc-acts{width:100%;display:grid;grid-template-columns:1fr;gap:7px}
-    .flyer-card .fbtn{width:100%;justify-content:center;padding:12px 14px;font-size:14.5px}
-    .flyer-card .fc-note{margin-top:11px;font-size:12px}
+    .flyer-card .fc-lab b{font-size:14px}
+    .flyer-card .fc-lab span{font-size:12px;line-height:1.4}
+    .flyer-card .fc-acts{width:100%;min-width:0;grid-template-columns:1fr 1fr;gap:7px}
+    .flyer-card .fbtn{width:100%;padding:10px 8px;font-size:13.5px}
+    .flyer-card .fc-note{margin-top:9px;font-size:11.5px;line-height:1.45}
     .log .file-acts.two{grid-template-columns:1fr;gap:8px}
     .log .file-acts.two .fbtn{padding:14px 15px;font-size:15.5px}
     .kakao-band{flex-direction:column;align-items:stretch;gap:16px}
@@ -986,30 +988,30 @@
             <span>보호자·고객님께 바로 보내실 때</span>
           </div>
           <div class="fc-acts">
-            <a class="fbtn primary" href="/files/효효간병_홍보지_전달용.jpg" download="효효간병_홍보지_전달용.jpg">홍보지 다운로드 (JPG)</a>
+            <a class="fbtn primary" href="/files/효효간병_홍보지_전달용.jpg" download="효효간병_홍보지_전달용.jpg">다운로드 (JPG)</a>
             <a class="fbtn line" href="/files/효효간병_홍보지_전달용.jpg" target="_blank" rel="noopener">미리보기</a>
           </div>
         </div>
 
         <div class="fc-row">
           <div class="fc-lab">
-            <b>A5 반절 인쇄용 · 컬러</b>
-            <span>148×210mm · 1장에 2장 인쇄 후 반 잘라 사용</span>
+            <b>A5 반절 · 컬러</b>
+            <span>148×210mm · 2분할은 반 잘라 사용</span>
           </div>
           <div class="fc-acts">
-            <a class="fbtn line" href="/files/효효간병_홍보지_A5_컬러.jpg" download="효효간병_홍보지_A5_컬러.jpg">A5 단면 (JPG)</a>
-            <a class="fbtn primary" href="/files/효효간병_홍보지_A5_컬러_2분할_A4인쇄용.pdf" download="효효간병_홍보지_A5_컬러_2분할_A4인쇄용.pdf">A4 2분할 인쇄 (PDF)</a>
+            <a class="fbtn line" href="/files/효효간병_홍보지_A5_컬러.jpg" download="효효간병_홍보지_A5_컬러.jpg">A5 단면 JPG</a>
+            <a class="fbtn primary" href="/files/효효간병_홍보지_A5_컬러_2분할_A4인쇄용.jpg" download="효효간병_홍보지_A5_컬러_2분할_A4인쇄용.jpg">A4 2분할 JPG</a>
           </div>
         </div>
 
         <div class="fc-row">
           <div class="fc-lab">
-            <b>A5 반절 인쇄용 · 흑백</b>
+            <b>A5 반절 · 흑백</b>
             <span>복사기·레이저 인쇄 절약용</span>
           </div>
           <div class="fc-acts">
-            <a class="fbtn line" href="/files/효효간병_홍보지_A5_흑백.jpg" download="효효간병_홍보지_A5_흑백.jpg">A5 단면 (JPG)</a>
-            <a class="fbtn primary" href="/files/효효간병_홍보지_A5_흑백_2분할_A4인쇄용.pdf" download="효효간병_홍보지_A5_흑백_2분할_A4인쇄용.pdf">A4 2분할 인쇄 (PDF)</a>
+            <a class="fbtn line" href="/files/효효간병_홍보지_A5_흑백.jpg" download="효효간병_홍보지_A5_흑백.jpg">A5 단면 JPG</a>
+            <a class="fbtn primary" href="/files/효효간병_홍보지_A5_흑백_2분할_A4인쇄용.jpg" download="효효간병_홍보지_A5_흑백_2분할_A4인쇄용.jpg">A4 2분할 JPG</a>
           </div>
         </div>
 
