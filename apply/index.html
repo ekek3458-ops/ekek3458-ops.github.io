@@ -404,12 +404,12 @@
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#apply" onclick="go('apply');return false"><i class="dot"></i><b>효효간병</b><span class="badge">정식등록 유료직업소개소</span></a>
+    <a class="brand" href="/" target="_top"><i class="dot"></i><b>효효간병</b><span class="badge">정식등록 유료직업소개소</span></a>
     <div class="tabs-desktop">
-      <button data-tab="apply" onclick="go('apply')">신규 신청</button>
-      <button data-tab="check" onclick="go('check')">접수 확인</button>
-      <a class="tab-settle" href="/settle" target="_top">퇴원 접수</a>
-      <button data-tab="carelog" onclick="go('carelog')">간병일지</button>
+      <button data-tab="apply" onclick="go('apply')">1. 간병인 등록</button>
+      <button data-tab="check" onclick="go('check')">2. 접수 확인</button>
+      <a class="tab-settle" href="/settle" target="_top">3. 퇴원 접수</a>
+      <button data-tab="carelog" onclick="go('carelog')">4. 간병일지</button>
       <button data-tab="admin" onclick="go('admin')">관리자</button>
     </div>
   </div>
@@ -690,7 +690,7 @@
       <div class="eyebrow"><i></i><i></i>접수 확인</div>
       <h1>내 접수, 여기서<br>이어서 하세요.</h1>
       <p>접수하실 때 적은 환자 성함과 연락처를 넣으면 접수 내역을 확인하고, 병원·호실을 적거나 수정하실 수 있습니다.</p>
-      <div class="readmit">※ 퇴원 후 다시 입원(재입원)하실 때는 이전 기록을 수정하지 마시고 <b>'신규 신청'</b>으로 새로 등록해 주세요.</div>
+      <div class="readmit">※ 퇴원 후 다시 입원(재입원)하실 때는 이전 기록을 수정하지 마시고 <b>'간병인 등록'</b>으로 새로 등록해 주세요.</div>
     </div>
 
     <section class="card">
@@ -828,10 +828,10 @@
 <div class="toast" id="toast"></div>
 
 <nav class="bottomnav">
-  <button data-tab="apply" onclick="go('apply')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>신규 신청</button>
-  <button data-tab="check" onclick="go('check')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>접수 확인</button>
-  <a class="tab-settle" href="/settle" target="_top"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5"/><path d="M4 12h10M11 8l4 4-4 4"/></svg>퇴원 접수</a>
-  <button data-tab="carelog" onclick="go('carelog')"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>간병일지</button>
+  <button data-tab="apply" onclick="go('apply')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>1. 간병인 등록</button>
+  <button data-tab="check" onclick="go('check')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>2. 접수 확인</button>
+  <a class="tab-settle" href="/settle" target="_top"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5"/><path d="M4 12h10M11 8l4 4-4 4"/></svg>3. 퇴원 접수</a>
+  <button data-tab="carelog" onclick="go('carelog')"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>4. 간병일지</button>
   <button class="tab-admin" data-tab="admin" onclick="go('admin')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>관리자</button>
 </nav>
 
