@@ -140,29 +140,22 @@
   /* ---------- hero ---------- */
   .hero{padding:clamp(36px,5vw,68px) 0 clamp(48px,6vw,80px)}
   .hero-top{
-    display:flex;justify-content:space-between;align-items:baseline;
-    gap:18px;font-size:13.5px;letter-spacing:.02em;color:var(--sub);
-    padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,34px);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+    gap:12px 18px;font-size:13.5px;letter-spacing:.02em;color:var(--sub);
+    padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,32px);
   }
-  .hero-top .ht-label{font-size:13.5px;letter-spacing:.04em}
-  .hero-top .ht-main{
-    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-    color:var(--ink);font-weight:800;font-size:clamp(18px,1.9vw,24px);
-    letter-spacing:-0.03em;line-height:1.2;
-  }
-  .hero-top .ht-main u{text-decoration:none;white-space:nowrap}
-  .hero-top .ht-main .ht-sep{width:5px;height:5px;background:var(--blue);flex:none;align-self:center;margin-top:2px}
+  .hero-top .ht-label{font-size:13.5px;letter-spacing:.04em;flex:none}
   .badge{
-    display:inline-flex;align-items:flex-start;gap:11px;
+    display:inline-flex;align-items:flex-start;gap:10px;max-width:100%;
     background:#FEE500;color:#111;
-    font-size:16px;font-weight:800;letter-spacing:-0.01em;line-height:1.3;
-    padding:11px 18px;
+    font-size:18px;font-weight:800;letter-spacing:-0.01em;line-height:1.3;
+    padding:12px 20px;
   }
-  .badge i{width:8px;height:8px;background:#111;display:block;flex:none;margin-top:6px}
+  .badge i{width:9px;height:9px;background:#111;display:block;flex:none;margin-top:8px}
   .badge .bx{display:block}
-  .badge .bx em{font-style:normal;font-weight:600;font-size:15px;letter-spacing:-0.01em;margin-left:6px;color:#111}
+  .badge .bx em{font-style:normal;font-weight:600;font-size:15.5px;letter-spacing:-0.01em;margin-left:7px;color:#111}
   h1{
-    margin-top:22px;
+    margin-top:0;
     font-size:clamp(38px,5.4vw,74px);
     line-height:1.05;letter-spacing:-0.045em;font-weight:800;
   }
@@ -213,10 +206,6 @@
 
   .cta-row{display:grid;grid-template-columns:minmax(0,560px);gap:12px;margin-top:clamp(26px,3vw,34px)}
   .cta-row .btn{min-width:0}
-  .btn-hero{padding:22px 26px;gap:7px}
-  .btn-hero span{font-size:22px}
-  .btn.primary.btn-hero small{font-size:17px;font-weight:800;color:#fff;opacity:1;letter-spacing:-0.015em;line-height:1.4;white-space:nowrap;word-break:keep-all}
-  .btn.primary.btn-hero small b{font-weight:800;white-space:nowrap}
   .btn{
     display:flex;flex-direction:column;justify-content:center;gap:4px;
     padding:18px 24px;min-width:250px;
@@ -247,71 +236,48 @@
   .btn.sub span::after{font-size:14px}
   .btn.sub:hover{background:var(--blue);border-color:var(--blue);color:#fff}
   .btn.sub:hover small{color:rgba(255,255,255,.85)}
+
+  /* 2026-12-11 — 히어로 버튼 가운데 정렬 · 화살표 확대 */
+  .btn-hero{
+    padding:22px 26px;gap:7px;
+    text-align:center;align-items:center;justify-content:center;
+  }
+  .btn-hero span{
+    width:100%;display:inline-flex;align-items:center;justify-content:center;
+    gap:10px;font-size:22px;
+  }
+  .btn-hero span::after{
+    content:"→";margin-left:7px;
+    font-size:26px;font-weight:800;line-height:1;
+  }
+  .btn.primary.btn-hero small{
+    width:100%;text-align:center;
+    font-size:17px;font-weight:800;color:#fff;opacity:1;letter-spacing:-0.015em;line-height:1.4;white-space:nowrap;word-break:keep-all;
+  }
+  .btn.primary.btn-hero small b{font-weight:800;white-space:nowrap}
+
+  /* 2026-12-11 — 간병비 안내문 + 카카오톡 1:1 상담 */
+  .micro-row{
+    display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap;
+    margin-top:22px;
+  }
   .micro{
-    margin-top:20px;font-size:14.5px;color:var(--sub);line-height:1.65;
-    max-width:52ch;
+    flex:1 1 360px;margin-top:0;font-size:15px;color:var(--sub);line-height:1.7;
+    max-width:64ch;
   }
-
-  /* ---------- forms ---------- */
-  .formgrid{
-    display:grid;grid-template-columns:repeat(3,1fr);
-    border-top:2px solid var(--ink);
+  .micro b{color:var(--ink);font-weight:600}
+  .micro .hl{
+    font-style:normal;font-weight:800;color:var(--ink);
+    box-shadow:inset 0 -0.55em 0 rgba(252,226,135,.55);
   }
-  .fg{
-    display:flex;flex-direction:column;
-    padding:clamp(26px,3vw,38px);
-    border-left:1px solid var(--line);
-    transition:background .15s;
-    min-height:250px;
+  .micro-kakao{
+    flex:none;display:inline-flex;align-items:center;gap:9px;
+    background:#FEE500;color:#191919;border:1.5px solid #191919;
+    padding:12px 18px;font-size:15px;font-weight:800;letter-spacing:-0.015em;
+    white-space:nowrap;transition:background .15s;
   }
-  .fg:first-child{border-left:0}
-  .fg:hover{background:var(--cream)}
-  .fg .no{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
-  .fg h3{margin-top:12px;font-size:clamp(23px,2.5vw,30px);font-weight:800;letter-spacing:-0.035em;line-height:1.2}
-  .fg p{margin-top:10px;font-size:16px;color:var(--sub);line-height:1.62;max-width:34ch}
-  .fg .go{
-    margin-top:auto;padding-top:24px;
-    display:flex;align-items:center;gap:10px;
-    font-size:16px;font-weight:800;color:var(--blue-deep);
-  }
-  .fg .go::after{content:"→";font-weight:400;font-size:16px}
-  .fg.solid{background:var(--blue);color:#fff}
-  .fg.solid:hover{background:var(--blue-deep)}
-  .fg.solid .no{color:var(--yellow)}
-  .fg.solid p{color:rgba(255,255,255,.86)}
-  .fg.solid .go{color:#fff}
-  .fg-aux{
-    grid-column:1/-1;display:flex;align-items:center;gap:clamp(14px,2.2vw,26px);
-    padding:18px clamp(22px,3vw,38px);
-    border-top:1px solid var(--line);background:var(--blue-pale);
-    transition:background .15s;
-  }
-  .fg-aux:hover{background:#E8F2FD}
-  .fg-aux .no{flex:none;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
-  .fg-aux .txt{flex:1;min-width:0}
-  .fg-aux h3{font-size:clamp(18px,1.6vw,21px);font-weight:800;letter-spacing:-0.03em;line-height:1.3}
-  .fg-aux p{margin-top:5px;font-size:14.5px;color:var(--sub);line-height:1.55}
-  .fg-aux .go{
-    margin-top:0;padding-top:0;flex:none;
-    display:flex;align-items:center;gap:10px;
-    font-size:15px;font-weight:800;color:var(--blue-deep);
-  }
-  .fg-aux .go::after{content:"→";font-weight:400;font-size:15px}
-
-  /* ---------- subhead ---------- */
-  .subhead{
-    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
-    margin-top:clamp(40px,4.8vw,64px);padding-top:clamp(30px,3.6vw,44px);
-    border-top:1px solid var(--line);
-    margin-bottom:clamp(20px,2.4vw,28px);
-  }
-  .subhead .lab{
-    display:flex;align-items:center;gap:10px;
-    font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--blue);
-  }
-  .subhead h3{margin-top:10px;font-size:clamp(21px,2.3vw,27px);font-weight:800;letter-spacing:-0.035em;line-height:1.2}
-  .subhead p{font-size:15px;color:var(--sub);line-height:1.6;text-align:right;max-width:34ch}
-  .subhead p b{color:var(--ink);font-weight:600}
+  .micro-kakao::after{content:"→";font-weight:800}
+  .micro-kakao:hover{background:#F7DE00}
 
   /* ---------- documents ---------- */
   /* 2026-12-07 — 계좌 박스 삭제로 1열 풀폭 (안쪽 목록은 읽기 좋게 폭 제한) */
@@ -386,33 +352,29 @@
 
   .log-note b{font-weight:700;color:var(--ink)}
 
-  /* ---------- contact ---------- */
-  .contact{
-    display:grid;grid-template-columns:1fr;
-    margin-top:clamp(34px,4.4vw,54px);border-top:2px solid var(--ink);
+  /* 2026-12-11 — 카카오톡 1:1 상담 배너 (기존 contact 대체) */
+  .kakao-band{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    gap:20px 28px;
+    margin-top:clamp(34px,4.4vw,54px);
+    border-top:2px solid var(--ink);
+    padding-top:clamp(22px,2.8vw,30px);
   }
-  .contact .c{
-    display:flex;flex-direction:column;gap:8px;
-    padding:26px clamp(24px,3vw,34px) 24px 0;
-    border-left:1px solid var(--line);
+  .kb-lab{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
+  .kb-tit{
+    margin-top:8px;font-size:clamp(20px,2.3vw,26px);font-weight:800;
+    letter-spacing:-0.03em;line-height:1.25;
   }
-  .contact .c:first-child{border-left:0;padding-left:0}
-  .contact .c:last-child{padding-left:clamp(24px,3vw,34px);padding-right:0}
-  .contact .k1{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
-  .contact .big{font-size:clamp(20px,2.3vw,27px);font-weight:800;letter-spacing:-0.03em;line-height:1.25}
-  .contact .big small{display:block;font-size:14.5px;font-weight:400;color:var(--sub);letter-spacing:0;margin-top:4px}
-  .contact .c:hover .big{color:var(--blue-deep)}
-  .contact .kc{
-    display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    align-self:flex-start;margin-top:auto;
+  .kb-tit small{display:block;font-size:14.5px;font-weight:400;color:var(--sub);letter-spacing:0;margin-top:6px}
+  .kb-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;
     width:min(100%,320px);
-    background:#FEE500;color:#191919;
-    border:1.5px solid #191919;
-    padding:14px 22px;font-size:16px;font-weight:800;letter-spacing:-0.015em;
+    background:#FEE500;color:#191919;border:1.5px solid #191919;
+    padding:15px 22px;font-size:16px;font-weight:800;letter-spacing:-0.015em;
     transition:background .15s;
   }
-  .contact .kc::after{content:"→";font-weight:800;font-size:15px}
-  .contact .c:hover .kc{background:#F7DE00}
+  .kb-btn::after{content:"→";font-weight:800;font-size:15px}
+  .kb-btn:hover{background:#F7DE00}
 
   /* ---------- band ---------- */
   .band{background:var(--blue);color:#fff;padding:clamp(36px,4.8vw,58px) 0}
@@ -557,9 +519,6 @@
   /* ---------- responsive ---------- */
   @media (max-width:960px){
     .cta-row{grid-template-columns:1fr}
-    .formgrid{grid-template-columns:1fr}
-    .fg{border-left:0;min-height:0}
-    .fg+.fg{border-top:1px solid var(--line)}
     .hero-lead{grid-template-columns:1fr;gap:20px;align-items:start}
     .sec-head{grid-template-columns:1fr;gap:16px;align-items:start}
     .docs{grid-template-columns:1fr}
@@ -579,33 +538,25 @@
     .brand span{display:none}
     .hd-nav{gap:14px}
     .btn-kakao{padding:9px 13px;font-size:12.5px}
-    .hero-top{flex-direction:column;align-items:flex-start;gap:9px;font-size:13px;padding-bottom:16px}
+    .hero-top{flex-direction:column;align-items:flex-start;gap:10px;font-size:13px;padding-bottom:16px}
     .hero-top .ht-label{font-size:12.5px}
-    .hero-top .ht-main{font-size:18.5px;gap:9px;letter-spacing:-0.035em}
-    .hero-top .ht-main .ht-sep{width:4px;height:4px}
-    .badge .bx em{display:block;margin-left:0}
-    h1{font-size:clamp(33px,9vw,42px);margin-top:16px}
-    .badge{padding:9px 14px;font-size:15.5px}
+    .badge{padding:10px 16px;font-size:16.5px;gap:9px}
+    .badge i{width:8px;height:8px;margin-top:6px}
+    .badge .bx em{display:block;margin-left:0;margin-top:2px;font-size:15px}
+    h1{font-size:clamp(33px,9vw,42px);margin-top:0}
     .keynote{grid-template-columns:1fr;gap:10px}
     .cta-row{grid-template-columns:1fr;margin-top:22px}
     .btn{width:100%;min-width:0;padding:15px 18px}
     .btn-hero{padding:20px 18px;gap:8px}
     .btn-hero span{font-size:19.5px}
     .btn.primary.btn-hero small{font-size:18px;font-weight:800;color:#fff;opacity:1;line-height:1.4;letter-spacing:-0.02em;white-space:nowrap;word-break:keep-all}
-    .formgrid{grid-template-columns:1fr}
-    .fg{border-left:0;min-height:0;padding:26px 22px}
-    .fg+.fg{border-top:1px solid var(--line)}
+    .micro-row{flex-direction:column;align-items:stretch;gap:14px;margin-top:20px}
+    .micro{flex:none;font-size:14.5px}
+    .micro-kakao{justify-content:center;width:100%}
     .cta-more{margin-left:0;align-self:flex-start;margin-top:4px}
-    .fg-aux{flex-direction:column;align-items:flex-start;gap:0;padding:20px 22px}
-    .fg-aux h3{margin-top:8px}
-    .fg-aux .go{margin-top:10px;font-size:15px}
-    .subhead{flex-direction:column;align-items:flex-start;gap:10px}
-    .subhead p{text-align:left;max-width:none}
     .log-grid{grid-template-columns:1fr}
-    .contact{grid-template-columns:1fr}
-    .contact .c{padding-left:0;padding-right:0}
-    .contact .c+.c{border-left:0;border-top:1px solid var(--line)}
-    .contact .kc{width:100%;margin-top:14px;padding:15px 18px;font-size:16.5px}
+    .kakao-band{flex-direction:column;align-items:stretch;gap:16px}
+    .kb-btn{width:100%;padding:15px 18px;font-size:16px}
     .band-in{flex-direction:column;align-items:flex-start}
     .band .right{gap:16px;width:100%}
     .band .tel small{text-align:left}
@@ -647,9 +598,8 @@
       <span>가족간병 서류 발급</span>
     </a>
     <nav class="hd-nav">
-      <a class="nav-link" href="#connect">바로 연결</a>
-      <a class="nav-link" href="#worklog">간병일지</a>
       <a class="nav-link" href="#docs">서류 안내</a>
+      <a class="nav-link" href="#worklog">간병일지</a>
       <a class="nav-link" href="#faq">자주 묻는 질문</a>
       <a class="btn-kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널</a>
     </nav>
@@ -670,12 +620,11 @@
     <div class="wrap">
       <div class="hero-top">
         <span class="ht-label">효효간병 — 가족간병 서류</span>
-        <span class="ht-main"><u>전국 어디서나</u><i class="ht-sep"></i><u>24시간 비대면 접수</u></span>
+        <div class="badge"><i></i><span class="bx">전국 정식등록 유료직업소개소<em>(가족간병서류발급 공식업체)</em></span></div>
       </div>
 
       <div class="hero-lead">
         <div>
-          <div class="badge"><i></i><span class="bx">전국 정식등록 유료직업소개소<em>(가족간병서류발급 공식업체)</em></span></div>
           <h1>간병은 곁에서,<br>서류는 하루 만에<span class="dot">.</span></h1>
         </div>
         <p class="lead">
@@ -703,100 +652,22 @@
         </p>
       </div>
 
-      <p class="micro">
-        실제 간병비는 간병인 계좌로 직접 이체되고, 효효간병은 서류 발급 수수료만 받습니다.
-        보내주신 입·퇴원확인서와 간병비 계좌이체증을 확인해 보험 청구 서류를 발급하고, 이메일로 보내 드립니다.
-      </p>
-    </div>
-  </section>
-
-  <!-- 01 바로 연결 -->
-  <section class="sec" id="connect">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>01</em> 바로 연결</div>
-          <h2>등록도, 서류 신청도<br>여기서 바로.</h2>
-        </div>
-        <p class="sec-sub">
-          입원 전 등록은 <b>1번</b>, 이미 등록하신 분은 <b>2번</b>에서 확인·수정, 퇴원 후 서류는 <b>3번</b>으로 받습니다.
+      <div class="micro-row">
+        <p class="micro">
+          실제 간병비는 간병인 계좌로 직접 이체되고, 효효간병은 서류 발급 수수료만 받습니다.
+          보내주신 <b>입·퇴원확인서</b>와 <b>간병비 계좌이체증</b>을 확인해 <em class="hl">서류 4종 세트</em>를 발급하고, 이메일로 보내 드립니다.
         </p>
-      </div>
-
-      <div class="formgrid">
-        <a class="fg solid" href="/apply">
-          <div class="no">01 · 입원 전</div>
-          <h3>1. 입원 전 간병인 등록</h3>
-          <p>간병인 등록 시 입력한 정보와 퇴원 접수 정보가 같으면, 정산 서류가 자동으로 발송됩니다.</p>
-          <div class="go">바로가기</div>
-        </a>
-
-        <a class="fg" href="/apply?mode=check">
-          <div class="no">02 · 확인 · 수정</div>
-          <h3>2. 내 접수 확인 · 병실 수정</h3>
-          <p>이미 등록하신 분은 환자 성명과 안내문자 받은 번호로 접수 내역을 확인하고, 병원·호실을 수정하실 수 있습니다.</p>
-          <div class="go">바로가기</div>
-        </a>
-
-        <a class="fg" href="/settle">
-          <div class="no">03 · 퇴원 후</div>
-          <h3>3. 퇴원 접수</h3>
-          <p>입·퇴원확인서와 간병비 계좌이체증을 올려 주시면 청구 서류가 자동 발송됩니다.</p>
-          <div class="go">바로가기</div>
-        </a>
-      </div>
-
-      <!-- 간병일지 (위로 이동) -->
-      <div class="subhead" id="worklog">
-        <div>
-          <div class="lab"><span class="tick"><i></i><i></i><i></i></span>간병일지</div>
-          <h3>간병일지 양식 · 작성예시</h3>
-        </div>
-        <p><b>JPG로 내려받아</b> 바로 확인하거나 저장하세요.</p>
-      </div>
-
-      <div class="log-grid">
-        <article class="log compact">
-          <div class="body">
-            <h3>1 간병일지 양식<small>빈 양식 · 최대 15일 기록</small></h3>
-            <div class="file-acts">
-              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_양식.jpg" download="효효간병_간병인_근무일지_양식.jpg">JPG 다운로드</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="log compact">
-          <div class="body">
-            <h3>2 간병일지 작성예시<small>작성 방법 · 시간 계산 예시</small></h3>
-            <div class="file-acts">
-              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_작성예시.jpg" target="_blank" rel="noopener">JPG 열기</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <p class="log-note">
-        간병일지는 보험사 청구 때 고객님이 직접 제출하는 서류입니다. 효효간병은 양식과 작성예시만 제공하며,
-        작성 내용은 실제 간병한 시간과 업무를 기준으로 기재해 주세요.<br>
-        <b>프린터가 없으시면 카톡·문자(010-8477-2264)로 병원 팩스 번호를 알려 주세요. 바로 팩스로 보내드립니다.</b>
-      </p>
-
-      <div class="contact">
-        <a class="c" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">
-          <span class="k1">카카오톡 1:1 상담</span>
-          <span class="big">채널 <b>효효간병</b> 추가<small>수기 작성 후 사진 찍어 전송 가능 · 24시간 접수</small></span>
-          <span class="kc">카카오톡 상담 바로가기</span>
-        </a>
+        <a class="micro-kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
       </div>
     </div>
   </section>
 
-  <!-- 02 서류 안내 -->
+  <!-- 01 서류 안내 -->
   <section class="sec" id="docs">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>02</em> 서류 안내</div>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>01</em> 서류 안내</div>
           <h2>간병 서류, 이렇게 진행됩니다.</h2>
         </div>
         <p class="sec-sub">
@@ -848,12 +719,59 @@
     </div>
   </section>
 
-  <!-- 03 자주 묻는 질문 (접이식) -->
+  <!-- 간병일지 -->
+  <section class="sec" id="worklog">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span>간병일지</div>
+          <h2>간병일지 양식 · 작성예시</h2>
+        </div>
+        <p class="sec-sub"><b>JPG로 내려받아</b> 바로 확인하거나 저장하세요.</p>
+      </div>
+
+      <div class="log-grid">
+        <article class="log compact">
+          <div class="body">
+            <h3>1 간병일지 양식<small>빈 양식 · 최대 15일 기록</small></h3>
+            <div class="file-acts">
+              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_양식.jpg" download="효효간병_간병인_근무일지_양식.jpg">JPG 다운로드</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="log compact">
+          <div class="body">
+            <h3>2 간병일지 작성예시<small>작성 방법 · 시간 계산 예시</small></h3>
+            <div class="file-acts">
+              <a class="fbtn pdf" href="files/효효간병_간병인_근무일지_작성예시.jpg" target="_blank" rel="noopener">JPG 열기</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="log-note">
+        간병일지는 보험사 청구 때 고객님이 직접 제출하는 서류입니다. 효효간병은 양식과 작성예시만 제공하며,
+        작성 내용은 실제 간병한 시간과 업무를 기준으로 기재해 주세요.<br>
+        <b>프린터가 없으시면 카톡·문자(010-8477-2264)로 병원 팩스 번호를 알려 주세요. 바로 팩스로 보내드립니다.</b>
+      </p>
+
+      <div class="kakao-band">
+        <div>
+          <span class="kb-lab">카카오톡 1:1 상담</span>
+          <p class="kb-tit">채널 <b>효효간병</b> 추가<small>수기 작성 후 사진 찍어 전송 가능 · 24시간 접수</small></p>
+        </div>
+        <a class="kb-btn" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 상담 바로가기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 자주 묻는 질문 (접이식) -->
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>03</em> 자주 묻는 질문</div>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>02</em> 자주 묻는 질문</div>
           <h2>고객님이 가장 많이<br>물어보시는 것.</h2>
         </div>
         <p class="sec-sub">
