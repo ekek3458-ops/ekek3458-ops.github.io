@@ -388,12 +388,13 @@
   .flyer-card{
     background:#fff;border:1px solid var(--line);
     padding:20px 24px 16px;
+    max-width:980px;margin:0 auto;   /* 2026-12-15 — 2열 카드가 넓게 퍼지지 않도록 폭 고정 후 가운데 정렬 */
   }
   .flyer-card h3{font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.35}
   .flyer-card h3 small{display:block;font-size:13.5px;font-weight:400;color:var(--sub);margin-top:4px;letter-spacing:0;line-height:1.5}
   .flyer-card .fc-head{padding-bottom:14px;border-bottom:1px solid var(--line)}
   /* 2026-12-15 — 2열 고정: A4 컬러/2분할, A4 흑백/2분할, 기관 안내용 컬러/흑백이 짝으로 나란히 */
-  .fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;max-width:860px}
+  .fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
   .fc-item{
     display:flex;flex-direction:column;
     background:#fff;border:1px solid var(--line);
@@ -403,7 +404,7 @@
   .fc-item:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   .fc-thumb{
     display:flex;align-items:center;justify-content:center;
-    height:300px;padding:14px;background:#F5F6F8;border-bottom:1px solid var(--line);
+    height:320px;padding:14px;background:#F5F6F8;border-bottom:1px solid var(--line);
   }
   .fc-thumb img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 2px 8px rgba(12,24,44,.10)}
   .fc-body{display:flex;flex-direction:column;flex:1 1 auto;padding:10px 12px 11px}
