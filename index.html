@@ -392,7 +392,8 @@
   .flyer-card h3{font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.35}
   .flyer-card h3 small{display:block;font-size:13.5px;font-weight:400;color:var(--sub);margin-top:4px;letter-spacing:0;line-height:1.5}
   .flyer-card .fc-head{padding-bottom:14px;border-bottom:1px solid var(--line)}
-  .fc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+  /* 2026-12-15 — 2열 고정: A4 컬러/2분할, A4 흑백/2분할, 설계사 컬러/흑백이 짝으로 나란히 */
+  .fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;max-width:860px}
   .fc-item{
     display:flex;flex-direction:column;
     background:#fff;border:1px solid var(--line);
@@ -402,13 +403,13 @@
   .fc-item:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   .fc-thumb{
     display:flex;align-items:center;justify-content:center;
-    height:190px;padding:10px;background:#F5F6F8;border-bottom:1px solid var(--line);
+    height:300px;padding:14px;background:#F5F6F8;border-bottom:1px solid var(--line);
   }
   .fc-thumb img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 2px 8px rgba(12,24,44,.10)}
   .fc-body{display:flex;flex-direction:column;flex:1 1 auto;padding:10px 12px 11px}
-  .fc-name{display:block;font-size:14px;font-weight:800;letter-spacing:-0.03em;line-height:1.3}
-  .fc-desc{display:block;margin-top:3px;font-size:11.5px;color:var(--sub);line-height:1.4;letter-spacing:0}
-  .fc-more{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:9px;font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:0}
+  .fc-name{display:block;font-size:15px;font-weight:800;letter-spacing:-0.03em;line-height:1.3}
+  .fc-desc{display:block;margin-top:3px;font-size:12px;color:var(--sub);line-height:1.4;letter-spacing:0}
+  .fc-more{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:9px;font-size:12px;font-weight:800;color:var(--blue);letter-spacing:0}
   .fc-more::after{content:"→"}
   .flyer-card .fc-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);letter-spacing:0;line-height:1.6}
   .flyer-card .fc-note b{font-weight:800;color:var(--ink)}
