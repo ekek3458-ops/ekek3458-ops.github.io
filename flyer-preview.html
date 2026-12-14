@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>홍보지 미리보기 | 효효간병</title>
+<style>
+  @font-face{font-family:"Pretendard";src:url("files/fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Pretendard";src:url("files/fonts/Pretendard-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:"Pretendard";src:url("files/fonts/Pretendard-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+
+  :root{
+    --blue:#2D7BDF;--blue-deep:#1A5CB8;--ink:#0A0A0B;--sub:#525A66;--line:#E4E7EC;
+    --bar:56px;--pad-y:clamp(24px,4.2vw,44px);--pad-x:clamp(24px,4vw,44px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    color:var(--ink);background:#F5F6F8;
+    -webkit-font-smoothing:antialiased;letter-spacing:-0.01em;
+  }
+
+  /* 상단 바 — 작고 거슬리지 않게 */
+  .bar{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;gap:8px;
+    min-height:var(--bar);padding:9px 14px;
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar a,.bar button{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    font:inherit;font-size:13px;font-weight:600;line-height:1;
+    text-decoration:none;color:var(--sub);background:#fff;
+    border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;
+    white-space:nowrap;
+  }
+  .bar a:hover,.bar button:hover{border-color:#C9CFD8;color:var(--ink)}
+  .bar .save{color:#fff;background:var(--blue);border-color:var(--blue);font-weight:800}
+  .bar .save:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+  .bar .ttl{
+    flex:1 1 auto;min-width:0;text-align:center;
+    font-size:13px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  /* 사방 여백을 넉넉히 둔 무대 */
+  .stage{
+    display:flex;align-items:center;justify-content:center;
+    min-height:calc(100svh - var(--bar));
+    padding:var(--pad-y) var(--pad-x);
+  }
+  .sheet{
+    display:block;width:auto;height:auto;
+    max-width:100%;
+    max-height:calc(100svh - var(--bar) - var(--pad-y) - var(--pad-y) - 26px);
+    background:#fff;
+    box-shadow:0 10px 34px rgba(12,24,44,.14), 0 0 0 1px rgba(12,24,44,.06);
+  }
+  .msg{font-size:15px;color:var(--sub);text-align:center;line-height:1.7}
+  .msg a{color:var(--blue);font-weight:800;text-decoration:none}
+
+  @media (max-width:560px){
+    .bar{padding:8px 10px;gap:6px}
+    .bar a,.bar button{padding:8px 10px;font-size:12.5px}
+    .bar .ttl{font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a id="back" href="/#flyer">← 돌아가기</a>
+  <span class="ttl" id="ttl">홍보지 미리보기</span>
+  <a class="save" id="save" href="#" download>이미지 저장</a>
+</div>
+
+<main class="stage" id="stage">
+  <img class="sheet" id="sheet" alt="효효간병 홍보지" src="">
+</main>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var raw = q.get('img') || '';
+  var title = q.get('title') || '';
+  var stage = document.getElementById('stage');
+  var sheet = document.getElementById('sheet');
+  var ttl = document.getElementById('ttl');
+  var save = document.getElementById('save');
+
+  ttl.textContent = title ? ('홍보지 · ' + title) : '홍보지 미리보기';
+  document.title = (title ? title + ' 미리보기' : '홍보지 미리보기') + ' | 효효간병';
+
+  // /files/ 안의 이미지만 허용
+  var ok = /^\/files\//.test(raw);
+  var name = decodeURIComponent((raw.split('/').pop() || '효효간병_홍보지.jpg'));
+
+  if (!ok) {
+    stage.innerHTML = '<p class="msg">표시할 이미지를 찾지 못했습니다.<br><a href="/#flyer">홍보지 칸으로 돌아가기</a></p>';
+    return;
+  }
+
+  sheet.src = raw;
+  sheet.alt = '효효간병 홍보지' + (title ? ' — ' + title : '');
+  save.href = raw;
+  save.setAttribute('download', name);
+
+  sheet.onerror = function(){
+    stage.innerHTML = '<p class="msg">이미지를 불러오지 못했습니다.<br><a href="/#flyer">홍보지 칸으로 돌아가기</a></p>';
+  };
+
+  // 뒤로가기: 바로 전 페이지가 있으면 그쪽으로, 없으면 홍보지 칸으로
+  var back = document.getElementById('back');
+  back.addEventListener('click', function(e){
+    if (history.length > 1 && document.referrer.indexOf(location.host) > -1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+})();
+</script>
+</body>
+</html>
