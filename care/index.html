@@ -183,11 +183,6 @@ header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius
   <button id="btnOut" style="display:none">나가기</button>
 </header>
 
-<nav class="tabbar" id="tabbar">
-  <button data-tab="1" class="on">1. 돌봄·동행 신청</button>
-  <button data-tab="2">2. 선생님 지원</button>
-  <button data-tab="3" class="adm">관리자</button>
-</nav>
 
 <div id="app"></div>
 <div class="toast" id="toast"></div>
@@ -212,6 +207,12 @@ function toast(t){ var el=$('toast'); el.textContent=t; el.className='toast on';
 function telLink(t){ var d=String(t||'').replace(/[^0-9]/g,''); return d? '<a href="tel:'+d+'">'+esc(t)+'</a>' : esc(t); }
 function digits(v){ return String(v||'').replace(/[^0-9]/g,''); }
 function row(k,v){ return '<div class="row"><div class="k">'+k+'</div><div class="v">'+(v||'-')+'</div></div>'; }
+/* 서비스 문자열에서 고객 결제 금액 표기를 떼고 서비스명만 남김 */
+function serviceLabel(s){
+  return String(s===undefined||s===null?'':s)
+    .replace(/\s*[—–\-·]\s*(?:₩\s*)?[0-9,]+\s*원\s*$/, '')
+    .replace(/\s*[0-9,]+\s*원\s*$/, '').trim();
+}
 
 /* 시트 날짜값(Date/ISO/문자열)을 'YYYY-MM-DD HH:mm' 형태로 */
 var MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
@@ -456,530 +457,11 @@ function renderDoneParent(r, s){
 }
 
 /* ============================================================
-   2. 선생님 지원
-   ============================================================ */
-var TIMES = ['평일 오전 (4시간)','평일 오후 (4시간)','평일 종일 (8시간)','주말 오전','주말 오후','주말 종일','공휴일'];
-
-function renderTab2(){
-  var f=S.tform;
-  var times = f.time||[];
-  var h='<div class="wrap">';
-  h+='<div class="hero"><h1>창원 초·중·고 입원 돌봄 · 동행 선생님 모집</h1>'
-    +'<p>아이 곁에서 낮 시간을 지켜 주실 선생님을 찾습니다.</p>'
-    +'<div class="badge"><span class="dot">₩</span><span>급여: <b>공고·매칭 시 안내 기준</b> 적용 (프리랜서 · 3.3% 원천징수 공제 후 <b>이틀 내 계좌 지급</b>)</span></div>'
-    +'<div class="badge"><span class="dot">✓</span><span>활동 기준: <b>용모 단정, 금연, 시간 약속 엄수</b> (부모님 요청 시 교체 배정 가능)</span></div>'
-    +'</div>';
-
-  h+='<div class="card"><h3>지원서 작성</h3><div class="sub">3분이면 끝납니다. 로그인 없이 바로 작성하실 수 있습니다.</div>';
-  h+='<div class="two">'
-    +'<div class="field"><label>성함 <span class="req">*</span></label><input type="text" id="tName" value="'+esc(f.name||'')+'" placeholder="예) 엄준옇"></div>'
-    +'<div class="field"><label>연락처 <span class="req">*</span></label><input type="tel" id="tTel" value="'+esc(f.tel||'')+'" placeholder="010-0000-0000"></div>'
-    +'</div>'
-    +'<div class="field"><label>생년월일 6자리 <span class="req">*</span></label>'
-    +'<input type="text" id="tBirth" inputmode="numeric" maxlength="6" value="'+esc(f.birth||'')+'" placeholder="예) 800315"></div>'
-    +'<div class="field"><label>거주 동네 및 이동 가능한 인근 지역 <span class="req">*</span></label>'
-    +'<input type="text" id="tArea" value="'+esc(f.area||'')+'" placeholder="예) 창원 의창구 도계동 · 상남동 이동 가능"></div>'
-    +'<div class="field"><label>활동 가능 시간대 (복수 선택) <span class="req">*</span></label><div class="chips" data-grp="ttime">';
-  TIMES.forEach(function(t){ h+='<button type="button" data-v="'+esc(t)+'" class="'+(times.indexOf(t)>=0?'on':'')+'">'+esc(t)+'</button>'; });
-  h+='</div></div>'
-    +'<div class="field"><label>최근 직장·주요 경력 및 보유 자격증</label>'
-    +'<textarea id="tCareer" placeholder="예: OO어린이집 보육교사 3년(최근), 요양보호사, 초·중·고 육아 경력 등">'+esc(f.career||'')+'</textarea></div>'
-    +'<div class="field"><label>입금 계좌 (은행명 / 계좌번호 / 예금주) <span style="color:var(--muted);font-weight:700">— 선택</span></label>'
-    +'<input type="text" id="tAccount" value="'+esc(f.account||'')+'" placeholder="지금 비워 두셔도 됩니다 — 첫 배정 종료 시 입력 가능">'
-    +'<div class="note">지금 적지 않으시면 <b>첫 배정 확정·종료 때</b> 받습니다. (관리자도 수정할 수 있습니다)</div></div>'
-    +'<label class="check req"><input type="checkbox" id="tAgree1"'+(f.agree1?' checked':'')+'>'
-    +'<span><b>(필수)</b> 공고·매칭 시 안내되는 시급·근무 기준과 <b>일괄 정산</b>, 인근 지역 매칭에 동의합니다.</span></label>'
-    +'<label class="check req"><input type="checkbox" id="tAgree2"'+(f.agree2?' checked':'')+'>'
-    +'<span><b>(필수)</b> 신분 확인·현장 준수 사항에 동의하며, <b>성범죄·아동학대 전력이 없음</b>을 확약합니다.</span></label>'
-    +'</div>';
-  h+='<button class="btn p full" id="tSubmit">지원서 보내기</button>'
-    +'<div class="note" style="text-align:center">문의 '+PHONE+'</div>';
-  h+='</div>';
-  $('app').innerHTML=h;
-  bindTab2();
-}
-
-function bindTab2(){
-  var f=S.tform;
-  Array.prototype.forEach.call(document.querySelectorAll('[data-grp="ttime"] button'), function(b){
-    b.addEventListener('click', function(){
-      var v=b.getAttribute('data-v'); var list=f.time||[];
-      var i=list.indexOf(v); if(i>=0) list.splice(i,1); else list.push(v);
-      f.time=list; renderTab2();
-    });
-  });
-  function keep(id,key){ var el=$(id); if(el) el.addEventListener('input', function(){ f[key]=el.value; }); }
-  keep('tName','name'); keep('tTel','tel'); keep('tBirth','birth'); keep('tArea','area');
-  keep('tCareer','career'); keep('tAccount','account');
-  var a1=$('tAgree1'); if(a1) a1.addEventListener('change', function(){ f.agree1=a1.checked; });
-  var a2=$('tAgree2'); if(a2) a2.addEventListener('change', function(){ f.agree2=a2.checked; });
-  var s=$('tSubmit'); if(s) s.addEventListener('click', submitTeacher);
-}
-
-function submitTeacher(){
-  var f=S.tform;
-  var problem='';
-  if(!f.name) problem='성함을 적어 주세요.';
-  else if(digits(f.tel).length<9) problem='연락처를 정확히 적어 주세요.';
-  else if(digits(f.birth).length!==6) problem='생년월일 6자리를 적어 주세요. (예: 800315)';
-  else if(!f.area) problem='거주 동네와 이동 가능 지역을 적어 주세요.';
-  else if(!(f.time||[]).length) problem='활동 가능한 시간대를 골라 주세요.';
-  else if(!f.agree1) problem='근무 기준·일괄 정산·인근 매칭에 동의해 주세요.';
-  else if(!f.agree2) problem='신분 확인·현장 준수 확약에 동의해 주세요.';
-  if(problem){ toast(problem); return; }
-  var btn=$('tSubmit'); btn.disabled=true; btn.textContent='보내는 중…';
-  api('submitTeacher',[{
-    name:f.name, tel:f.tel, birth:f.birth, area:f.area,
-    time:(f.time||[]).join(', '), career:f.career||'', account:f.account||'',
-    agree1:true, agree2:true
-  }], function(r){
-    if(!r||!r.ok){ btn.disabled=false; btn.textContent='지원서 보내기'; toast((r&&r.message)||'접수하지 못했습니다.'); return; }
-    S.tform={}; renderDoneTeacher(f.name);
-  });
-}
-
-function renderDoneTeacher(name){
-  var h='<div class="wrap">';
-  h+='<div class="done"><h2>✓ 지원서가 접수되었습니다</h2>'
-    +'<p>'+esc(name||'')+' 선생님, 감사합니다.<br>확인 후 <b>공고·매칭 시 안내 기준</b>으로 연락드리겠습니다.</p></div>';
-  h+='<div class="card"><h3>다음 단계</h3><div class="sub">면접·배정 확정 시 카톡 채널로 <b>자격증·신분증(주민번호 뒷자리 가림)</b> 사진을 보내주시면 됩니다.</div>'
-    +'<div class="note" style="margin-top:0">지금 바로 보내지 않으셔도 됩니다. 입금 계좌는 첫 배정 종료 때 알려 주셔도 됩니다.</div></div>';
-  h+='<button class="btn k full" id="btnKakaoT">카카오톡 채널 \'효효간병\' 열기</button>';
-  h+='<button class="btn line full" id="btnAgainT">새로 작성하기</button>';
-  h+='</div>';
-  $('app').innerHTML=h;
-  window.scrollTo(0,0);
-  var k=$('btnKakaoT'); if(k) k.addEventListener('click', function(){ window.open(KAKAO,'_blank'); });
-  var a=$('btnAgainT'); if(a) a.addEventListener('click', function(){ renderTab2(); });
-}
-
-/* ============================================================
-   3. 관리자 (PIN)
-   ============================================================ */
-function renderTab3(){
-  var saved='';
-  try{ saved=localStorage.getItem(TOK_KEY)||''; }catch(e){ saved=''; }
-  if(S.token){ loadData(); return; }
-  if(saved){ S.token=saved; loadData(); return; }
-  renderLogin();
-}
-
-function renderLogin(msg){
-  $('btnReload').style.display='none'; $('btnOut').style.display='none';
-  $('hsub').textContent='관리자 전용';
-  $('app').innerHTML=''
-   +'<div class="wrap"><div class="login">'
-   +'<h1>돌봄·동행 관리자</h1><p>PIN 번호를 입력해 주세요.</p>'
-   +'<input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">'
-   +'<button id="go">들어가기</button><div class="err" id="err">'+esc(msg||'')+'</div>'
-   +'</div></div>';
-  var inp=$('pin');
-  inp.focus();
-  inp.addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
-  $('go').addEventListener('click', doLogin);
-}
-function doLogin(){
-  var pin=($('pin').value||'').trim();
-  if(!pin){ $('err').textContent='PIN 번호를 입력해 주세요.'; return; }
-  $('go').disabled=true; $('go').textContent='확인 중…';
-  api('login',[pin], function(r){
-    if(!r || !r.ok){ renderLogin((r&&r.message)||'PIN 번호가 맞지 않습니다.'); return; }
-    S.token=r.token;
-    try{ localStorage.setItem(TOK_KEY, r.token); }catch(e){}
-    loadData();
-  });
-}
-
-function loadData(){
-  $('hsub').textContent='불러오는 중…';
-  $('app').innerHTML='<div class="wrap"><div class="loading">불러오는 중입니다…</div></div>';
-  api('list',[S.token], function(r){
-    if(!r || !r.ok){
-      if(r && r.code==='auth'){ try{ localStorage.removeItem(TOK_KEY); }catch(e){} S.token=''; renderLogin('다시 로그인해 주세요.'); return; }
-      $('app').innerHTML='<div class="wrap"><div class="empty">불러오지 못했습니다.<br>'+esc((r&&r.message)||'')+'</div></div>';
-      $('hsub').textContent='오류'; return;
-    }
-    S.parents = r.parents||[];
-    S.teachers = r.teachers||[];
-    $('hsub').textContent='신청 '+S.parents.length+'건 · 선생님 '+S.teachers.length+'명 · '+esc(r.time||'');
-    renderAdmin();
-  });
-}
-
-/* 매칭 점수 (병원 우선) */
-var CITIES = ['창원','김해','함안','창녕','밀양','의령','진주','거제','통영','사천','양산','부산','울산','마산','진해','장유','합포','회원'];
-var NEAR = { '창원':['김해','함안','창녕','밀양','의령','마산','진해','장유'],
-             '김해':['창원','양산','밀양','장유','부산'],
-             '양산':['김해','부산','창원'],
-             '부산':['김해','양산','창원'] };
-var CAREER = ['보육교사','유치원','어린이집','요양보호사','간호조무사','간호사','교사','강사','베이비시터','아이돌봄','경력','자격','복지사','사회복지'];
-var TWORDS = ['오전','오후','평일','주말','종일','등하교','야간','새벽','저녁','공휴일'];
-
-function norm(s){ return String(s||'').toLowerCase().replace(/[\s()\[\]{}·,.\/~\-_]/g,''); }
-function regions(text){
-  var t=String(text||''), out=[], re=/([가-힣]{2,6}(?:동|읍|면|구|시|군))/g, m;
-  while((m=re.exec(t))!==null) out.push(m[1]);
-  for(var i=0;i<CITIES.length;i++) if(t.indexOf(CITIES[i])>=0) out.push(CITIES[i]);
-  return out;
-}
-function hospParts(h){
-  var raw=String(h||''), parts=raw.split(/[\/·]/);
-  var name=String(parts[0]||'').trim(), region=String(parts[1]||'').trim();
-  var core=name.replace(/(대학교|대학|병원|의원|의료원|센터|한방병원|요양병원|재활병원)/g,'').trim();
-  return { name:name, region:region, core:core };
-}
-function scoreOf(p,t){
-  var sc=0, why=[], area=norm(t.area), hp=hospParts(p.hospital);
-  var hTok=regions(hp.region+' '+hp.name), fTok=regions(p.from);
-  if(hp.core && area && area.indexOf(norm(hp.core))>=0){ sc+=45; why.push('병원명 일치'); }
-  var dHit='';
-  for(var i=0;i<hTok.length;i++){ var k=hTok[i];
-    if(/동$|읍$|면$|구$/.test(k) && area.indexOf(norm(k))>=0){ dHit=k; break; } }
-  if(dHit){ sc+=40; why.push('병원 지역 '+dHit+' 일치'); }
-  if(!dHit && !(hp.core && area.indexOf(norm(hp.core))>=0)){
-    var cHit='';
-    for(var j=0;j<hTok.length;j++){ if(CITIES.indexOf(hTok[j])>=0 && area.indexOf(norm(hTok[j]))>=0){ cHit=hTok[j]; break; } }
-    if(cHit){ sc+=25; why.push('병원 지역 '+cHit+'권'); }
-    else{
-      for(var a=0;a<hTok.length;a++){ var near=NEAR[hTok[a]]||[];
-        for(var b=0;b<near.length;b++){ if(area.indexOf(norm(near[b]))>=0){ sc+=14; why.push('병원 인근 '+near[b]+' 생활권'); a=hTok.length; break; } } }
-    }
-  }
-  for(var f=0;f<fTok.length;f++){ var ft=fTok[f];
-    if(/동$|읍$|면$|구$/.test(ft) && area.indexOf(norm(ft))>=0){ sc+=18; why.push('출발지 '+ft+' 일치'); break; }
-    if(CITIES.indexOf(ft)>=0 && area.indexOf(norm(ft))>=0){ sc+=8; why.push('출발지 '+ft+'권'); break; } }
-  var when=String(p.when||'')+' '+String(p.service||''), th=0;
-  for(var w=0;w<TWORDS.length;w++){ var word=TWORDS[w];
-    if(when.indexOf(word)>=0 && String(t.time||'').indexOf(word)>=0){ th++; if(th<=2) why.push(word+' 가능'); } }
-  sc+=Math.min(th*5,10);
-  var want=String(p.condition||'')+' '+String(p.child||''), ch=0;
-  for(var c=0;c<CAREER.length;c++){ var cw=CAREER[c];
-    if(want.indexOf(cw)>=0 && String(t.career||'').indexOf(cw)>=0){ ch++; if(ch<=2) why.push(cw+' 보유'); } }
-  sc+=Math.min(ch*3,6);
-  if(t.area) sc+=1;
-  if(sc>100) sc=100;
-  if(!why.length) why.push(t.area?'지역 확인 필요':'지역 정보 없음');
-  return { score:sc, why:why };
-}
-function recommend(p){
-  var list = S.teachers.map(function(t){ var r=scoreOf(p,t); return { t:t, score:r.score, why:r.why }; });
-  list.sort(function(a,b){ return b.score-a.score || String(a.t.name).localeCompare(String(b.t.name)); });
-  return list;
-}
-
-function teacherOf(p){
-  if(!p.teacher) return null;
-  var s=String(p.teacher);
-  for(var i=0;i<S.teachers.length;i++){
-    var t=S.teachers[i];
-    if(t.name && s.indexOf(t.name)>=0) return t;
-  }
-  var nm=s.split('(')[0].trim(), tl=(s.match(/\(([^)]*)\)/)||[])[1]||'';
-  return { name:nm, tel:tl };
-}
-function viewUrlOf(p){ return PAGE+'?mode=view&row='+p.row+'&k='+(p.key||''); }
-
-function msgParent(p,t){
-  var nm=t?t.name:(p.teacher?String(p.teacher).split('(')[0].trim():'(선생님)');
-  var tl=t?t.tel:((String(p.teacher).match(/\(([^)]*)\)/)||[])[1]||'');
-  return ['안녕하세요, 효효간병입니다.',
-    (p.guardian||'보호자')+'님, 신청하신 돌봄·동행 건 담당 선생님이 정해졌습니다.',
-    '',
-    '· 담당 선생님 : '+nm+' 선생님',
-    '· 연락처 : '+(tl||PHONE),
-    '· 일정 : '+fmtTs(p.when),
-    '· 만날 장소 : '+(p.place||''),
-    '· 병원 : '+(p.hospital||''),
-    '· 서비스 : '+(p.service||''),
-    '',
-    '예약 확정을 위해 선입금을 받고 있습니다. 아래 계좌로 입금해 주시면 일정이 확정됩니다.',
-    '· 입금 계좌 : '+ACC.bank,
-    '· 예금주 : '+ACC.holder,
-    '· 보내는 분 성함 : '+(p.guardian||''),
-    '',
-    '아래 링크에서 당일 시작·종료·돌봄 일지를 실시간으로 확인하실 수 있습니다.',
-    viewUrlOf(p),
-    '',
-    '선생님이 방문 전에 먼저 연락드립니다.',
-    '문의 '+PHONE].join('\n');
-}
-function msgTeacher(p,t){
-  var nm=t?t.name:(p.teacher?String(p.teacher).split('(')[0].trim():'');
-  return ['안녕하세요, 효효간병입니다.',
-    '아래 건 배정되었습니다.',
-    '',
-    '· 보호자 : '+(p.guardian||'')+' ('+(p.tel||'')+')',
-    '· 아이 : '+(p.child||''),
-    '· 병원 : '+(p.hospital||''),
-    '· 출발지 : '+(p.from||''),
-    '· 만날 장소 : '+(p.place||''),
-    '· 일정 : '+fmtTs(p.when),
-    '· 서비스 : '+(p.service||''),
-    '',
-    '도착하시면 아래 링크에서 [간병 시작합니다]를 눌러 주세요.',
-    '끝나실 때는 [간병 끝났어요]로 오늘 돌봄 일지와 실제 끝난 시간, 정산 받으실 계좌를 남겨 주세요. (사진 첨부 가능)',
-    PAGE+'?mode=teacher&row='+p.row,
-    '',
-    '정산 : 프리랜서 (3.3% 원천징수 공제 후) 일지 확인 후 이틀 내 계좌로 입금됩니다.',
-    '문의 '+PHONE].join('\n');
-}
-function msgAccount(p){
-  return ['[효효간병] '+(p.guardian||'보호자')+'님 돌봄·동행 예약금 안내',
-    '',
-    '· 입금 계좌 : '+ACC.bank,
-    '· 예금주 : '+ACC.holder,
-    '· 금액 : '+(p.service||'신청하신 서비스 요금'),
-    '· 보내는 분 성함 : '+(p.guardian||''),
-    '',
-    '입금 후 '+PHONE+'로 성함과 금액을 알려 주세요.'].join('\n');
-}
-function lastJournal(txt){
-  var s=String(txt||''); var i=s.lastIndexOf('[효효간병 돌봄 일지]');
-  return i>=0 ? s.slice(i) : s;
-}
-
-function statusBadge(st){
-  var m={'대기':'b-wait','매칭중':'b-match','확정':'b-fix','완료':'b-done','취소':'b-cancel'};
-  return '<span class="badge2 '+(m[st]||'b-wait')+'">'+esc(st)+'</span>';
-}
-
-function renderAdmin(){
-  $('btnReload').style.display=''; $('btnOut').style.display='';
-  $('hsub').textContent='신청 '+S.parents.length+'건 · 선생님 '+S.teachers.length+'명';
-  var h='<div class="wrap">';
-  h+='<div class="tabs" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px">'
-    +'<button class="btn '+(S.atab===1?'p':'line')+'" data-atab="1">1. 부모님 신청 '+S.parents.length+'</button>'
-    +'<button class="btn '+(S.atab===2?'p':'line')+'" data-atab="2">2. 선생님 목록 '+S.teachers.length+'</button>'
-    +'</div>';
-  h+= S.atab===1 ? parentsHtml() : teachersHtml();
-  h+='</div>';
-  $('app').innerHTML=h;
-  Array.prototype.forEach.call(document.querySelectorAll('[data-atab]'), function(b){
-    b.addEventListener('click', function(){ S.atab=Number(b.getAttribute('data-atab')); renderAdmin(); window.scrollTo(0,0); });
-  });
-  bindAdmin();
-}
-
-function parentsHtml(){
-  if(!S.parents.length) return '<div class="empty">아직 부모님 신청이 없습니다.<br><span style="font-size:12.5px">/care/ 신청서나 구글폼으로 접수되면 텔레그램으로 바로 알려 드리고 이 화면에 카드가 생깁니다.</span></div>';
-  var h='';
-  S.parents.slice().reverse().forEach(function(p){ h+=parentCard(p); });
-  return h;
-}
-
-function parentCard(p){
-  var h='<div class="card top" data-row="'+p.row+'">';
-  h+='<h3>'+(esc(p.guardian)||'(보호자)')+'님 '+statusBadge(p.status)+'</h3>';
-  h+='<div class="sub">'+esc(fmtTs(p.ts))+' · 신청 #'+p.row+(p.settle?' · '+esc(p.settle):'')+'</div>';
-  h+='<div class="grid">';
-  h+=row('보호자', esc(p.guardian)+' · '+telLink(p.tel));
-  h+=row('아이', esc(p.child));
-  h+=row('병원', esc(p.hospital));
-  h+=row('일정', esc(fmtTs(p.when)));
-  h+=row('출발지', esc(p.from));
-  h+=row('만날 곳', esc(p.place));
-  h+=row('서비스', esc(p.service));
-  h+=row('이동', esc(p.transport));
-  if(p.condition) h+=row('조건', esc(p.condition));
-  if(p.source||p.review) h+=row('유입', esc(p.source||'')+(p.review?' · 후기할인 참여':''));
-  if(p.insurance) h+=row('보험서류', esc(p.insurance));
-  if(p.memo) h+=row('메모', esc(p.memo));
-  h+='</div>';
-
-  if(p.teacher){
-    h+='<div class="sect">배정 선생님<span class="ln"></span></div>';
-    h+='<div class="trow pick"><div class="th"><span class="nm">'+esc(String(p.teacher).split('(')[0])+'</span>'
-      +(String(p.teacher).match(/\(([^)]*)\)/)?'<span class="meta" style="margin:0">'+telLink(String(p.teacher).match(/\(([^)]*)\)/)[1])+'</span>':'')
-      +'</div></div>';
-  }
-
-  var recs=recommend(p);
-  h+='<div class="sect">인근 매칭 추천 선생님<span class="ln"></span></div>';
-  if(!recs.length){
-    h+='<div class="note">등록된 선생님이 없습니다. 선생님 지원서가 들어오면 여기에 자동으로 표시됩니다.</div>';
-  } else {
-    recs.slice(0,6).forEach(function(x){
-      var t=x.t, cls = x.score>=60?'t0':(x.score>=35?'t1':'');
-      h+='<div class="trow"><div class="th"><span class="nm">'+esc(t.name)+'</span>'
-        +'<span class="sc '+cls+'">'+x.score+'점</span></div>'
-        +'<div class="meta">'+esc(t.area||'지역 미기재')+' · '+esc(t.time||'시간 미기재')+'<br>'
-        +esc(t.career||'경력 미기재')+' · '+telLink(t.tel)+'</div>'
-        +'<div class="why">'+x.why.map(function(w){ return '<span>'+esc(w)+'</span>'; }).join('')+'</div>'
-        +'<div class="act"><button class="btn p sm pick" data-row="'+p.row+'" data-trow="'+t.row+'">선택·알리기</button></div>'
-        +'</div>';
-    });
-  }
-
-  var t=teacherOf(p);
-  var mp=msgParent(p,t), mt=msgTeacher(p,t), ma=msgAccount(p);
-  h+='<div class="sect">보낼 문자<span class="ln"></span></div>';
-  h+=msgBox(p.row,'parent','① 부모님께 보낼 안내 문자', mp);
-  h+=msgBox(p.row,'teacher','② 선생님께 보낼 배정 문자', mt);
-  h+=msgBox(p.row,'account','③ 계좌 안내', ma);
-  h+='<div class="btns" style="margin-top:2px">'
-    +'<button class="btn o sm tgall" data-row="'+p.row+'">내 텔레그램으로 받기 (①②)</button>'
-    +'<a class="btn line sm" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="'+esc(viewUrlOf(p))+'">부모님 확인 화면 열기</a>'
-    +'</div>';
-
-  if(p.startAt||p.finAt||p.finJournal||p.finPhotos){
-    h+='<div class="sect">진행 기록<span class="ln"></span></div>';
-    h+='<div class="grid">';
-    if(p.startAt) h+=row('시작', esc(fmtTs(p.startAt)));
-    if(p.finAt) h+=row('종료', esc(fmtTs(p.finAt)));
-    if(p.finRound) h+=row('회진·전달', esc(p.finRound));
-    if(p.finNote) h+=row('식사·복약', esc(p.finNote));
-    h+='</div>';
-    if(p.finJournal){
-      h+='<div class="journal">'+esc(lastJournal(p.finJournal))+'</div>';
-      h+='<div class="btns" style="margin-top:8px">'
-        +'<button class="btn g sm jcopy" data-row="'+p.row+'">부모님께 보낼 돌봄 일지 복사</button></div>';
-    }
-    var ph=[p.startPhoto,p.finPhotos].filter(Boolean).join(' ');
-    if(ph){
-      var links=ph.split(/[\s·]+/).filter(function(x){ return /^https?:/.test(x); });
-      if(links.length){
-        h+='<div class="note" style="margin-top:8px">일지 사진 '+links.length+'장 '
-          +links.map(function(u,i){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener">['+(i+1)+']</a>'; }).join(' ')+'</div>';
-      }
-    }
-    h+='<div class="btns" style="margin-top:8px">'
-      +'<a class="btn sm line" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="'+PAGE+'?mode=teacher&row='+p.row+'">선생님 화면 열기</a></div>';
-  }
-
-  h+='<div class="sect">정산<span class="ln"></span></div>';
-  h+=row('정산 계좌', esc(p.settleAccount||'미입력'));
-  h+='<div class="chips" style="margin-top:6px">';
-  ['이틀 내 정산 예정','지급 완료'].forEach(function(st){
-    h+='<button class="sg '+(p.settle===st?'on':'')+'" data-row="'+p.row+'" data-st="'+esc(st)+'">'+esc(st)+'</button>';
-  });
-  h+='</div>';
-
-  h+='<div class="sect">상태<span class="ln"></span></div>';
-  h+='<div class="chips">';
-  ['대기','매칭중','확정','완료','취소'].forEach(function(st){
-    h+='<button class="st '+(p.status===st?'on':'')+'" data-row="'+p.row+'" data-st="'+esc(st)+'">'+esc(st)+'</button>';
-  });
-  h+='</div>';
-  h+='</div>';
-  return h;
-}
-
-function msgBox(rowId, key, title, text){
-  return '<div class="msgbox" data-row="'+rowId+'" data-key="'+key+'">'
-    +'<div class="mh"><b>'+title+'</b><button class="btn sm line copy" data-kind="'+key+'">복사</button></div>'
-    +'<pre>'+esc(text)+'</pre></div>';
-}
-
-function teachersHtml(){
-  if(!S.teachers.length) return '<div class="empty">아직 등록된 선생님이 없습니다.<br><span style="font-size:12.5px">선생님 지원서가 들어오면 이 화면과 텔레그램으로 바로 알려 드립니다.</span></div>';
-  var h='';
-  S.teachers.slice().reverse().forEach(function(t){
-    h+='<div class="card"><h3>'+esc(t.name)+'</h3>'
-      +'<div class="sub">'+esc(fmtTs(t.ts))+' · 등록 #'+t.row+'</div><div class="grid">'
-      +row('연락처', telLink(t.tel))
-      +row('지역', esc(t.area))
-      +row('가능 시간', esc(t.time))
-      +row('경력·자격', esc(t.career))
-      +row('생년월일', esc(t.birth))
-      +'</div>'
-      +'<div class="field" style="margin-top:10px"><label>입금 계좌 (은행명 / 계좌번호 / 예금주)</label>'
-      +'<input type="text" class="tacc" data-row="'+t.row+'" value="'+esc(t.account||'')+'" placeholder="예) 국민 123-45-6789 홍길동"></div>'
-      +'<button class="btn p sm tsave" data-row="'+t.row+'">계좌 저장</button>'
-      +'</div>';
-  });
-  return h;
-}
-
-function bindAdmin(){
-  Array.prototype.forEach.call(document.querySelectorAll('.msgbox .copy'), function(b){
-    b.addEventListener('click', function(){
-      var box=b.closest('.msgbox');
-      copyText(box.querySelector('pre').textContent, b);
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.pick'), function(b){
-    b.addEventListener('click', function(){
-      assign(Number(b.getAttribute('data-row')), Number(b.getAttribute('data-trow')), b);
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.st'), function(b){
-    b.addEventListener('click', function(){ setStatus(Number(b.getAttribute('data-row')), b.getAttribute('data-st')); });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.sg'), function(b){
-    b.addEventListener('click', function(){ setSettle(Number(b.getAttribute('data-row')), b.getAttribute('data-st')); });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.jcopy'), function(b){
-    b.addEventListener('click', function(){
-      var p=findParent(Number(b.getAttribute('data-row'))); if(!p) return;
-      copyText(lastJournal(p.finJournal), b);
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.tgall'), function(b){
-    b.addEventListener('click', function(){
-      var p=findParent(Number(b.getAttribute('data-row'))); if(!p) return;
-      var t=teacherOf(p);
-      b.disabled=true; var old=b.textContent; b.textContent='보내는 중…';
-      api('tg',[S.token,[msgParent(p,t), msgTeacher(p,t)]], function(r){
-        b.disabled=false; b.textContent=old;
-        toast((r&&r.ok)?'텔레그램으로 보냈습니다.':'전송에 실패했습니다.');
-      });
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.tsave'), function(b){
-    b.addEventListener('click', function(){
-      var r=Number(b.getAttribute('data-row'));
-      var inp=document.querySelector('.tacc[data-row="'+r+'"]');
-      if(!inp) return;
-      var old=b.textContent; b.disabled=true; b.textContent='저장 중…';
-      api('saveTeacher',[S.token, r, [{col:'계좌', value: inp.value}]], function(res){
-        b.disabled=false; b.textContent=old;
-        if(!res||!res.ok){ toast((res&&res.message)||'저장하지 못했습니다.'); return; }
-        for(var i=0;i<S.teachers.length;i++) if(S.teachers[i].row===r) S.teachers[i].account=inp.value;
-        toast('계좌를 저장했습니다.');
-      });
-    });
-  });
-}
-function findParent(row){ for(var i=0;i<S.parents.length;i++) if(S.parents[i].row===row) return S.parents[i]; return null; }
-
-function assign(row, trow, btn){
-  var p=findParent(row); if(!p) return;
-  var t=null; for(var i=0;i<S.teachers.length;i++) if(S.teachers[i].row===trow) t=S.teachers[i];
-  if(!t) return;
-  var prev=btn.textContent;
-  btn.disabled=true; btn.textContent='저장 중…';
-  api('save',[S.token,row,[
-    {col:'매칭상태', value:'매칭중'},
-    {col:'배정선생님', value:t.name+' ('+(t.tel||'')+')'}
-  ]], function(r){
-    btn.disabled=false; btn.textContent=prev;
-    if(!r||!r.ok){ toast((r&&r.message)||'저장하지 못했습니다.'); return; }
-    p.teacher=t.name+' ('+(t.tel||'')+')'; p.status='매칭중';
-    renderAdmin(); toast(t.name+' 선생님으로 배정했습니다. 아래 문자를 확인해 주세요.');
-  });
-}
-function setStatus(row, st){
-  var p=findParent(row); if(!p) return;
-  api('save',[S.token,row,[{col:'매칭상태', value:st}]], function(r){
-    if(!r||!r.ok){ toast((r&&r.message)||'저장하지 못했습니다.'); return; }
-    p.status=st; renderAdmin(); toast('상태를 '+st+'(으)로 바꿨습니다.');
-  });
-}
-function setSettle(row, st){
-  var p=findParent(row); if(!p) return;
-  api('save',[S.token,row,[{col:'정산상태', value:st}]], function(r){
-    if(!r||!r.ok){ toast((r&&r.message)||'저장하지 못했습니다.'); return; }
-    p.settle=st; renderAdmin(); toast('정산 상태를 저장했습니다.');
-  });
-}
-
-/* ============================================================
    선생님 화면 (?mode=teacher&row=N)
    ============================================================ */
 var T = { row:0, info:null, photos:[], startPhotos:[], name:'' };
 
 function teacherPage(row){
-  $('tabbar').style.display='none';
   $('btnReload').style.display='none'; $('btnOut').style.display='none';
   $('hsub').textContent='선생님 화면';
   document.title='효효간병 · 돌봄 일지';
@@ -1006,7 +488,7 @@ function renderTeacher(){
     +row('아이', esc(i.child))
     +row('보호자', telLink(i.tel))
     +row('만날 곳', esc(i.place))
-    +row('서비스', esc(i.service))
+    +row('서비스', esc(serviceLabel(i.service)))
     +row('시작', esc(fmtTs(i.startAt))||'-')
     +row('종료', esc(fmtTs(i.finAt))||'-')
     +'</div></div>';
@@ -1135,7 +617,6 @@ function buildJournal(i, endTime, round, note, name, acc){
    부모님 확인 화면 (?mode=view&row=N&k=****)
    ============================================================ */
 function viewPage(row, k){
-  $('tabbar').style.display='none';
   $('btnReload').style.display='none'; $('btnOut').style.display='none';
   $('hsub').textContent='돌봄 진행 확인';
   document.title='효효간병 · 돌봄 진행 확인';
@@ -1195,49 +676,23 @@ function renderView(v){
   $('app').innerHTML=h;
 }
 
-/* ============================================================
-   시작
-   ============================================================ */
-function setTab(n){
-  S.tab=n;
-  Array.prototype.forEach.call(document.querySelectorAll('#tabbar button'), function(b){
-    b.classList.toggle('on', Number(b.getAttribute('data-tab'))===n);
-  });
-  $('btnOut').style.display='none';
-  $('btnReload').style.display='none';
-  $('hsub').textContent='입원 돌봄 · 병원동행';
-  if(n===1){ renderTab1(); }
-  if(n===2){ renderTab2(); }
-  if(n===3){ renderTab3(); }
-  window.scrollTo(0,0);
-}
-
 (function boot(){
   var q={};
   location.search.replace(/^\?/,'').split('&').forEach(function(kv){
     if(!kv) return; var p=kv.split('='); q[decodeURIComponent(p[0])]=decodeURIComponent((p[1]||'').replace(/\+/g,' '));
   });
-  $('btnReload').addEventListener('click', function(){ loadData(); });
-  $('btnOut').addEventListener('click', function(){
-    try{ localStorage.removeItem(TOK_KEY); }catch(e){}
-    S.token=''; S.parents=[]; S.teachers=[]; renderLogin();
-  });
-
+  if(q.mode==='admin'){ location.replace('/care-admin/'); return; }
   if(q.mode==='teacher'||q.mode==='finish'){
     var r=Number(q.row||0);
-    if(!r){ $('tabbar').style.display='none'; $('app').innerHTML='<div class="tp"><div class="empty">링크에 행 번호가 없습니다.<br>문의 '+PHONE+'</div></div>'; return; }
+    if(!r){ $('app').innerHTML='<div class="tp"><div class="empty">링크에 행 번호가 없습니다.<br>문의 '+PHONE+'</div></div>'; return; }
     teacherPage(r); return;
   }
   if(q.mode==='view'){
     var rv=Number(q.row||0);
-    if(!rv){ $('tabbar').style.display='none'; $('app').innerHTML='<div class="pv"><div class="empty">확인 링크가 올바르지 않습니다.<br>문의 '+PHONE+'</div></div>'; return; }
+    if(!rv){ $('app').innerHTML='<div class="pv"><div class="empty">확인 링크가 올바르지 않습니다.<br>문의 '+PHONE+'</div></div>'; return; }
     viewPage(rv, q.k||''); return;
   }
-  Array.prototype.forEach.call(document.querySelectorAll('#tabbar button'), function(b){
-    b.addEventListener('click', function(){ setTab(Number(b.getAttribute('data-tab'))); });
-  });
-  if(q.mode==='admin'){ setTab(3); return; }
-  setTab(1);
+  renderTab1();
 })();
 </script>
 </body>
