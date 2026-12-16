@@ -96,7 +96,7 @@ header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius
 .chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .empty{background:#fff;border-radius:16px;padding:34px 18px;text-align:center;color:var(--muted);font-size:14px;border:1px dashed #dbe2ec}
 .note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#16202c;color:#fff;font-size:13.5px;font-weight:700;
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#16202c;color:#fff;font-size:13.5px;font-weight:700;
   padding:11px 16px;border-radius:22px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center}
 .toast.on{opacity:.96}
 /* teacher page */
@@ -156,6 +156,21 @@ function esc(s){ return String(s===undefined||s===null?'':s).replace(/[&<>"']/g,
 function toast(t){ var el=$('toast'); el.textContent=t; el.className='toast on';
   clearTimeout(el._t); el._t=setTimeout(function(){ el.className='toast'; }, 2100); }
 function telLink(t){ var d=String(t||'').replace(/[^0-9]/g,''); return d? '<a href="tel:'+d+'">'+esc(t)+'</a>' : esc(t); }
+/* 시트 날짜값(Date/ISO/문자열)을 'YYYY-MM-DD HH:mm' 형태로 */
+var MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+function p2(n){ return ('0'+n).slice(-2); }
+function fmtTs(v){
+  if(v===undefined||v===null||v==='') return '';
+  var s=String(v).trim();
+  if(/^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}/.test(s)) return s;
+  var m=s.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})\s+(\d{1,2}):(\d{2})/);
+  if(m && MON[m[1]]) return m[3]+'-'+p2(MON[m[1]])+'-'+p2(m[2])+' '+p2(m[4])+':'+m[5];
+  if(/^\d{4}-\d{2}-\d{2}T/.test(s)){
+    var d=new Date(s);
+    if(!isNaN(d.getTime())) return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes());
+  }
+  return s;
+}
 
 /* ---------- API ---------- */
 function api(action, args, cb){
@@ -216,13 +231,13 @@ function loadData(){
       $('hsub').textContent='오류'; return;
     }
     S.parents = (r.parents||[]).map(function(v,i){
-      return { row:i+2, ts:v[0], guardian:v[1], tel:v[2], child:v[3], place:v[4], from:v[5],
+      return { row:i+2, ts:fmtTs(v[0]), guardian:v[1], tel:v[2], child:v[3], place:v[4], from:v[5],
         hospital:v[6], when:v[7], service:v[8], transport:v[9], condition:v[10],
-        status:v[13]||'대기', teacher:v[14], memo:v[15], startAt:v[16], startPhoto:v[17],
-        finAt:v[18], finRound:v[19], finNote:v[20], finJournal:v[21], finPhotos:v[22], settle:v[23] };
+        status:v[13]||'대기', teacher:v[14], memo:v[15], startAt:fmtTs(v[16]), startPhoto:v[17],
+        finAt:fmtTs(v[18]), finRound:v[19], finNote:v[20], finJournal:v[21], finPhotos:v[22], settle:v[23] };
     });
     S.teachers = (r.teachers||[]).map(function(v,i){
-      return { row:i+2, ts:v[0], name:v[1], tel:v[2], birth:v[3], area:v[4], time:v[5], career:v[6], account:v[7] };
+      return { row:i+2, ts:fmtTs(v[0]), name:v[1], tel:v[2], birth:v[3], area:v[4], time:v[5], career:v[6], account:v[7] };
     });
     $('hsub').textContent='신청 '+S.parents.length+'건 · 선생님 '+S.teachers.length+'명 · '+esc(r.time||'');
     renderMain();
@@ -470,8 +485,8 @@ function parentCard(p){
   if(p.startAt||p.finAt||p.finJournal||p.finPhotos){
     h+='<div class="sect">진행 기록<span class="ln"></span></div>';
     h+='<div class="grid">';
-    if(p.startAt) h+=row('시작', esc(p.startAt));
-    if(p.finAt) h+=row('종료', esc(p.finAt));
+    if(p.startAt) h+=row('시작', esc(fmtTs(p.startAt)));
+    if(p.finAt) h+=row('종료', esc(fmtTs(p.finAt)));
     if(p.finRound) h+=row('회진·전달', esc(p.finRound));
     if(p.finNote) h+=row('식사·복약', esc(p.finNote));
     h+='</div>';
@@ -640,14 +655,14 @@ function renderTeacher(){
     +row('보호자', telLink(i.tel))
     +row('만날 곳', esc(i.place))
     +row('서비스', esc(i.service))
-    +row('시작', esc(i.startAt)||'-')
-    +row('종료', esc(i.finAt)||'-')
+    +row('시작', esc(fmtTs(i.startAt))||'-')
+    +row('종료', esc(fmtTs(i.finAt))||'-')
     +'</div></div>';
 
   /* 1단계 시작 */
   h+='<div class="sect">1. 도착하면 눌러 주세요<span class="ln"></span></div>';
   if(started){
-    h+='<div class="done"><b>간병 시작 : '+esc(i.startAt)+'</b><br>아래에서 오늘 일지를 남겨 주세요.</div>';
+    h+='<div class="done"><b>간병 시작 : '+esc(fmtTs(i.startAt))+'</b><br>아래에서 오늘 일지를 남겨 주세요.</div>';
   } else {
     h+='<div class="field"><label>도착 사진 (선택)</label>'
       +'<label class="file"><input type="file" id="startPhoto" accept="image/*">사진 찍기 / 선택</label>'
@@ -658,7 +673,7 @@ function renderTeacher(){
   /* 2단계 종료 */
   h+='<div class="sect">2. 끝나면 눌러 주세요<span class="ln"></span></div>';
   if(done){
-    h+='<div class="done"><b>오늘 일지를 남겼습니다.</b><br>종료 '+esc(i.finAt)+'<br>확인 후 이틀 내 계좌로 입금됩니다.</div>';
+    h+='<div class="done"><b>오늘 일지를 남겼습니다.</b><br>종료 '+esc(fmtTs(i.finAt))+'<br>확인 후 이틀 내 계좌로 입금됩니다.</div>';
   } else {
     h+='<div class="field"><label>실제 끝난 시간</label><input type="time" id="endTime" value="'+nowHM()+'"></div>'
       +'<div class="field"><label>의사 회진 · 병원 전달사항</label><textarea id="round" placeholder="예) 오전 회진, 특별한 이상 없음 / 보호자께 전달할 말씀"></textarea></div>'
