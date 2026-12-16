@@ -851,7 +851,7 @@
         </div>
       </div>
 
-      <div class="adm-head"><span>환자 / 간병인</span><span>병원 · 병실</span><span>간병 시작</span><span>접수일</span><span>상태</span><span>서류</span></div>
+      <div class="adm-head"><span>환자 / 간병인</span><span>병원 · 병실</span><span>간병 시작</span><span>접수일시</span><span>상태</span><span>서류</span></div>
       <div class="adm-list" id="admList"></div>
       <p style="font-size:12px;color:#8A93A0;margin:10px 2px 30px">행을 누르면 상세 내용과 상태 변경을 할 수 있습니다. 시트(`효효간병_접수관리` · `퇴원·입금접수`)와 항상 같은 내용입니다.<br><b style="color:#B4530F">퇴원 접수</b> 행은 금액·날짜를 고친 뒤 <b style="color:#B4530F">서류 다시 만들고 검수 메일 받기</b>를 할 수 있습니다.</p>
     </div>
@@ -997,7 +997,7 @@ function demoApi(fn, args, cb){
     } else if (fn === 'appCheck'){
       var nm = String(args[0]||'').replace(/\s+/g,''), tel = String(args[1]||'').replace(/[^0-9]/g,'');
       var hit = rows.filter(function(r){ return String(r.patient).replace(/\s+/g,'')===nm && String(r.tel).replace(/[^0-9]/g,'').slice(-8)===tel.slice(-8); });
-      cb({ok:true, list:hit.map(function(r){ return {no:r.no,status:r.status,patient:r.patient,caregiver:r.caregiver,hospital:r.hospital,room:r.room,start:r.start,created:r.ts.slice(0,10),pdfUrl:r.pdfUrl,method:r.method,submittedAt:r.submittedAt||'',admitUrl:r.admitUrl||'',transferUrl:r.transferUrl||''}; })});
+      cb({ok:true, list:hit.map(function(r){ return {no:r.no,status:r.status,patient:r.patient,caregiver:r.caregiver,hospital:r.hospital,room:r.room,start:r.start,created:r.ts.slice(0,16),pdfUrl:r.pdfUrl,method:r.method,submittedAt:r.submittedAt||'',admitUrl:r.admitUrl||'',transferUrl:r.transferUrl||''}; })});
     } else if (fn === 'appCustomerSaveHospital'){
       var t1 = findCustRow();
       if (!t1) return cb({ok:false, message:'접수를 찾지 못했습니다.'});
@@ -1462,6 +1462,17 @@ function doCheck(){
   });
 }
 
+/* 접수일시 — 날짜만 오는 응답은 접수번호(H261215-2136)의 시간을 붙여 'YYYY-MM-DD HH:mm' 로 보여 줍니다 (2026-12-16) */
+function fmtCreated(v, no){
+  var s = String(v||'').trim();
+  var m = s.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if (m) return m[1]+'-'+m[2]+'-'+m[3]+' '+m[4]+':'+m[5];
+  var day = s.slice(0,10);
+  var t = String(no||'').match(/^H-?\d{6,8}-(\d{2})(\d{2})/);
+  if (day && t) return day + ' ' + t[1] + ':' + t[2];
+  return day;
+}
+
 /* 접수 1건 카드 — 병원·호실 수정 + 퇴원 후 서류 올리기 (2026-12-05) */
 function recCard(r){
   var no = esc(r.no);
@@ -1479,7 +1490,7 @@ function recCard(r){
     + '<h3>'+esc(r.patient)+'<small>환자</small></h3>'
     + '<div class="rows">'
     +   '<div>간병인 <b>'+esc(r.caregiver||'-')+'</b></div>'
-    +   '<div>간병 시작 <b>'+(r.start?esc(r.start):'미정')+'</b> · 접수일 <b>'+esc(r.created||'')+'</b></div>'
+    +   '<div>간병 시작 <b>'+(r.start?esc(r.start):'미정')+'</b> · 접수일시 <b>'+esc(fmtCreated(r.created, r.no))+'</b></div>'
     + '</div>'
     + '<div class="eb">'
     +   '<div class="eb-hd">병원명 / 호실<span class="opt-badge">여기서 수정</span></div>'
@@ -1667,7 +1678,7 @@ function renderAdmin(){
       + '<div class="who"><div class="no">'+esc(r.no)+'</div><div class="nm">'+esc(r.patient)+'<small>간병인 '+esc(r.caregiver||'-')+'</small></div></div>'
       + '<div class="mt c-hosp">'+esc(r.hospital||'병원 미정')+(r.room?' · '+esc(r.room):'')+'</div>'
       + '<div class="mt c-start">'+(r.start?esc(r.start):'미정')+'</div>'
-      + '<div class="mt c-date">'+esc(String(r.ts||'').slice(5,10))+' 접수</div>'
+      + '<div class="mt c-date">'+esc(fmtCreated(r.ts, r.no))+' 접수</div>'
       + '<div class="c-status">'+statusBadge(r)+'</div>'
       + '<div class="c-pdf">'+pdf+'</div>'
       + '</article>';
@@ -1699,6 +1710,7 @@ function openSheet(no){
     +   '<dt>보험회사</dt><dd>'+esc(r.insurer||'-')+'</dd>'
     +   '<dt>병원 · 병실</dt><dd>'+esc(r.hospital||'미정')+(r.room?' · '+esc(r.room):'')+'</dd>'
     +   '<dt>간병 시작</dt><dd>'+esc(r.start||'미정')+'</dd>'
+    +   '<dt>접수일시</dt><dd>'+esc(fmtCreated(r.ts, r.no))+'</dd>'
     +   '<dt>일지 받을 곳</dt><dd>'+esc(r.method||'-')+(r.fax?' · 팩스 '+esc(r.fax):'')+(r.email?' · '+esc(r.email):'')+'</dd>'
     +   '<dt>특이사항</dt><dd>'+esc(r.note||'-')+'</dd>'
     + '</dl></div>'
