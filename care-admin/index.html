@@ -526,6 +526,7 @@ function parentCard(p){
   if(p.condition) h+=row('조건', esc(p.condition));
   if(p.source||p.review) h+=row('유입', esc(p.source||'')+(p.review?' · 후기할인 참여':''));
   if(p.insurance) h+=row('보험서류', esc(p.insurance));
+  if(p.allowance) h+=row('사용일당 특약', esc(p.allowance));
   if(p.memo) h+=row('메모', esc(p.memo));
   h+='</div>';
 

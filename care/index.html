@@ -283,6 +283,7 @@ var SERVICES = [
 var PLACES = ['병원 정문·로비 앞','자택 앞','기타'];
 var TRANSPORTS = ['대중교통','택시 (실비 고객 부담)','보호자 자차','해당 없음 (병원 내 돌봄만)'];
 var SOURCES = ['네이버 검색','네이버 블로그','당근마켓','인스타그램·스레드','지인 소개','기타'];
+var ALLOWANCES = ['있음','없음','잘 모름'];
 
 function renderTab1(){
   var f = S.form;
@@ -349,6 +350,9 @@ function renderTab1(){
     +'<span>[선택] 돌봄 후 <b>리뷰·사진 후기</b>(얼굴 모자이크)를 남겨 주시면 <b>3,000원 할인</b> 안내를 보내드립니다.</span></label>'
     +'<label class="check"><input type="checkbox" id="fInsurance"'+(f.insurance?' checked':'')+'>'
     +'<span>[선택] <b>보험 청구·연말정산 서류</b> 발급 안내를 받겠습니다.</span></label>'
+    +'<div class="field" style="margin-top:12px"><label>간병인 사용일당(지원) 특약 유무 <span class="req">*</span></label><div class="chips" data-grp="allowance">';
+  ALLOWANCES.forEach(function(a){ h+='<button type="button" data-v="'+esc(a)+'" class="'+(f.allowance===a?'on':'')+'">'+esc(a)+'</button>'; });
+  h+='</div><div class="note">보험에 <b>간병인 사용일당·지원 특약</b>이 있는지 골라 주세요. 잘 모르시면 ‘잘 모름’을 골라 주세요.</div></div>'
     +'</div>';
 
   /* 약관 */
@@ -356,6 +360,8 @@ function renderTab1(){
     +'<div class="terms"><ul>'
     +'<li><b>종료 시각에 부모님 교대</b>가 원칙이며, <b>교대 지연 시 시간당 20,000원(30분 단위)</b> 추가 요금이 발생합니다.</li>'
     +'<li><b>조기 종료</b> 시에도 최초 신청하신 8시간 기준으로 정산됩니다.</li>'
+    +'<li><b>보험 청구 시 퇴원일 등 8시간 미만 날은</b> 보험사 기준에 따라 지급에서 제외될 수 있으니 <b>가입하신 보험사에 꼭 확인</b>해 주세요.</li>'
+    +'<li><b>입원 병동에 낮 시간 교대 보호자 상주 가능 여부</b>를 미리 확인하시고, <b>오전에 간호사실에 말씀 후 보호자 출입증을 인계</b>해 주세요.</li>'
     +'<li><b>24시간 전 취소는 무료</b>이며, 24시간 이내 취소·노쇼 시 <b>20,000원</b>의 취소 수수료가 발생합니다.</li>'
     +'<li>선생님은 <b>의료인이 아닙니다.</b> 진단·의학적 조언·투약·대리서명·처방전 대리 수령은 하지 않으며, 의사 회진·진료 내용은 <b>사실 그대로만 메모</b>해 전달합니다.</li>'
     +'<li>돌봄 시작·종료 시 <b>도착 인증 사진과 시간</b>이 실시간으로 전달됩니다.</li>'
@@ -387,6 +393,9 @@ function bindTab1(){
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-grp="transport"] button'), function(b){
     b.addEventListener('click', function(){ f.transport=b.getAttribute('data-v'); renderTab1(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-grp="allowance"] button'), function(b){
+    b.addEventListener('click', function(){ f.allowance=b.getAttribute('data-v'); renderTab1(); });
   });
   function keep(id,key){ var el=$(id); if(el) el.addEventListener('input', function(){ f[key]=el.value; }); }
   keep('fFrom','from'); keep('fHospital','hospital'); keep('fChild','child');
@@ -420,6 +429,7 @@ function submitParent(){
   else if(!f.child) problem='아이 학년·성별과 특이사항을 적어 주세요.';
   else if(!f.guardian) problem='보호자 성함을 적어 주세요.';
   else if(digits(f.tel).length<9) problem='연락처를 정확히 적어 주세요.';
+  else if(!f.allowance) problem='간병인 사용일당(지원) 특약 유무를 골라 주세요.';
   else if(!f.agree) problem='이용·요금 안내와 개인정보 제공에 동의해 주세요.';
   if(problem){ toast(problem); return; }
   var place = f.place==='기타' ? ('기타: '+(f.placeEtc||'')) : f.place;
@@ -429,10 +439,10 @@ function submitParent(){
     place:place, from:f.from, hospital:f.hospital, when:whenText(f),
     service:f.service, transport:f.transport, condition:f.condition||'',
     source:f.source||'', review:f.review?'네, 참여 희망합니다':'',
-    insurance:!!f.insurance, agree:!!f.agree
+    insurance:!!f.insurance, allowance:f.allowance||'', agree:!!f.agree
   }], function(r){
     if(!r||!r.ok){ btn.disabled=false; btn.textContent='신청서 보내기'; toast((r&&r.message)||'접수하지 못했습니다.'); return; }
-    S.form={}; renderDoneParent(r, {guardian:f.guardian, child:f.child, hospital:f.hospital, when:whenText(f), service:f.service, place:place});
+    S.form={}; renderDoneParent(r, {guardian:f.guardian, child:f.child, hospital:f.hospital, when:whenText(f), service:f.service, place:place, allowance:f.allowance||''});
   });
 }
 
@@ -446,6 +456,7 @@ function renderDoneParent(r, s){
     +row('병원', esc(s.hospital))
     +row('일정', esc(fmtTs(s.when)))
     +row('서비스', esc(s.service))
+    +row('사용일당 특약', esc(s.allowance))
     +row('만날 곳', esc(s.place))
     +row('접수번호', '#'+esc(r.row))
     +'</div></div>';
