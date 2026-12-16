@@ -20,7 +20,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
-  font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+  font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
 button{font-family:inherit;cursor:pointer}
 a{color:var(--blue)}
 .wrap{max-width:720px;margin:0 auto;padding:0 14px 90px}
@@ -222,6 +222,8 @@ function fmtTs(v){
   if(/^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}/.test(s)) return s;
   var m=s.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})\s+(\d{1,2}):(\d{2})/);
   if(m && MON[m[1]]) return m[3]+'-'+p2(MON[m[1]])+'-'+p2(m[2])+' '+p2(m[4])+':'+m[5];
+  var d2=s.match(/^[A-Z][a-z]{2} ([A-Z][a-z]{2}) (\d{1,2}) (\d{4}) (\d{1,2}):(\d{2})/);
+  if(d2 && MON[d2[1]]) return d2[3]+'-'+p2(MON[d2[1]])+'-'+p2(d2[2])+' '+p2(d2[4])+':'+d2[5];
   if(/^\d{4}-\d{2}-\d{2}T/.test(s)){
     var d=new Date(s);
     if(!isNaN(d.getTime())) return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes());
@@ -394,7 +396,7 @@ function whenText(f){
   if(!f.date) return '';
   var p=f.date.split('-');
   if(p.length!==3) return '';
-  return Number(p[1])+'/'+Number(p[2])+' '+(f.time||'09:00');
+  return Number(p[1])+'월 '+Number(p[2])+'일 '+(f.time||'09:00');
 }
 
 function submitParent(){
