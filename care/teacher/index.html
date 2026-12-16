@@ -273,7 +273,7 @@ function fallback(text,done){
 /* ============================================================
    2. 선생님 지원
    ============================================================ */
-var TIMES = ['평일 오전 (4시간)','평일 오후 (4시간)','평일 종일 (8시간)','주말 오전','주말 오후','주말 종일','공휴일'];
+var TIMES = ['평일 07:00~15:00','평일 08:00~16:00','평일 09:00~17:00','주말(8시간)','공휴일'];
 
 function renderTab2(){
   var f=S.tform;
@@ -281,7 +281,8 @@ function renderTab2(){
   var h='<div class="wrap">';
   h+='<div class="hero"><h1>창원 초·중·고 입원 돌봄 · 동행 선생님 모집</h1>'
     +'<p>아이 곁에서 낮 시간을 지켜 주실 선생님을 찾습니다.</p>'
-    +'<div class="badge"><span class="dot">₩</span><span>급여: <b>공고·매칭 시 안내 기준</b> 적용 (프리랜서 · 3.3% 원천징수 공제 후 <b>이틀 내 계좌 지급</b>)</span></div>'
+    +'<div class="badge"><span class="dot">✓</span><span>대상: <b>초·중·고 학생만 (만 7~19세)</b></span></div>'
+    +'<div class="badge"><span class="dot">₩</span><span>급여: <b>시급 12,000~15,000원</b> (경력·조건별 차등 · 프리랜서 3.3% 원천징수 후 완료 확인 이틀 내 입금)</span></div>'
     +'<div class="badge"><span class="dot">✓</span><span>활동 기준: <b>용모 단정, 금연, 시간 약속 엄수</b> (부모님 요청 시 교체 배정 가능)</span></div>'
     +'</div>';
 
@@ -303,7 +304,7 @@ function renderTab2(){
     +'<input type="text" id="tAccount" value="'+esc(f.account||'')+'" placeholder="지금 비워 두셔도 됩니다 — 첫 배정 종료 시 입력 가능">'
     +'<div class="note">지금 적지 않으시면 <b>첫 배정 확정·종료 때</b> 받습니다. (관리자도 수정할 수 있습니다)</div></div>'
     +'<label class="check req"><input type="checkbox" id="tAgree1"'+(f.agree1?' checked':'')+'>'
-    +'<span><b>(필수)</b> 공고·매칭 시 안내되는 시급·근무 기준과 <b>일괄 정산</b>, 인근 지역 매칭에 동의합니다.</span></label>'
+    +'<span><b>(필수)</b> 급여(시급 12,000~15,000원)·근무 기준과 <b>일괄 정산</b>, 인근 지역 매칭에 동의합니다.</span></label>'
     +'<label class="check req"><input type="checkbox" id="tAgree2"'+(f.agree2?' checked':'')+'>'
     +'<span><b>(필수)</b> 신분 확인·현장 준수 사항에 동의하며, <b>성범죄·아동학대 전력이 없음</b>을 확약합니다.</span></label>'
     +'</div>';
@@ -356,7 +357,7 @@ function submitTeacher(){
 function renderDoneTeacher(name){
   var h='<div class="wrap">';
   h+='<div class="done"><h2>✓ 지원서가 접수되었습니다</h2>'
-    +'<p>'+esc(name||'')+' 선생님, 감사합니다.<br>확인 후 <b>공고·매칭 시 안내 기준</b>으로 연락드리겠습니다.</p></div>';
+    +'<p>'+esc(name||'')+' 선생님, 감사합니다.<br>확인 후 <b>시급 12,000~15,000원(경력·조건별)</b> 기준으로 연락드리겠습니다.</p></div>';
   h+='<div class="card"><h3>다음 단계</h3><div class="sub">면접·배정 확정 시 카톡 채널로 <b>자격증·신분증(주민번호 뒷자리 가림)</b> 사진을 보내주시면 됩니다.</div>'
     +'<div class="note" style="margin-top:0">지금 바로 보내지 않으셔도 됩니다. 입금 계좌는 첫 배정 종료 때 알려 주셔도 됩니다.</div></div>';
   h+='<button class="btn k full" id="btnKakaoT">카카오톡 채널 \'효효간병\' 열기</button>';

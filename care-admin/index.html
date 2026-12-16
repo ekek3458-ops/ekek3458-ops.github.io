@@ -337,6 +337,14 @@ var NEAR = { '창원':['김해','함안','창녕','밀양','의령','마산','�
              '부산':['김해','양산','창원'] };
 var CAREER = ['보육교사','유치원','어린이집','요양보호사','간호조무사','간호사','교사','강사','베이비시터','아이돌봄','경력','자격','복지사','사회복지'];
 var TWORDS = ['오전','오후','평일','주말','종일','등하교','야간','새벽','저녁','공휴일'];
+/* '07:00~15:00' → '07~15' 같은 시간대 키 */
+function timeBands(s){
+  var out=[], re=/(\d{1,2}):?\d{0,2}\s*[~\-–]\s*(\d{1,2}):?\d{0,2}/g, m;
+  while((m=re.exec(String(s||'')))!==null){
+    out.push(('0'+m[1]).slice(-2)+'~'+('0'+m[2]).slice(-2));
+  }
+  return out;
+}
 
 function norm(s){ return String(s||'').toLowerCase().replace(/[\s()\[\]{}·,.\/~\-_]/g,''); }
 function regions(text){
@@ -371,9 +379,21 @@ function scoreOf(p,t){
   for(var f=0;f<fTok.length;f++){ var ft=fTok[f];
     if(/동$|읍$|면$|구$/.test(ft) && area.indexOf(norm(ft))>=0){ sc+=18; why.push('출발지 '+ft+' 일치'); break; }
     if(CITIES.indexOf(ft)>=0 && area.indexOf(norm(ft))>=0){ sc+=8; why.push('출발지 '+ft+'권'); break; } }
-  var when=String(p.when||'')+' '+String(p.service||''), th=0;
+  var when=String(p.when||'')+' '+String(p.service||''), ttime=String(t.time||''), th=0;
+  var pBands=timeBands(when), tBands=timeBands(ttime), bandHit=false;
+  for(var pb=0;pb<pBands.length;pb++){
+    if(tBands.indexOf(pBands[pb])>=0){ bandHit=true; th++; if(th<=2) why.push(pBands[pb]+' 가능'); break; }
+  }
+  if(!bandHit){
+    for(var pb2=0;pb2<pBands.length && !bandHit;pb2++){
+      var sh=pBands[pb2].split('~')[0];
+      for(var tb=0;tb<tBands.length;tb++){
+        if(tBands[tb].split('~')[0]===sh){ bandHit=true; th++; if(th<=2) why.push(sh+'시 시작 가능'); break; }
+      }
+    }
+  }
   for(var w=0;w<TWORDS.length;w++){ var word=TWORDS[w];
-    if(when.indexOf(word)>=0 && String(t.time||'').indexOf(word)>=0){ th++; if(th<=2) why.push(word+' 가능'); } }
+    if(when.indexOf(word)>=0 && ttime.indexOf(word)>=0){ th++; if(th<=2) why.push(word+' 가능'); } }
   sc+=Math.min(th*5,10);
   var want=String(p.condition||'')+' '+String(p.child||''), ch=0;
   for(var c=0;c<CAREER.length;c++){ var cw=CAREER[c];

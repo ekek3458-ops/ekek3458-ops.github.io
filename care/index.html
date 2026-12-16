@@ -274,9 +274,9 @@ function fallback(text,done){
    1. 부모님용 — 돌봄·동행 신청
    ============================================================ */
 var SERVICES = [
-  { v:'4시간 반일 돌봄 (오전) — 80,000원', name:'4시간 반일 돌봄 (오전)', price:'80,000원', sub:'오전 4시간' },
-  { v:'4시간 반일 돌봄 (오후) — 80,000원', name:'4시간 반일 돌봄 (오후)', price:'80,000원', sub:'오후 4시간' },
-  { v:'8시간 종일 돌봄 (09:00~18:00, 휴식 1시간·실 8시간) — 150,000원', name:'8시간 종일 돌봄', price:'150,000원', sub:'09:00~18:00 · 휴식 1시간 · 실 8시간' },
+  { v:'8시간 종일 돌봄 (07:00~15:00) — 150,000원', name:'8시간 종일 돌봄', price:'150,000원', sub:'07:00 ~ 15:00 (8시간)' },
+  { v:'8시간 종일 돌봄 (08:00~16:00) — 150,000원', name:'8시간 종일 돌봄', price:'150,000원', sub:'08:00 ~ 16:00 (8시간)' },
+  { v:'8시간 종일 돌봄 (09:00~17:00) — 150,000원', name:'8시간 종일 돌봄', price:'150,000원', sub:'09:00 ~ 17:00 (8시간)' },
   { v:'입원 동행', name:'입원 동행', price:'', sub:'입원 수속 동행' },
   { v:'퇴원 동행', name:'퇴원 동행', price:'', sub:'퇴원 수속 동행' }
 ];
@@ -290,9 +290,11 @@ function renderTab1(){
   h+='<div class="hero">'
     +'<h1>아이 입원, 낮 동안 믿고 맡기세요</h1>'
     +'<p>창원 초·중·고 입원 돌봄 · 입퇴원 동행</p>'
-    +'<div class="badge"><span class="dot">✓</span><span>만 6세~고등학생 <b>입원 낮 돌봄 · 입퇴원 동행</b></span></div>'
+    +'<div class="badge"><span class="dot">✓</span><span><b>맞벌이·한부모·조손가정 아이 입원 시 낮 시간 돌봄</b></span></div>'
+    +'<div class="badge"><span class="dot">✓</span><span><b>초·중·고 학생만 (만 7~19세)</b> 입원 낮 돌봄 · 입·퇴원 동행</span></div>'
     +'<div class="badge"><span class="dot">!</span><span><b>최소 3일 전 신청 권장</b> (당일·임박 시 연결이 어려울 수 있습니다)</span></div>'
     +'<div class="badge"><span class="dot">₩</span><span>예약 확정 시 <b>선입금</b> · 성향이 맞지 않으면 <b>선생님 교체 가능</b></span></div>'
+    +'<div class="badge"><span class="dot">⏱</span><span><b>종료 시각에 부모님 교대 원칙</b> · 교대 지연 시 <b>시간당 20,000원(30분 단위)</b> 추가 요금 발생</span></div>'
     +'</div>';
 
   /* 서비스 */
@@ -304,7 +306,7 @@ function renderTab1(){
       +(s.price?'<span class="price">'+esc(s.price)+'</span>':'<span class="price">문의</span>')
       +'</button>';
   });
-  h+='</div><div class="note">입원 동행·퇴원 동행은 병원·일정에 따라 요금을 안내드립니다. 2일 이상은 카카오톡으로 알려 주세요.</div></div>';
+  h+='</div><div class="note">입원 동행·퇴원 동행은 병원·일정에 따라 요금을 안내드립니다. 2일 이상은 카카오톡으로 알려 주세요. 종료 시각에 부모님 교대가 원칙이며, 교대가 지연되면 시간당 20,000원(30분 단위)이 추가됩니다.</div></div>';
 
   /* 만날 장소 */
   h+='<div class="card"><h3>2. 만날 장소 · 이동</h3>'
@@ -352,7 +354,8 @@ function renderTab1(){
   /* 약관 */
   h+='<div class="card"><h3>5. 꼭 확인해 주세요</h3>'
     +'<div class="terms"><ul>'
-    +'<li><b>조기 종료</b> 시에도 최초 신청하신 시간 기준으로 정산되며, <b>초과 시 30분당 10,000원</b>이 추가됩니다.</li>'
+    +'<li><b>종료 시각에 부모님 교대</b>가 원칙이며, <b>교대 지연 시 시간당 20,000원(30분 단위)</b> 추가 요금이 발생합니다.</li>'
+    +'<li><b>조기 종료</b> 시에도 최초 신청하신 8시간 기준으로 정산됩니다.</li>'
     +'<li><b>24시간 전 취소는 무료</b>이며, 24시간 이내 취소·노쇼 시 <b>20,000원</b>의 취소 수수료가 발생합니다.</li>'
     +'<li>선생님은 <b>의료인이 아닙니다.</b> 진단·의학적 조언·투약·대리서명·처방전 대리 수령은 하지 않으며, 의사 회진·진료 내용은 <b>사실 그대로만 메모</b>해 전달합니다.</li>'
     +'<li>돌봄 시작·종료 시 <b>도착 인증 사진과 시간</b>이 실시간으로 전달됩니다.</li>'
@@ -372,7 +375,12 @@ function renderTab1(){
 function bindTab1(){
   var f = S.form;
   Array.prototype.forEach.call(document.querySelectorAll('.svc button'), function(b){
-    b.addEventListener('click', function(){ f.service=b.getAttribute('data-v'); renderTab1(); });
+    b.addEventListener('click', function(){
+      f.service=b.getAttribute('data-v');
+      var m=/\((\d{2}:\d{2})~\d{2}:\d{2}\)/.exec(f.service);
+      if(m) f.time=m[1];
+      renderTab1();
+    });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-grp="place"] button'), function(b){
     b.addEventListener('click', function(){ f.place=b.getAttribute('data-v'); renderTab1(); });
