@@ -625,7 +625,7 @@ function setSettle(row, st){
 }
 
 /* ---------- 선생님 화면 (?mode=teacher&row=N) ---------- */
-var T = { row:0, info:null, photos:[], startPhotos:[], submitted:false };
+var T = { row:0, info:null, photos:[], startPhotos:[], submitted:false, name:'' };
 
 function teacherPage(row){
   $('btnReload').style.display='none'; $('btnOut').style.display='none';
@@ -639,7 +639,7 @@ function teacherPage(row){
         +'<span style="font-size:12.5px">문의 '+PHONE+'</span></div></div>';
       return;
     }
-    T.info=r; renderTeacher();
+    T.info=r; T.name=String(r.teacher||'').split('(')[0].trim(); renderTeacher();
   });
 }
 
@@ -658,6 +658,9 @@ function renderTeacher(){
     +row('시작', esc(fmtTs(i.startAt))||'-')
     +row('종료', esc(fmtTs(i.finAt))||'-')
     +'</div></div>';
+
+  /* 선생님 성함 */
+  h+='<div class="field"><label>선생님 성함</label><input type="text" id="tName" value="'+esc(T.name)+'" placeholder="성함을 적어 주세요"></div>';
 
   /* 1단계 시작 */
   h+='<div class="sect">1. 도착하면 눌러 주세요<span class="ln"></span></div>';
@@ -690,6 +693,8 @@ function renderTeacher(){
 function nowHM(){ var d=new Date(); var h=('0'+d.getHours()).slice(-2), m=('0'+d.getMinutes()).slice(-2); return h+':'+m; }
 
 function bindTeacher(){
+  var tn=$('tName');
+  if(tn) tn.addEventListener('input', function(){ T.name=tn.value; });
   var sp=$('startPhoto');
   if(sp) sp.addEventListener('change', function(){ pickPhotos(sp.files, T.startPhotos, 'startThumbs'); });
   var jp=$('journalPhotos');
@@ -725,7 +730,8 @@ function compress(file, cb){
 
 function doStart(){
   var btn=$('btnStart'); btn.disabled=true; btn.textContent='보내는 중…';
-  api('report',[T.row,{kind:'start', stamp:stampNow(), teacherName:T.info.teacher, photos:T.startPhotos}], function(r){
+  var nm=(($('tName')||{}).value||T.name||'').trim(); T.name=nm;
+  api('report',[T.row,{kind:'start', stamp:stampNow(), teacherName:nm, photos:T.startPhotos}], function(r){
     if(!r||!r.ok){ btn.disabled=false; btn.textContent='🟢 간병 시작합니다'; toast((r&&r.message)||'저장하지 못했습니다.'); return; }
     T.info.startAt=r.stamp||stampNow(); renderTeacher(); toast('시작을 알렸습니다. 대표님께 텔레그램으로 전달됐어요.');
   });
@@ -734,12 +740,13 @@ function doEnd(){
   var endTime=($('endTime').value||'').trim();
   var round=($('round').value||'').trim();
   var note=($('note').value||'').trim();
+  var nm=(($('tName')||{}).value||T.name||'').trim(); T.name=nm;
   if(!endTime){ toast('실제 끝난 시간을 입력해 주세요.'); return; }
   if(!round && !note){ toast('회진 내용이나 특이사항을 한 줄이라도 적어 주세요.'); return; }
   var btn=$('btnEnd'); btn.disabled=true; btn.textContent='보내는 중…';
   var stamp=stampNow()+' ('+endTime+' 종료)';
-  var journal=buildJournal(T.info, endTime, round, note);
-  api('report',[T.row,{kind:'finish', stamp:stamp, teacherName:T.info.teacher, round:round, note:note, journal:journal, photos:T.photos}], function(r){
+  var journal=buildJournal(T.info, endTime, round, note, nm);
+  api('report',[T.row,{kind:'finish', stamp:stamp, teacherName:nm, round:round, note:note, journal:journal, photos:T.photos}], function(r){
     if(!r||!r.ok){ btn.disabled=false; btn.textContent='🔵 간병 끝났어요'; toast((r&&r.message)||'저장하지 못했습니다.'); return; }
     T.info.finAt=stamp; T.journal=journal; renderTeacher();
     $('app').insertAdjacentHTML('beforeend','<div class="tp"><div class="done"><b>보호자님께 보낼 일지</b>'
@@ -755,11 +762,11 @@ function stampNow(){
   function p(n){ return ('0'+n).slice(-2); }
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
 }
-function buildJournal(i, endTime, round, note){
+function buildJournal(i, endTime, round, note, name){
   return ['[효효간병 돌봄 일지]',
     '· 보호자 : '+(i.guardian||'')+(i.child?' / 아이 : '+i.child:''),
     '· 병원 : '+(i.hospital||''),
-    '· 담당 : '+(i.teacher?String(i.teacher).split('(')[0].trim():'')+' 선생님',
+    '· 담당 : '+((name||String(i.teacher||'').split('(')[0].trim()))+' 선생님',
     '· 실제 종료 : '+endTime,
     '',
     '· 의사 회진 · 병원 전달사항',
