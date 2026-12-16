@@ -526,7 +526,6 @@
 
       <section class="card">
         <div class="sec-head"><span class="sec-no">3</span><h2>보호자(신청인) 정보</h2></div>
-        <p class="sec-desc">계약서의 구인자(보호자) 성명으로 쓰입니다. 맞는 것을 골라 주세요.</p>
 
         <div class="gmode" id="gmodeRow" role="radiogroup" aria-label="보호자(신청인) 선택">
           <label class="gopt" data-mode="caregiver">
@@ -563,7 +562,7 @@
 
       <section class="card">
         <div class="sec-head"><span class="sec-no">4</span><h2>간병 정보</h2></div>
-        <p class="sec-desc">병원명은 꼭 적어 주세요. 호실은 아직 모르시면 비워 두셔도 됩니다.</p>
+        <p class="sec-desc">병원명·호실은 아직 모르시면 비워 두셔도 됩니다.</p>
         <div class="grid two">
           <div class="field">
             <label class="fl" for="f-insurer">가입 보험회사<span class="opt">선택</span></label>
@@ -580,7 +579,7 @@
             <input type="date" id="f-start">
           </div>
           <div class="field" data-f="hospital" style="grid-column:1/-1">
-            <label class="fl" for="f-hospital">병원명<span class="req">*</span></label>
+            <label class="fl" for="f-hospital">병원명<span class="opt">선택</span></label>
             <input type="text" class="dash" id="f-hospital" placeholder="예: 창원한마음병원" autocomplete="off">
           </div>
           <div class="field" style="grid-column:1/-1">
@@ -590,7 +589,7 @@
         </div>
         <div class="fieldnote">
           <span>💡</span>
-          <span><b>병원명은 꼭 적어 주세요.</b> 호실은 아직 모르시면 비워 두고, 입원 후 '내 접수 확인'으로 다시 들어와 적어 주세요.</span>
+          <span>아직 모르시면 비워 두고, 입원 후 '내 접수 확인'으로 다시 들어와 적어 주세요.</span>
         </div>
 
         <div class="field" data-f="method" style="margin-top:16px">
@@ -1158,7 +1157,7 @@ function collect(){
     extra3: '',
     insurer: $('f-insurer').value,
     start: $('f-start').value,
-    // 병원명은 필수, 호실은 선택 (2026-12-06) — 서버는 '병원명'·'병실' 열에 각각 저장합니다.
+    // 병원명·호실 모두 선택 (2026-12-16) — 서버는 '병원명'·'병실' 열에 각각 저장합니다.
     hospital: $('f-hospital').value.trim(),
     room: $('f-room').value.trim(),
     method: (document.querySelector('input[name="method"]:checked')||{}).value || '',
@@ -1173,7 +1172,7 @@ function collect(){
 }
 function validate(p){
   var bad = [];
-  ['patient','patientBirth','tel','caregiver','careBirth','hospital','method','signature'].forEach(function(k){ markErr(k,false); });
+  ['patient','patientBirth','tel','caregiver','careBirth','method','signature'].forEach(function(k){ markErr(k,false); });
   if (!p.patient){ markErr('patient',true); bad.push('patient'); }
   if (p.patientBirth.length!==6){ markErr('patientBirth',true); bad.push('patientBirth'); }
   if (digits(p.tel).length<9 || digits(p.tel).length>11){ markErr('tel',true); bad.push('tel'); }
@@ -1181,7 +1180,6 @@ function validate(p){
   if (!p.caregiver){ markErr('caregiver',true); bad.push('caregiver'); }
   if (p.careBirth.length!==6){ markErr('careBirth',true); bad.push('careBirth'); }
   if (p.careTel && (digits(p.careTel).length<9 || digits(p.careTel).length>11)){ markErr('careTel',true); bad.push('careTel'); }
-  if (!p.hospital){ markErr('hospital',true); bad.push('hospital'); }
   if (!p.method){ markErr('method',true); bad.push('method'); }
   if (!p.signature){ markErr('signature',true); bad.push('signature'); }
   if (careRows().length){
