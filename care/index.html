@@ -435,7 +435,7 @@ function renderDoneParent(r, s){
     +row('보호자', esc(s.guardian))
     +row('아이', esc(s.child))
     +row('병원', esc(s.hospital))
-    +row('일정', esc(s.when))
+    +row('일정', esc(fmtTs(s.when)))
     +row('서비스', esc(s.service))
     +row('만날 곳', esc(s.place))
     +row('접수번호', '#'+esc(r.row))
@@ -687,7 +687,7 @@ function msgParent(p,t){
     '',
     '· 담당 선생님 : '+nm+' 선생님',
     '· 연락처 : '+(tl||PHONE),
-    '· 일정 : '+(p.when||''),
+    '· 일정 : '+fmtTs(p.when),
     '· 만날 장소 : '+(p.place||''),
     '· 병원 : '+(p.hospital||''),
     '· 서비스 : '+(p.service||''),
@@ -713,7 +713,7 @@ function msgTeacher(p,t){
     '· 병원 : '+(p.hospital||''),
     '· 출발지 : '+(p.from||''),
     '· 만날 장소 : '+(p.place||''),
-    '· 일정 : '+(p.when||''),
+    '· 일정 : '+fmtTs(p.when),
     '· 서비스 : '+(p.service||''),
     '',
     '도착하시면 아래 링크에서 [간병 시작합니다]를 눌러 주세요.',
@@ -775,7 +775,7 @@ function parentCard(p){
   h+=row('보호자', esc(p.guardian)+' · '+telLink(p.tel));
   h+=row('아이', esc(p.child));
   h+=row('병원', esc(p.hospital));
-  h+=row('일정', esc(p.when));
+  h+=row('일정', esc(fmtTs(p.when)));
   h+=row('출발지', esc(p.from));
   h+=row('만날 곳', esc(p.place));
   h+=row('서비스', esc(p.service));
@@ -1001,7 +1001,7 @@ function renderTeacher(){
   var h='<div class="tp">';
   h+='<div class="card top">'
     +'<h3>'+esc(i.guardian||'')+'님 돌봄'+(done?' <span class="badge2 b-done">완료</span>':(started?' <span class="badge2 b-match">진행 중</span>':''))+'</h3>'
-    +'<div class="sub">'+esc(i.hospital||'')+' · '+esc(i.when||'')+'</div>'
+    +'<div class="sub">'+esc(i.hospital||'')+' · '+esc(fmtTs(i.when))+'</div>'
     +'<div class="grid">'
     +row('아이', esc(i.child))
     +row('보호자', telLink(i.tel))
@@ -1155,7 +1155,7 @@ function renderView(v){
   var cls = st==='완료' ? 'b-done' : (st==='진행 중' ? 'b-match' : 'b-wait');
   var h='<div class="pv">';
   h+='<div class="card top"><h3>'+esc(v.guardian||'')+'님 돌봄 <span class="badge2 '+cls+'">'+esc(st)+'</span></h3>'
-    +'<div class="sub">'+esc(v.hospital||'')+' · '+esc(v.when||'')+'</div>'
+    +'<div class="sub">'+esc(v.hospital||'')+' · '+esc(fmtTs(v.when))+'</div>'
     +'<div class="steps">'
     +'<div class="s '+(st==='대기'?'cur':'on')+'"><div class="c"></div>접수</div>'
     +'<div class="s '+(st==='진행 중'?'cur':(st==='완료'?'on':''))+'"><div class="c"></div>돌봄 시작</div>'
