@@ -1,9 +1,9 @@
 /* 부모님 돌봄·동행 신청 화면 (기본 /care/ 에서만 불러옵니다) */
-function contactButtons(){
-  return '<div class="contact">'
-    +'<a class="btn k" href="'+KAKAO+'" target="_blank" rel="noopener">💬 카톡 채널 상담</a>'
-    +'<a class="btn p" href="tel:'+digits(PHONE)+'">📞 전화 문의<small>'+PHONE+'</small></a>'
-    +'</div>';
+function contactButtons(pos){
+  var kakao='<a class="btn k" href="'+KAKAO+'" target="_blank" rel="noopener">💬 카카오톡 채널 상담</a>';
+  var phone='<a class="btn p" href="tel:'+digits(PHONE)+'">📞 전화 문의<small>'+PHONE+'</small></a>';
+  if(pos==='top') return '<div class="contact one">'+kakao+'</div>';
+  return '<div class="contact">'+phone+kakao+'</div>';
 }
 function traitsText(f){
   var list = (f.traits||[]).slice();
@@ -22,10 +22,9 @@ function renderTab1(){
     +'<div class="badge"><span class="dot">✓</span><span><b>맞벌이·한부모·조손가정 아이 입원 시 낮 시간 돌봄</b></span></div>'
     +'<div class="badge"><span class="dot">✓</span><span><b>초·중·고 학생만 (만 7~19세)</b> 입원 낮 돌봄 · 입·퇴원 동행 · 외래 동행</span></div>'
     +'<div class="badge"><span class="dot">!</span><span><b>최소 3일 전 신청 권장</b> (당일·임박 시 연결이 어려울 수 있습니다)</span></div>'
-    +'<div class="badge"><span class="dot">₩</span><span>예약 확정 시 <b>선입금</b> · 성향이 맞지 않으면 <b>선생님 교체 가능</b></span></div>'
-    +'<div class="badge"><span class="dot">⏱</span><span><b>종료 시각에 부모님 교대 원칙</b> · 교대 지연 시 <b>시간당 20,000원(30분 단위)</b> 추가 요금 발생</span></div>'
+    +'<div class="badge"><span class="dot">⏱</span><span><b>종료 시각 인계 원칙</b> (교대 지연 시 <b>시간당 20,000원(30분 단위)</b> 추가 · 고등학생 등 자립 가능 시 <b>보호자 교대 생략 가능</b>)</span></div>'
     +'</div>';
-  h+=contactButtons();
+  h+=contactButtons('top');
 
   /* 1. 서비스 */
   h+='<div class="card"><h3>1. 서비스·요금 선택 <span class="badge2 b-match">필수</span></h3>'
@@ -90,8 +89,15 @@ function renderTab1(){
     +'<div class="field"><label>보호자 성함 <span class="req">*</span></label><input type="text" id="fGuardian" value="'+esc(f.guardian||'')+'" placeholder="예) 김서연"></div>'
     +'<div class="field"><label>연락처 <span class="req">*</span></label><input type="tel" id="fTel" value="'+esc(f.tel||'')+'" placeholder="010-0000-0000"></div>'
     +'</div>'
+    +'<div class="field"><label>원하시는 선생님 유형 <span style="color:var(--muted);font-weight:700">— 선택</span></label><div class="typepicks" data-grp="ttype">';
+  TEACHER_TYPES.forEach(function(x){
+    h+='<button type="button" data-v="'+esc(x.v)+'" class="'+(f.teacherType===x.v?'on':'')+'">'
+      +'<b>'+esc(x.v)+'</b><small>'+esc(x.s)+'</small></button>';
+  });
+  h+='</div>'
+    +'<div class="note">상해·수술처럼 집중 케어가 필요하면 <b>경력 선생님</b>, 일반 입원·외래·소통 위주면 <b>전공 대학생</b>, 빨리 배정받고 싶으면 <b>유형 무관</b>을 골라 주세요.</div></div>'
     +'<div class="field"><label>원하시는 선생님 조건 (선택)</label>'
-    +'<input type="text" id="fCondition" value="'+esc(f.condition||'')+'" placeholder="예) 40~50대 여성"></div>'
+    +'<input type="text" id="fCondition" value="'+esc(f.condition||'')+'" placeholder="예) 남자 선생님 희망 / 40~50대"></div>'
     +'<div class="field"><label>어떻게 알게 되셨나요? (선택)</label><select id="fSource"><option value="">선택 안 함</option>';
   SOURCES.forEach(function(s){ h+='<option value="'+esc(s)+'"'+(f.source===s?' selected':'')+'>'+esc(s)+'</option>'; });
   h+='</select></div>'
@@ -125,13 +131,16 @@ function renderTab1(){
     +'<li>돌봄 시작·종료 시 <b>도착 인증 사진과 시간</b>이 실시간으로 전달됩니다.</li>'
     +'<li>배정된 담당 선생님께 돌봄 수행을 위해 <b>보호자 성함·연락처, 병원·일정, 만날 장소, 아이 연락처·주의사항</b>이 제공됩니다.</li>'
     +'</ul></div>'
+    +'<div class="quote" style="margin-top:9px">선생님 매칭 완료 시 <b>선입금</b> · 성향이 맞지 않으면 <b>선생님 교체 가능</b></div>'
+    +'<label class="check req"><input type="checkbox" id="fNurse"'+(f.nurse?' checked':'')+'>'
+    +'<span><b>(필수)</b> 중요한 진료·동의·회진 연락은 <b>보호자에게 직접</b> 오도록 <b>간호사실에 미리 전달</b>하겠습니다.</span></label>'
     +'<label class="check req"><input type="checkbox" id="fAgree"'+(f.agree?' checked':'')+'>'
     +'<span><b>(필수)</b> 위 내용을 확인했고, 개인정보 수집·이용 및 담당 선생님 제3자 제공에 동의합니다.</span></label>'
     +'</div>';
 
   h+='<button class="btn p full" id="fSubmit">신청서 보내기</button>'
     +'<div class="note" style="text-align:center;margin-bottom:10px">접수 후 담당 선생님과 일정을 문자로 안내드립니다.</div>';
-  h+=contactButtons();
+  h+=contactButtons('bottom');
   h+='</div>';
   $('app').innerHTML = h;
   bindTab1();
@@ -155,6 +164,7 @@ function bindTab1(){
   single('outpatient','outpatient');
   single('transport','transport');
   single('allowance','allowance');
+  single('ttype','teacherType');
   Array.prototype.forEach.call(document.querySelectorAll('[data-grp="traits"] button'), function(b){
     b.addEventListener('click', function(){
       var v=b.getAttribute('data-v'); var list=(f.traits||[]).slice();
@@ -174,6 +184,7 @@ function bindTab1(){
   var rv=$('fReview'); if(rv) rv.addEventListener('change', function(){ S.form.review=rv.checked; });
   var ins=$('fInsurance'); if(ins) ins.addEventListener('change', function(){ S.form.insurance=ins.checked; });
   var fc=$('fFamilyCare'); if(fc) fc.addEventListener('change', function(){ S.form.familyCare=fc.checked; });
+  var nu=$('fNurse'); if(nu) nu.addEventListener('change', function(){ S.form.nurse=nu.checked; });
   var ag=$('fAgree'); if(ag) ag.addEventListener('change', function(){ S.form.agree=ag.checked; });
   var sub=$('fSubmit'); if(sub) sub.addEventListener('click', submitParent);
 }
@@ -199,6 +210,7 @@ function submitParent(){
   else if(!f.guardian) problem='보호자 성함을 적어 주세요.';
   else if(digits(f.tel).length<9) problem='연락처를 정확히 적어 주세요.';
   else if(!f.allowance) problem='간병인 사용일당(지원) 특약 유무를 골라 주세요.';
+  else if(!f.nurse) problem='간호사실에 보호자 직통 연락을 미리 전달하겠다는 확인에 체크해 주세요.';
   else if(!f.agree) problem='이용·요금 안내와 개인정보 제공에 동의해 주세요.';
   if(problem){ toast(problem); return; }
   var op = f.outpatient || '';
@@ -211,12 +223,13 @@ function submitParent(){
     outpatient:op, childTel:f.childTel||'', traits:traitsText(f),
     roundQ:f.roundQ||'', familyCare:f.familyCare?'가족간병 포함 특약 (서류 필요)':'',
     when:whenText(f), service:f.service, transport:f.transport, condition:f.condition||'',
+    teacherType:f.teacherType||'',
     source:f.source||'', review:f.review?'네, 참여 희망합니다':'',
     insurance:!!f.insurance, allowance:f.allowance||'', cash:f.cash||'', agree:!!f.agree
   }], function(r){
     if(!r||!r.ok){ btn.disabled=false; btn.textContent='신청서 보내기'; toast((r&&r.message)||'접수하지 못했습니다.'); return; }
     S.form={};
-    renderDoneParent(r, {guardian:f.guardian, child:f.child, hospital:f.hospital, when:whenText(f), service:f.service, place:f.place, allowance:f.allowance||'', outpatient:op, childTel:f.childTel||'', cash:f.cash||''});
+    renderDoneParent(r, {guardian:f.guardian, child:f.child, hospital:f.hospital, when:whenText(f), service:f.service, place:f.place, allowance:f.allowance||'', outpatient:op, childTel:f.childTel||'', cash:f.cash||'', teacherType:f.teacherType||''});
   });
 }
 
@@ -231,6 +244,7 @@ function renderDoneParent(r, s){
     +row('병원', esc(s.hospital))
     +row('일정', esc(fmtTs(s.when)))
     +row('서비스', esc(s.service))
+    +row('선생님 유형', esc(s.teacherType)||'유형 무관')
     +row('사용일당 특약', esc(s.allowance))
     +(s.cash?row('현금영수증', esc(s.cash)):'')
     +row('만날 곳', esc(s.place))

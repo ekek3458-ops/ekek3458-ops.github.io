@@ -289,6 +289,8 @@ var CARS = ['자차 있음 (본인 출퇴근용)','대중교통·도보'];
 var GENDERS = ['여성','남성'];
 var DAYS = ['월','화','수','목','금','토','일'];
 var URGENTS = ['당일·전날 급한 건도 가능','2~3일 전 사전 배정만 가능'];
+var APPLY_TYPES = ['경력 선생님','전공 대학생 (간호·교육·복지 등)'];
+var MOVE_HELPS = ['부축·휠체어 이동 가능','가벼운 동행·돌봄 위주'];
 
 function renderTab2(){
   var f=S.tform;
@@ -315,6 +317,12 @@ function renderTab2(){
     +'<div class="field"><label>성별 <span class="req">*</span></label><div class="chips" data-grp="gender">';
   GENDERS.forEach(function(g){ h+='<button type="button" data-v="'+esc(g)+'" class="'+(f.gender===g?'on':'')+'">'+esc(g)+'</button>'; });
   h+='</div></div>'
+    +'<div class="field"><label>지원 구분 <span class="req">*</span></label><div class="chips" data-grp="apply">';
+  APPLY_TYPES.forEach(function(a){ h+='<button type="button" data-v="'+esc(a)+'" class="'+(f.applyType===a?'on':'')+'">'+esc(a)+'</button>'; });
+  h+='</div><div class="note">경력 선생님은 <b>상해·수술 등 집중 케어</b>, 전공 대학생은 <b>일반 입원·외래·소통형</b> 배정에 주로 연결됩니다.</div></div>'
+    +'<div class="field"><label>부축·이동 보조 가능 여부 <span class="req">*</span></label><div class="chips" data-grp="movehelp">';
+  MOVE_HELPS.forEach(function(m){ h+='<button type="button" data-v="'+esc(m)+'" class="'+(f.moveHelp===m?'on':'')+'">'+esc(m)+'</button>'; });
+  h+='</div><div class="note">휠체어·부축 이동이 필요한 아이도 있습니다. 실제로 가능한 범위를 골라 주세요.</div></div>'
     +'<div class="field"><label>현재 직업</label>'
     +'<input type="text" id="tJob" value="'+esc(f.job||'')+'" placeholder="예) 주부·프리랜서">'
     +'<div class="note">지금 하시는 일을 적어 주시면 배정 시간을 맞추기 쉬워집니다.</div></div>'
@@ -398,6 +406,12 @@ function bindTab2(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-grp="gender"] button'), function(b){
     b.addEventListener('click', function(){ f.gender=b.getAttribute('data-v'); renderTab2(); });
   });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-grp="apply"] button'), function(b){
+    b.addEventListener('click', function(){ f.applyType=b.getAttribute('data-v'); renderTab2(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-grp="movehelp"] button'), function(b){
+    b.addEventListener('click', function(){ f.moveHelp=b.getAttribute('data-v'); renderTab2(); });
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-grp="car"] button'), function(b){
     b.addEventListener('click', function(){ f.car=b.getAttribute('data-v'); renderTab2(); });
   });
@@ -468,6 +482,8 @@ function submitTeacher(){
   else if(digits(f.birth).length!==6) problem='생년월일 6자리를 적어 주세요. (예: 800315)';
   else if(!f.area) problem='거주 동네와 이동 가능 지역을 적어 주세요.';
   else if(!f.gender) problem='성별을 골라 주세요.';
+  else if(!f.applyType) problem='지원 구분(경력 선생님 / 전공 대학생)을 골라 주세요.';
+  else if(!f.moveHelp) problem='부축·이동 보조 가능 여부를 골라 주세요.';
   else if(!f.urgent) problem='당일·전날 긴급 배정 가능 여부를 골라 주세요.';
   else if(!(f.time||[]).length) problem='활동 가능한 시간대를 골라 주세요.';
   else if(!f.car) problem='자차 보유 여부를 골라 주세요.';
@@ -479,6 +495,7 @@ function submitTeacher(){
   var btn=$('tSubmit'); btn.disabled=true; btn.textContent='보내는 중…';
   api('submitTeacher',[{
     name:f.name, tel:f.tel, birth:f.birth, area:f.area,
+    applyType:f.applyType||'', moveHelp:f.moveHelp||'',
     time:(f.time||[]).join(', '), days:(f.days||[]).join(', '), urgent:f.urgent||'', career:f.career||'', account:f.account||'', car:f.car||'', gender:f.gender||'', job:f.job||'',
     agree1:true, agree2:true, agree3:true, sign:f.sig||''
   }], function(r){

@@ -447,8 +447,11 @@ function msgParent(p,t){
     '· 외래 예약 : '+(p.outpatient||''),
     '· 일정 : '+fmtTs(p.when),
     '· 서비스 : '+(p.service||''),
+    '· 선생님 유형 : '+(p.teacherType||'유형 무관'),
     '· 담당 선생님 : '+nm+' 선생님',
     '· 연락처 : '+(tl||PHONE),
+    '',
+    '중요한 진료·동의·회진 사항은 선생님·업체가 아닌 보호자님께 바로 전화 연락 가도록 간호사실에 미리 말씀해 주세요.',
     '',
     '예약 확정을 위해 선입금을 받고 있습니다. 아래 계좌로 입금해 주시면 일정이 확정됩니다.',
     '· 입금 계좌 : '+ACC.bank,
@@ -514,6 +517,9 @@ function statusBadge(st){
   var m={'대기':'b-wait','매칭중':'b-match','확정':'b-fix','완료':'b-done','취소':'b-cancel'};
   return '<span class="badge2 '+(m[st]||'b-wait')+'">'+esc(st)+'</span>';
 }
+/* 추천 카드용 짧은 배지 */
+function shortApply(v){ v=String(v||''); return v?(v.indexOf('대학생')>=0?'대학생':'경력'):''; }
+function shortMove(v){ v=String(v||''); return v?(v.indexOf('부축')>=0?'부축·이동 가능':'가벼운 동행'):''; }
 
 function renderAdmin(){
   $('btnReload').style.display=''; $('btnOut').style.display='';
@@ -553,6 +559,7 @@ function parentCard(p){
   h+=row('출발지', esc(p.from));
   h+=row('만날 곳', esc(p.place));
   h+=row('서비스', esc(p.service));
+  h+=row('선생님 유형', esc(p.teacherType)||'선택 안 함');
   h+=row('이동', esc(p.transport));
   if(p.childTel) h+=row('아이 연락처', telLink(p.childTel));
   if(p.outpatient) h+=row('외래 예약', esc(p.outpatient));
@@ -593,7 +600,10 @@ function parentCard(p){
     recs.slice(0,6).forEach(function(x){
       var t=x.t, cls = x.score>=60?'t0':(x.score>=35?'t1':'');
       h+='<div class="trow"><div class="th"><span class="nm">'+esc(t.name)+'</span>'
-        +'<span class="sc '+cls+'">'+x.score+'점</span></div>'
+        +'<span class="sc '+cls+'">'+x.score+'점</span>'
+        +(t.applyType?'<span class="badge2 b-fix">'+esc(shortApply(t.applyType))+'</span>':'')
+        +(t.moveHelp?'<span class="badge2 '+(String(t.moveHelp).indexOf('부축')>=0?'b-done':'b-wait')+'">'+esc(shortMove(t.moveHelp))+'</span>':'')
+        +'</div>'
         +'<div class="meta">'+esc(t.area||'지역 미기재')+' · '+esc(t.time||'시간 미기재')
         +(t.urgent?'<br><b style="color:#c25c15">'+esc(t.urgent)+'</b>':'')
         +(t.days?' · '+esc(t.days)+' 가능':'')
@@ -674,7 +684,10 @@ function teachersHtml(){
   if(!S.teachers.length) return '<div class="empty">아직 등록된 선생님이 없습니다.<br><span style="font-size:12.5px">선생님 지원서가 들어오면 이 화면과 텔레그램으로 바로 알려 드립니다.</span></div>';
   var h='';
   S.teachers.slice().reverse().forEach(function(t){
-    h+='<div class="card"><h3>'+esc(t.name)+'</h3>'
+    h+='<div class="card"><h3>'+esc(t.name)
+      +(t.applyType?' <span class="badge2 b-fix">'+esc(t.applyType)+'</span>':'')
+      +(t.moveHelp?' <span class="badge2 b-match">'+esc(t.moveHelp)+'</span>':'')
+      +'</h3>'
       +'<div class="sub">'+esc(fmtTs(t.ts))+' · 등록 #'+t.row+'</div>'
       +'<div class="btns" style="margin:2px 0 8px">'
       +'<button class="btn line sm tack" data-row="'+t.row+'">'+(S.tedit[t.row]?'✏️ 수정 닫기':'✏️ 오타·내용 수정')+'</button>'
@@ -683,6 +696,8 @@ function teachersHtml(){
       +(S.tedit[t.row]?teacherEditHtml(t):'')
       +'<div class="grid">'
       +row('연락처', telLink(t.tel))
+      +row('지원 구분', esc(t.applyType||'-'))
+      +row('부축·이동 보조', esc(t.moveHelp||'-'))
       +row('성별·직업', esc(t.gender||'-')+' · '+esc(t.job||'-'))
       +row('지역', esc(t.area))
       +row('가능 시간', esc(t.time))
@@ -718,6 +733,7 @@ function parentEditHtml(p){
   h+=inp('일정','일정 (예: 12월 20일 09:00)',p.when);
   h+=inp('서비스','서비스',p.service);
   h+=inp('이동','이동 방법',p.transport);
+  h+=inp('선생님유형','원하시는 선생님 유형 (경력 선생님 / 전공 대학생 / 유형 무관 · 검증된 성인 여성 선생님)',p.teacherType);
   h+=inp('사용일당','사용일당 특약 (있음/없음/잘 모름)',p.allowance);
   h+=inp('현금영수증','현금영수증 발급 번호',p.cashReceipt);
   h+=inp('성향','아이 성향',p.traits);
@@ -735,6 +751,8 @@ function teacherEditHtml(t){
   h+=inp('성함','성함',t.name);
   h+=inp('연락처','연락처',t.tel,'tel');
   h+=inp('성별','성별 (여성/남성)',t.gender);
+  h+=inp('지원구분','지원 구분 (경력 선생님 / 전공 대학생 (간호·교육·복지 등))',t.applyType);
+  h+=inp('이동보조','부축·이동 보조 (부축·휠체어 이동 가능 / 가벼운 동행·돌봄 위주)',t.moveHelp);
   h+=inp('직업','현재 직업',t.job);
   h+=inp('지역','거주·이동 지역',t.area);
   h+=inp('자차','자차 여부',t.car);

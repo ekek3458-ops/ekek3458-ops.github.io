@@ -178,6 +178,8 @@ header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
 .contact a{text-decoration:none;display:block;padding:13px 6px;text-align:center;border-radius:13px;font-size:13.5px;font-weight:900;line-height:1.25}
 .contact a small{display:block;font-size:11px;font-weight:700;margin-top:3px;opacity:.9}
+.contact.one{grid-template-columns:1fr}
+.contact.one a{padding:15px 8px;font-size:15px}
 /* 강조 박스 (만날 장소 · 아이 연락처) */
 .hi{background:#fff;border:2px solid #ffd9b8;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(20,40,80,.05)}
 .hi .hlabel{font-size:11.5px;font-weight:900;color:var(--orange);letter-spacing:.5px;margin-bottom:2px}
@@ -186,6 +188,21 @@ header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius
 .hi .hrow span{color:var(--muted);font-size:12.5px;font-weight:700;min-width:84px;flex:0 0 84px;padding-top:2px}
 .hi .hrow b{flex:1;font-weight:800;color:#1c2836;word-break:break-all;white-space:pre-wrap}
 .quote{background:#fff7ec;border:1px solid var(--cream-line);border-radius:11px;padding:10px 11px;font-size:12.5px;color:var(--brown);line-height:1.55;margin-bottom:7px}
+/* 보호자 바로 연결 (선생님 화면) */
+.callpair{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 4px}
+.callpair a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:12px;
+  padding:14px 6px;font-size:14px;font-weight:900;color:#fff;line-height:1.25;letter-spacing:-.3px;box-shadow:0 4px 12px rgba(20,40,80,.14)}
+.callpair a.tel{background:var(--green)}
+.callpair a.sms{background:var(--blue)}
+.callpair a.off{background:#c6cfdb;box-shadow:none}
+/* 선생님 유형 선택 (부모님 신청서) */
+.typepicks{display:flex;flex-direction:column;gap:7px}
+.typepicks button{display:flex;flex-direction:column;gap:2px;text-align:left;border:1.5px solid var(--line);background:#fff;
+  border-radius:12px;padding:11px 13px;font-size:14px;font-weight:800;color:#2b3a4d;line-height:1.35}
+.typepicks button b{font-weight:800}
+.typepicks button small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.typepicks button.on{border-color:var(--navy);background:#f2f6fd;box-shadow:0 0 0 2px rgba(27,59,111,.08)}
+.typepicks button.on small{color:var(--blue-d)}
 @media(min-width:560px){
   .grid{grid-template-columns:1fr 1fr}
   .row{flex-direction:column;gap:0}
@@ -307,6 +324,12 @@ var TRAITS = ['밝고 활발해요','조용하고 숫기가 없어요','낯을 �
 var MEALS = ['전부 먹음','절반 먹음','조금 먹음','거의 못 먹음'];
 var SOURCES = ['네이버 검색','네이버 블로그','당근마켓','인스타그램·스레드','지인 소개','기타'];
 var ALLOWANCES = ['있음','없음','잘 모름'];
+/* 부모님이 고르는 선생님 유형 (단일 선택) */
+var TEACHER_TYPES = [
+  { v:'경력 선생님', s:'상해·수술 등 집중 케어' },
+  { v:'전공 대학생', s:'일반 입원·외래·소통형' },
+  { v:'유형 무관 · 검증된 성인 여성 선생님', s:'빠른 배정 우선' }
+];
 
 /* 부모님 신청 화면 코드는 /care/form.js 에서 불러옵니다 — 선생님·확인 화면 소스에 요금 문구가 남지 않게 */
 function loadForm(cb){
@@ -350,7 +373,15 @@ function renderTeacher(){
     +'<div class="bigline">📍 '+esc(i.place||'미입력')+'</div>'
     +'<div class="hrow"><span>아이 핸드폰</span><b>'+(i.childTel?telLink(i.childTel):'미입력')+'</b></div>'
     +'<div class="hrow"><span>보호자 연락처</span><b>'+telLink(i.tel)+'</b></div>'
+    +(function(){ var d=digits(i.tel);
+        if(!d) return '<div class="note">보호자 연락처가 없습니다. 대표님께 확인해 주세요.</div>';
+        return '<div class="callpair">'
+          +'<a class="tel" href="tel:'+d+'">📞 보호자 바로 전화</a>'
+          +'<a class="sms" href="sms:'+d+'">💬 보호자 바로 문자</a>'
+          +'</div>';
+      })()
     +'<div class="hrow"><span>아이 성향</span><b>'+esc(i.traits||'미기재')+'</b></div>'
+    +'<div class="note" style="color:#a8551b">의료 결정·동의가 필요한 중요한 상황은 <b>간호사실에서 보호자께 직접 연락</b>하도록 안내하시고, 필요 시 위 버튼으로 보호자께 바로 연락해 주세요.</div>'
     +'<div class="note">학교·학원 픽업이면 <b>도착 후 아이에게 확인 전화·문자</b>를 꼭 남겨 주세요.</div>'
     +'</div>';
 
@@ -508,7 +539,7 @@ function buildJournal(i, endTime, round, note, name, acc, meal){
 /* ============================================================
    부모님 확인 화면 (?mode=view&row=N&k=****)
    ============================================================ */
-var V = { row:0, k:'', data:null, outpatient:'' };
+var V = { row:0, k:'', data:null, outpatient:'', teacherType:'' };
 
 function viewPage(row, k){
   $('btnReload').style.display='none'; $('btnOut').style.display='none';
@@ -522,7 +553,7 @@ function viewPage(row, k){
         +'<span style="font-size:12.5px">문의 '+PHONE+'</span></div></div>';
       return;
     }
-    V.data=r; V.outpatient=r.outpatient||'';
+    V.data=r; V.outpatient=r.outpatient||''; V.teacherType=r.teacherType||'';
     renderView(r);
   });
 }
@@ -556,6 +587,7 @@ function renderView(v){
     +row('이동', esc(v.transport)||'미입력')
     +row('아이 핸드폰', v.childTel?telLink(v.childTel):'미입력')
     +row('아이 성향', esc(v.traits)||'미입력')
+    +row('선생님 유형', esc(v.teacherType)||'유형 무관')
     +'</div></div>';
 
   h+='<div class="card"><h3>회진 질문 · 선생님 기록</h3>'
@@ -596,6 +628,12 @@ function renderView(v){
     h+='<button type="button" data-vop="'+esc(o)+'" class="'+((V.outpatient||'').indexOf(o)===0?'on':'')+'">'+esc(o)+'</button>';
   });
   h+='</div></div>'
+    +'<div class="field"><label>원하시는 선생님 유형</label><div class="typepicks">'
+    +TEACHER_TYPES.map(function(x){
+        return '<button type="button" data-vtype="'+esc(x.v)+'" class="'+((V.teacherType||'')===x.v?'on':'')+'">'
+          +'<b>'+esc(x.v)+'</b><small>'+esc(x.s)+'</small></button>';
+      }).join('')
+    +'</div></div>'
     +'<div class="field"><label>아이 핸드폰 번호</label><input type="tel" id="vChildTel" value="'+esc(v.childTel||'')+'" placeholder="010-0000-0000"></div>'
     +'<div class="field"><label>회진 때 여쭐 질문</label><textarea id="vRoundQ" placeholder="예) 퇴원은 언제쯤 가능할까요?">'+esc(v.roundQ||'')+'</textarea></div>'
     +'<div class="field"><label>아이 특이사항 · 성향</label><textarea id="vChild" placeholder="예) 6학년 남자, 계란 알레르기">'+esc(v.child||'')+'</textarea></div>'
@@ -626,6 +664,15 @@ function bindView(v){
       Array.prototype.forEach.call(document.querySelectorAll('[data-vop]'), function(x){ x.className=(x===b?'on':''); });
     });
   });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-vtype]'), function(b){
+    b.addEventListener('click', function(){
+      var v=b.getAttribute('data-vtype');
+      V.teacherType = (V.teacherType===v ? '' : v);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-vtype]'), function(x){
+        x.className = (x.getAttribute('data-vtype')===V.teacherType ? 'on' : '');
+      });
+    });
+  });
   var sv=$('vSave');
   if(sv) sv.addEventListener('click', function(){
     var fields=[
@@ -633,6 +680,7 @@ function bindView(v){
       {col:'병원', value:(($('vHospital')||{}).value||'')},
       {col:'층수·호실', value:(($('vHospRoom')||{}).value||'')},
       {col:'외래예약', value:V.outpatient||''},
+      {col:'선생님유형', value:V.teacherType||''},
       {col:'아이핸드폰', value:(($('vChildTel')||{}).value||'')},
       {col:'회진질문', value:(($('vRoundQ')||{}).value||'')},
       {col:'아이', value:(($('vChild')||{}).value||'')}
