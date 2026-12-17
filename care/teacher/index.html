@@ -85,6 +85,11 @@ header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius
   padding:12px;margin-top:10px;font-size:13.5px;font-weight:700;color:#2b3a4d;line-height:1.45}
 .check input{flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue)}
 .check.req{border-color:#f0c9a6;background:#fffaf4}
+/* 전자서명 */
+.sigpad{width:100%;height:auto;display:block;background:#fff;border:1.5px dashed #cbd6e4;border-radius:12px;touch-action:none;cursor:crosshair}
+.signbar{display:flex;align-items:center;gap:8px;margin-top:7px}
+.signbar span{flex:1;font-size:12px;color:var(--muted);line-height:1.4}
+.signbar span.ok{color:var(--green);font-weight:800}
 /* buttons */
 .btn{border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:800;background:#eef1f6;color:#33455c;text-align:center}
 .btn.p{background:var(--blue);color:#fff}
@@ -288,12 +293,12 @@ function renderTab2(){
   h+='<div class="hero"><h1>창원 초·중·고 입원 돌봄 · 동행 선생님 모집</h1>'
     +'<p>아이 곁에서 낮 시간을 지켜 주실 선생님을 찾습니다.</p>'
     +'<div class="badge"><span class="dot">✓</span><span>대상: <b>초·중·고 학생만 (만 7~19세)</b></span></div>'
-    +'<div class="badge"><span class="dot">₩</span><span>급여: <b>시급 12,000~15,000원</b> (경력·조건별 차등 · 프리랜서 3.3% 원천징수 후 완료 확인 이틀 내 입금)</span></div>'
+    +'<div class="badge"><span class="dot">₩</span><span>급여: <b>시급 12,000~15,000원</b> (프리랜서 3.3% 원천징수 후 완료 확인 이틀 내 입금)</span></div>'
     +'<div class="badge"><span class="dot">!</span><span><b>프리랜서 3.3% 사업소득 원천징수 신고</b>가 진행됩니다. <b>실업급여 수급 중이거나 3.3% 세금 신고가 어려운 분은 지원이 어렵습니다.</b></span></div>'
     +'<div class="badge"><span class="dot">💬</span><span><b>전화 문의는 어렵습니다.</b> 궁금한 점은 카카오톡 채널 <b>‘효효간병’</b>으로 문의해 주세요.</span></div>'
     +'<div class="badge"><span class="dot">✓</span><span>활동 기준: <b>용모 단정, 금연, 시간 약속 엄수</b> (부모님 요청 시 교체 배정 가능)</span></div>'
-    +'<div class="badge"><span class="dot">!</span><span><b>아이를 선생님 차량에 태우는 것은 불가</b>합니다(유상운송 금지법). 자차 여부는 <b>본인 출퇴근 참고용</b>입니다.</span></div>'
-    +'<div class="badge"><span class="dot">🍚</span><span>점심은 <b>아이 안전에 지장 없는 범위에서 병실 내 도시락·배달 등으로 간단히</b> 해결하며, <b>임의 조기퇴근은 불가</b>합니다.</span></div>'
+    +'<div class="badge"><span class="dot">!</span><span><b>유상운송 금지법상 아이를 자차에 태울 수 없어</b>, 부모님이 요청하시는 <b>대중교통·도보·택시</b>로만 이동합니다. (자차 여부는 <b>본인 출퇴근 참고용</b>)</span></div>'
+    +'<div class="badge"><span class="dot">🍚</span><span>식사는 아이 안전에 지장 없는 범위에서 병실 내 간단히 해결하며, 임의 조기퇴근은 불가합니다.</span></div>'
     +'</div>';
 
   h+='<div class="card"><h3>지원서 작성</h3><div class="sub">3분이면 끝납니다. 로그인 없이 바로 작성하실 수 있습니다.</div>';
@@ -323,7 +328,7 @@ function renderTab2(){
   h+='</div><div class="note">급한 배정이 들어오면 바로 연락드립니다. 사전 배정만 원하시면 아래를 골라 주세요.</div></div>'
     +'<div class="field"><label>자차 보유 여부 <span class="req">*</span></label><div class="chips" data-grp="car">';
   CARS.forEach(function(c){ h+='<button type="button" data-v="'+esc(c)+'" class="'+(f.car===c?'on':'')+'">'+esc(c)+'</button>'; });
-  h+='</div><div class="note">※ 유상운송 금지법에 따라 <b>아이를 선생님 차량에 태우는 것은 불가</b>하며, 자차 여부는 <b>본인 출퇴근 참고용</b>입니다. 아이 이동은 도보·대중교통·부모님이 호출한 택시로 합니다.</div></div>'
+  h+='</div><div class="note">※ 유상운송 금지법상 <b>아이를 자차에 태울 수 없어</b>, 부모님이 요청하시는 <b>대중교통·도보·택시</b>로만 이동합니다. (자차 여부는 <b>본인 출퇴근 참고용</b>)</div></div>'
     +'<div class="field"><label>최근 직장·주요 경력 및 보유 자격증</label>'
     +'<textarea id="tCareer" placeholder="예: 보육교사 3년, 요양보호사">'+esc(f.career||'')+'</textarea></div>'
     +'<div class="field"><label>입금 계좌 (은행명 / 계좌번호 / 예금주) <span style="color:var(--muted);font-weight:700">— 선택</span></label>'
@@ -335,6 +340,26 @@ function renderTab2(){
     +'<label class="check req"><input type="checkbox" id="tAgree2"'+(f.agree2?' checked':'')+'>'
     +'<span><b>(필수)</b> 신분 확인·현장 준수 사항에 동의하며, <b>성범죄·아동학대 전력이 없음</b>을 확약합니다.</span></label>'
     +'</div>';
+
+  /* 업무위탁계약 + 전자서명 */
+  h+='<div class="card"><h3>업무위탁계약 · 전자서명 <span class="badge2 b-match">필수</span></h3>'
+    +'<div class="sub">아래 핵심 조항을 확인하고 손가락으로 서명해 주세요. 종이 계약서와 같은 효력으로 봅니다.</div>'
+    +'<div class="terms"><b>업무위탁계약 핵심 조항</b><ul>'
+    +'<li><b>신분</b> : 선생님은 효효간병 소속 근로자가 아닌 <b>프리랜서 도급</b>이며, 급여는 <b>시급 12,000~15,000원</b>에서 <b>3.3% 사업소득 원천징수</b> 후 지급됩니다.</li>'
+    +'<li><b>업무</b> : 부모님이 신청한 시간 동안 아이 곁에서 식사·회진·복약을 확인해 <b>사실 그대로 기록·전달</b>합니다. 진단·투약·대리서명은 하지 않습니다.</li>'
+    +'<li><b>안전</b> : 유상운송 금지법상 <b>아이를 자차에 태우지 않으며</b>, 이동은 부모님이 요청하시는 대중교통·도보·택시로만 합니다. 아이를 혼자 두지 않습니다.</li>'
+    +'<li><b>비밀유지</b> : 알게 된 아이·보호자·병원 정보와 사진을 외부에 말하거나 SNS에 올리지 않습니다.</li>'
+    +'<li><b>근무</b> : <b>임의 조기퇴근은 불가</b>하며, 부득이한 경우 대표님과 먼저 상의합니다. 종료 시각에는 부모님 교대가 원칙입니다.</li>'
+    +'<li><b>배상·협조</b> : 사고·분실·다툼이 생기면 즉시 대표님께 알리고 <b>사실 확인에 협조</b>합니다.</li>'
+    +'</ul></div>'
+    +'<label class="check req"><input type="checkbox" id="tAgree3"'+(f.agree3?' checked':'')+'>'
+    +'<span><b>(필수)</b> 위 <b>업무위탁계약 핵심 조항</b>을 확인했고, <b>전자서명으로 동의</b>합니다.</span></label>'
+    +'<div class="field"><label>전자서명 <span class="req">*</span></label>'
+    +'<canvas id="sigPad" class="sigpad" width="640" height="230"></canvas>'
+    +'<div class="signbar"><span id="sigHint">손가락(또는 마우스)으로 서명해 주세요</span>'
+    +'<button type="button" class="btn line sm" id="sigClear">지우기</button></div>'
+    +'<div class="note">서명은 계약 확인용으로만 저장됩니다.</div>'
+    +'</div></div>';
   h+='<button class="btn p full" id="tSubmit">지원서 보내기</button>'
     +'<div class="note" style="text-align:center;margin:8px 0 10px"><b>전화 문의는 어렵습니다.</b><br>궁금한 점은 카카오톡 채널 ‘효효간병’으로 문의해 주세요.</div>'
     +'<a class="btn k full" id="btnKakaoAsk" style="text-decoration:none;display:block" target="_blank" rel="noopener" href="'+KAKAO+'">💬 카카오톡 채널 ‘효효간병’ 문의</a>';
@@ -373,7 +398,62 @@ function bindTab2(){
     b.addEventListener('click', function(){ f.car=b.getAttribute('data-v'); renderTab2(); });
   });
   var a2=$('tAgree2'); if(a2) a2.addEventListener('change', function(){ f.agree2=a2.checked; });
+  var a3=$('tAgree3'); if(a3) a3.addEventListener('change', function(){ f.agree3=a3.checked; });
   var s=$('tSubmit'); if(s) s.addEventListener('click', submitTeacher);
+  initSig();
+}
+
+/* ---------- 전자서명 캔버스 ---------- */
+function initSig(){
+  var cv=$('sigPad'); if(!cv) return;
+  var ctx=cv.getContext('2d');
+  function blank(){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); }
+  blank();
+  if(S.tform.sig){
+    var im=new Image();
+    im.onload=function(){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+      try{ ctx.drawImage(im,0,0,cv.width,cv.height); }catch(e){} };
+    im.src=S.tform.sig;
+    var h0=$('sigHint'); if(h0){ h0.textContent='서명했습니다 ✓ (다시 그리면 덮어씁니다)'; h0.className='ok'; }
+  }
+  var drawing=false, last=null;
+  function pos(e){
+    var r=cv.getBoundingClientRect();
+    return { x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height) };
+  }
+  function start(e){
+    e.preventDefault();
+    drawing=true; last=pos(e);
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    ctx.strokeStyle='#16202c'; ctx.lineWidth=3.4; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath(); ctx.arc(last.x,last.y,1.7,0,Math.PI*2); ctx.fillStyle='#16202c'; ctx.fill();
+  }
+  function move(e){
+    if(!drawing) return; e.preventDefault();
+    var p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p;
+  }
+  function end(){ if(!drawing) return; drawing=false; saveSig(cv); }
+  cv.addEventListener('pointerdown', start);
+  cv.addEventListener('pointermove', move);
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  cv.addEventListener('pointerleave', function(e){ if(drawing && e.buttons===0) end(); });
+  var cl=$('sigClear');
+  if(cl) cl.addEventListener('click', function(){
+    blank(); S.tform.sig='';
+    var h1=$('sigHint'); if(h1){ h1.textContent='손가락(또는 마우스)으로 서명해 주세요'; h1.className=''; }
+  });
+}
+/* 캔버스를 320×115 JPEG 축소본으로 (구글시트 셀 50,000자 제한 안전) */
+function saveSig(cv){
+  var out=document.createElement('canvas'); out.width=320; out.height=115;
+  var o=out.getContext('2d'); o.fillStyle='#fff'; o.fillRect(0,0,320,115);
+  try{ o.drawImage(cv,0,0,320,115); }catch(e){}
+  var url=''; try{ url=out.toDataURL('image/jpeg',0.72); }catch(e){ url=''; }
+  if(url.length>48000) url='';   /* 셀 제한 넘으면 저장하지 않음 */
+  S.tform.sig=url;
+  var hint=$('sigHint');
+  if(hint && url){ hint.textContent='서명했습니다 ✓ (다시 그리면 덮어씁니다)'; hint.className='ok'; }
 }
 
 function submitTeacher(){
@@ -389,30 +469,45 @@ function submitTeacher(){
   else if(!f.car) problem='자차 보유 여부를 골라 주세요.';
   else if(!f.agree1) problem='근무 기준·일괄 정산·인근 매칭에 동의해 주세요.';
   else if(!f.agree2) problem='신분 확인·현장 준수 확약에 동의해 주세요.';
+  else if(!f.agree3) problem='업무위탁계약 핵심 조항에 동의해 주세요.';
+  else if(!f.sig) problem='계약서에 손가락으로 서명해 주세요.';
   if(problem){ toast(problem); return; }
   var btn=$('tSubmit'); btn.disabled=true; btn.textContent='보내는 중…';
   api('submitTeacher',[{
     name:f.name, tel:f.tel, birth:f.birth, area:f.area,
     time:(f.time||[]).join(', '), days:(f.days||[]).join(', '), urgent:f.urgent||'', career:f.career||'', account:f.account||'', car:f.car||'', gender:f.gender||'', job:f.job||'',
-    agree1:true, agree2:true
+    agree1:true, agree2:true, agree3:true, sign:f.sig||''
   }], function(r){
     if(!r||!r.ok){ btn.disabled=false; btn.textContent='지원서 보내기'; toast((r&&r.message)||'접수하지 못했습니다.'); return; }
-    S.tform={}; renderDoneTeacher(f.name);
+    var done={name:f.name, tel:f.tel};
+    S.tform={}; renderDoneTeacher(done);
   });
 }
 
-function renderDoneTeacher(name){
+function renderDoneTeacher(f){
+  var nm=(f&&f.name)||'';
+  var tl=(f&&f.tel)||'';
+  var body='안녕하세요, 효효동행 선생님 입사지원 완료했습니다. ('+(nm||'성함')+'/'+(tl||'연락처')+')';
+  var ua=navigator.userAgent||'';
+  var ios=/iPad|iPhone|iPod/.test(ua);
+  var sms='sms:'+digits(PHONE)+(ios?'&body=':'?body=')+encodeURIComponent(body);
   var h='<div class="wrap">';
   h+='<div class="done"><h2>✓ 지원이 정상 접수되었습니다</h2>'
-    +'<p>'+esc(name||'')+' 선생님, 감사합니다.<br><b>검토 후 배정 시 문자로 연락드립니다.</b><br>급여는 <b>시급 12,000~15,000원(경력·조건별)</b> 기준입니다.</p></div>';
+    +'<p>'+esc(nm||'')+' 선생님, 감사합니다.<br><b>검토 후 배정 시 문자로 연락드립니다.</b><br>급여는 <b>시급 12,000~15,000원</b> 기준입니다.</p></div>';
+  h+='<div class="card"><h3>마지막으로 한 가지만</h3>'
+    +'<div class="sub" style="margin-bottom:10px">아래 버튼을 누르면 <b>지원완료 문자</b>가 대표님 번호로 바로 열립니다. 보내기만 눌러 주세요.</div>'
+    +'<a class="btn g full" id="btnSmsDone" href="'+esc(sms)+'" style="display:block;text-decoration:none;padding:19px 14px;font-size:18.5px;font-weight:900;line-height:1.35;box-shadow:0 6px 16px rgba(18,160,92,.28)">📩 010-8477-2264로 지원완료 문자 보내기</a>'
+    +'<div class="note" style="text-align:center">문자가 안 열리면 '+PHONE+'로 <b>성함</b>만 문자로 보내 주셔도 됩니다.</div>'
+    +'<a class="btn k full" id="btnKakaoT" href="'+KAKAO+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-top:10px">💬 카카오톡 채널 \'효효간병\' 바로가기</a>'
+    +'</div>';
   h+='<div class="card"><h3>다음 단계</h3><div class="sub">면접·배정 확정 시 카톡 채널로 <b>자격증·신분증(주민번호 뒷자리 가림)</b> 사진을 보내주시면 됩니다.</div>'
     +'<div class="note" style="margin-top:0">지금 바로 보내지 않으셔도 됩니다. 입금 계좌는 첫 배정 종료 때 알려 주셔도 됩니다.<br>전화 문의는 어렵습니다 — 궁금한 점은 카카오톡 채널로 남겨 주세요.</div></div>';
-  h+='<button class="btn k full" id="btnKakaoT">카카오톡 채널 \'효효간병\' 열기</button>';
   h+='<button class="btn line full" id="btnAgainT">새로 작성하기</button>';
   h+='</div>';
   $('app').innerHTML=h;
   window.scrollTo(0,0);
-  var k=$('btnKakaoT'); if(k) k.addEventListener('click', function(){ window.open(KAKAO,'_blank'); });
+  var btnK=$('btnKakaoT');
+  if(btnK) btnK.addEventListener('click', function(){ /* 기본 링크로 열림 */ });
   var a=$('btnAgainT'); if(a) a.addEventListener('click', function(){ renderTab2(); });
 }
 

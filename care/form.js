@@ -99,6 +99,9 @@ function renderTab1(){
     +'<span>[선택] 돌봄 후 <b>리뷰·사진 후기</b>(얼굴 모자이크)를 남겨 주시면 <b>3,000원 할인</b> 안내를 보내드립니다.</span></label>'
     +'<label class="check"><input type="checkbox" id="fInsurance"'+(f.insurance?' checked':'')+'>'
     +'<span>[선택] <b>보험 청구·연말정산 서류</b> 발급 안내를 받겠습니다.</span></label>'
+    +'<div class="field" style="margin-top:12px"><label>현금영수증 발급 번호 <span style="color:var(--muted);font-weight:700">— 선택 · 휴대폰 또는 사업자번호</span></label>'
+    +'<input type="tel" id="fCash" inputmode="numeric" value="'+esc(f.cash||'')+'" placeholder="예) 010-0000-1234">'
+    +'<div class="note">10만 원 이상 계좌이체 시 발급용입니다. 미입력 시 자진발급 처리됩니다.</div></div>'
     +'<div class="field" style="margin-top:12px"><label>간병인 사용일당(지원) 특약 유무 <span class="req">*</span></label><div class="chips" data-grp="allowance">';
   ALLOWANCES.forEach(function(a){ h+='<button type="button" data-v="'+esc(a)+'" class="'+(f.allowance===a?'on':'')+'">'+esc(a)+'</button>'; });
   h+='</div><div class="note">보험에 <b>간병인 사용일당·지원 특약</b>이 있는지 골라 주세요. 잘 모르시면 ‘잘 모름’을 골라 주세요.</div></div>'
@@ -163,6 +166,7 @@ function bindTab1(){
   keep('fPlace','place'); keep('fFrom','from'); keep('fHospital','hospital'); keep('fHospRoom','hospRoom');
   keep('fDept','dept'); keep('fChild','child'); keep('fChildTel','childTel'); keep('fTraitMemo','traitMemo');
   keep('fGuardian','guardian'); keep('fTel','tel'); keep('fCondition','condition'); keep('fRoundQ','roundQ');
+  keep('fCash','cash');
   var op=$('fOpTime'); if(op) op.addEventListener('change', function(){ f.opTime=op.value; });
   var d=$('fDate'); if(d) d.addEventListener('change', function(){ f.date=d.value; });
   var t=$('fTime'); if(t) t.addEventListener('change', function(){ f.time=t.value; });
@@ -208,11 +212,11 @@ function submitParent(){
     roundQ:f.roundQ||'', familyCare:f.familyCare?'가족간병 포함 특약 (서류 필요)':'',
     when:whenText(f), service:f.service, transport:f.transport, condition:f.condition||'',
     source:f.source||'', review:f.review?'네, 참여 희망합니다':'',
-    insurance:!!f.insurance, allowance:f.allowance||'', agree:!!f.agree
+    insurance:!!f.insurance, allowance:f.allowance||'', cash:f.cash||'', agree:!!f.agree
   }], function(r){
     if(!r||!r.ok){ btn.disabled=false; btn.textContent='신청서 보내기'; toast((r&&r.message)||'접수하지 못했습니다.'); return; }
     S.form={};
-    renderDoneParent(r, {guardian:f.guardian, child:f.child, hospital:f.hospital, when:whenText(f), service:f.service, place:f.place, allowance:f.allowance||'', outpatient:op, childTel:f.childTel||''});
+    renderDoneParent(r, {guardian:f.guardian, child:f.child, hospital:f.hospital, when:whenText(f), service:f.service, place:f.place, allowance:f.allowance||'', outpatient:op, childTel:f.childTel||'', cash:f.cash||''});
   });
 }
 
@@ -228,6 +232,7 @@ function renderDoneParent(r, s){
     +row('일정', esc(fmtTs(s.when)))
     +row('서비스', esc(s.service))
     +row('사용일당 특약', esc(s.allowance))
+    +(s.cash?row('현금영수증', esc(s.cash)):'')
     +row('만날 곳', esc(s.place))
     +row('접수번호', '#'+esc(r.row))
     +'</div></div>';

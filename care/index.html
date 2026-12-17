@@ -367,7 +367,7 @@ function renderTeacher(){
 
   h+='<div class="sect">1. 도착하면 눌러 주세요<span class="ln"></span></div>';
   if(started){
-    h+='<div class="done"><p><b>간병 시작 : '+esc(fmtTs(i.startAt))+'</b><br>아래에서 오늘 일지를 남겨 주세요.</p></div>';
+    h+='<div class="done"><p><b>간병 시작 : '+esc(fmtTs(i.startAt))+'</b><br>돌봄 중 아이 식사·회진 내용을 편하실 때 간단히 남겨 주시면 부모님 화면에 바로 전달됩니다.</p></div>';
   } else {
     h+='<div class="field"><label>도착 사진 (선택)</label>'
       +'<label class="file"><input type="file" id="startPhoto" accept="image/*">사진 찍기 / 선택</label>'
@@ -526,8 +526,10 @@ function viewPage(row, k){
 function renderView(v){
   var st=v.status||'대기';
   var cls = st==='완료' ? 'b-done' : (st==='진행 중' ? 'b-match' : 'b-wait');
+  var paid = String(v.deposit||'').indexOf('확인')>=0;
   var h='<div class="pv">';
-  h+='<div class="card top"><h3>'+esc(v.guardian||'')+'님 돌봄 <span class="badge2 '+cls+'">'+esc(st)+'</span></h3>'
+  h+='<div class="card top"><h3>'+esc(v.guardian||'')+'님 돌봄 <span class="badge2 '+cls+'">'+esc(st)+'</span>'
+    +(paid?' <span class="badge2 b-done">입금 확인 완료</span>':'')+'</h3>'
     +'<div class="sub">'+esc(v.service||'')+' · '+esc(fmtTs(v.when))+'</div>'
     +'<div class="steps">'
     +'<div class="s '+(st==='대기'?'cur':'on')+'"><div class="c"></div>접수</div>'
@@ -561,7 +563,7 @@ function renderView(v){
 
   h+='<div class="card"><h3>오늘의 돌봄 기록</h3>';
   if(!v.startAt && !v.finAt){
-    h+='<div class="note" style="margin-top:0">선생님이 도착하면 <b>시작 시각</b>이, 끝나면 <b>회진·식사·복약 내용과 일지</b>가 이 화면에 바로 올라옵니다.</div>';
+    h+='<div class="note" style="margin-top:0">선생님이 도착하면 <b>시작 시각</b>이 바로 표시됩니다. 돌봄 중 아이 식사·회진 내용을 선생님이 편하실 때 간단히 남겨 주시면 <b>이 화면에 바로 전달</b>됩니다.</div>';
   } else {
     h+='<div class="grid">'
       +row('회진·병원 전달', esc(v.round)||'아직 없습니다')
