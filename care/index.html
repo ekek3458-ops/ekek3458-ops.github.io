@@ -851,10 +851,10 @@ function bindView(v){
     box.style.display = open?'none':'block';
     btn.textContent = open?'✏️ 내용 수정하기':'닫기';
   });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-vop] button'), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-vop]'), function(b){
     b.addEventListener('click', function(){
       V.outpatient=b.getAttribute('data-v');
-      Array.prototype.forEach.call(document.querySelectorAll('[data-vop] button'), function(x){ x.className=(x===b?'on':''); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-vop]'), function(x){ x.className=(x===b?'on':''); });
     });
   });
   var sv=$('vSave');
