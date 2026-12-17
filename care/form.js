@@ -121,19 +121,19 @@ function renderTab1(){
   /* 6. 약관 */
   h+='<div class="card"><h3>6. 꼭 확인해 주세요</h3>'
     +'<div class="terms"><ul>'
-    +'<li><b>종료 시각에 부모님 교대</b>가 원칙이며, <b>교대 지연 시 시간당 20,000원(30분 단위)</b> 추가 요금이 발생합니다.</li>'
+    +'<li><b>종료 시각 인계</b>가 원칙이며, <b>교대 지연 시 시간당 20,000원(30분 단위)</b> 추가 요금이 발생합니다. (고등학생 등 자립 가능한 경우 보호자 교대 생략 가능)</li>'
     +'<li><b>조기 종료</b> 시에도 최초 신청하신 8시간 기준으로 정산됩니다.</li>'
     +'<li><b>보험 청구 시 퇴원일 등 8시간 미만 날은</b> 보험사 기준에 따라 지급에서 제외될 수 있으니 <b>가입하신 보험사에 꼭 확인</b>해 주세요.</li>'
     +'<li><b>입원 병동에 낮 시간 교대 보호자 상주 가능 여부</b>를 미리 확인하시고, <b>오전에 간호사실에 말씀 후 보호자 출입증을 인계</b>해 주세요.</li>'
-    +'<li><b>24시간 전 취소는 무료</b>이며, 24시간 이내 취소·노쇼 시 <b>20,000원</b>의 취소 수수료가 발생합니다.</li>'
+    +'<li><b>중요한 진료·동의·회진 사항</b>은 <b>담당 선생님이 간호사실에 보호자님 직통 연락을 전달</b>해 드립니다.</li>'
+    +'<li><b>외래 동행 시 병원 진료비·약제비</b>는 <b>보호자 원격 결제</b> 또는 <b>선생님 대납 후 영수증 정산</b>으로 진행됩니다.</li>'
+    +'<li><b>전날 취소 시 20,000원</b>, <b>당일 취소·노쇼 시 50% 취소 수수료</b>가 발생하며, <b>조기 퇴원·일정 변경은 사전 상의 후 정산</b>합니다.</li>'
     +'<li>선생님은 <b>의료인이 아닙니다.</b> 진단·의학적 조언·투약·대리서명·처방전 대리 수령은 하지 않으며, 의사 회진·진료 내용은 <b>사실 그대로만 메모</b>해 전달합니다.</li>'
     +'<li><b>선생님 자차로 아이를 태우지 않습니다.</b> 이동은 도보·대중교통 또는 부모님이 호출한 택시를 이용합니다.</li>'
     +'<li>돌봄 시작·종료 시 <b>도착 인증 사진과 시간</b>이 실시간으로 전달됩니다.</li>'
     +'<li>배정된 담당 선생님께 돌봄 수행을 위해 <b>보호자 성함·연락처, 병원·일정, 만날 장소, 아이 연락처·주의사항</b>이 제공됩니다.</li>'
     +'</ul></div>'
     +'<div class="quote" style="margin-top:9px">선생님 매칭 완료 시 <b>선입금</b> · <b>부적절한 언행·근무 태만 시 즉시 교체 가능</b></div>'
-    +'<label class="check req"><input type="checkbox" id="fNurse"'+(f.nurse?' checked':'')+'>'
-    +'<span><b>(필수)</b> 중요한 진료·동의·회진 연락은 <b>보호자에게 직접</b> 오도록 <b>간호사실에 미리 전달</b>하겠습니다.</span></label>'
     +'<label class="check req"><input type="checkbox" id="fAgree"'+(f.agree?' checked':'')+'>'
     +'<span><b>(필수)</b> 위 내용을 확인했고, 개인정보 수집·이용 및 담당 선생님 제3자 제공에 동의합니다.</span></label>'
     +'</div>';
@@ -184,7 +184,6 @@ function bindTab1(){
   var rv=$('fReview'); if(rv) rv.addEventListener('change', function(){ S.form.review=rv.checked; });
   var ins=$('fInsurance'); if(ins) ins.addEventListener('change', function(){ S.form.insurance=ins.checked; });
   var fc=$('fFamilyCare'); if(fc) fc.addEventListener('change', function(){ S.form.familyCare=fc.checked; });
-  var nu=$('fNurse'); if(nu) nu.addEventListener('change', function(){ S.form.nurse=nu.checked; });
   var ag=$('fAgree'); if(ag) ag.addEventListener('change', function(){ S.form.agree=ag.checked; });
   var sub=$('fSubmit'); if(sub) sub.addEventListener('click', submitParent);
 }
@@ -210,7 +209,6 @@ function submitParent(){
   else if(!f.guardian) problem='보호자 성함을 적어 주세요.';
   else if(digits(f.tel).length<9) problem='연락처를 정확히 적어 주세요.';
   else if(!f.allowance) problem='간병인 사용일당(지원) 특약 유무를 골라 주세요.';
-  else if(!f.nurse) problem='간호사실에 보호자 직통 연락을 미리 전달하겠다는 확인에 체크해 주세요.';
   else if(!f.agree) problem='이용·요금 안내와 개인정보 제공에 동의해 주세요.';
   if(problem){ toast(problem); return; }
   var op = f.outpatient || '';

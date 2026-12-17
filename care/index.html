@@ -335,7 +335,7 @@ var TEACHER_TYPES = [
 function loadForm(cb){
   if(window.CARE_FORM_READY){ if(cb) cb(); return; }
   var sc=document.createElement('script');
-  sc.src='/care/form.js?v=2';
+  sc.src='/care/form.js?v=3';
   sc.onload=function(){ window.CARE_FORM_READY=true; if(cb) cb(); };
   sc.onerror=function(){ if(cb) cb(); };
   document.head.appendChild(sc);
@@ -381,7 +381,7 @@ function renderTeacher(){
           +'</div>';
       })()
     +'<div class="hrow"><span>아이 성향</span><b>'+esc(i.traits||'미기재')+'</b></div>'
-    +'<div class="note" style="color:#a8551b">의료 결정·동의가 필요한 중요한 상황은 <b>간호사실에서 보호자께 직접 연락</b>하도록 안내하시고, 필요 시 위 버튼으로 보호자께 바로 연락해 주세요.</div>'
+    +'<div class="note" style="color:#a8551b">병동 도착 시 <b>간호사실에 ‘중요한 진료·동의 사항은 보호자께 직접 전화해 달라’고 꼭 전달</b>하시고, 필요 시 위 버튼으로 보호자께 바로 연락해 주세요.</div>'
     +'<div class="note">학교·학원 픽업이면 <b>도착 후 아이에게 확인 전화·문자</b>를 꼭 남겨 주세요.</div>'
     +'</div>';
 
