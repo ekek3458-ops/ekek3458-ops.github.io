@@ -73,6 +73,7 @@ header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .two .field input,.two .field select{padding-left:9px;padding-right:9px}
+@media(max-width:380px){.two{grid-template-columns:1fr}}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:9px 12px;font-size:13px;font-weight:800;color:#44566d}
 .chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}

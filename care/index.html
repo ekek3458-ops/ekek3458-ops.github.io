@@ -73,6 +73,7 @@ header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .two .field input,.two .field select{padding-left:9px;padding-right:9px}
+@media(max-width:380px){.two{grid-template-columns:1fr}}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:9px 12px;font-size:13px;font-weight:800;color:#44566d}
 .chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -286,14 +287,16 @@ function fallback(text,done){
 /* ============================================================
    1. 부모님용 — 돌봄·동행 신청
    ============================================================ */
-var SERVICES = [
-  { v:'하교 후 외래 병원동행 — 45,000원', name:'하교 후 외래 병원동행', price:'45,000원', sub:'학교·학원 픽업 · 기본 2시간 (추가 시간당 20,000원)' },
-  { v:'8시간 종일 돌봄 (07:00~15:00) — 150,000원', name:'8시간 종일 돌봄', price:'150,000원', sub:'07:00 ~ 15:00 (8시간)' },
-  { v:'8시간 종일 돌봄 (08:00~16:00) — 150,000원', name:'8시간 종일 돌봄', price:'150,000원', sub:'08:00 ~ 16:00 (8시간)' },
-  { v:'8시간 종일 돌봄 (09:00~17:00) — 150,000원', name:'8시간 종일 돌봄', price:'150,000원', sub:'09:00 ~ 17:00 (8시간)' },
-  { v:'입원 동행', name:'입원 동행', price:'', sub:'입원 수속 동행' },
-  { v:'퇴원 동행', name:'퇴원 동행', price:'', sub:'퇴원 수속 동행' }
-];
+var SERVICES = [];
+/* 요금표는 /care/services.js 에서 불러옵니다 — 선생님·확인 화면 소스에 금액이 남지 않게 */
+function loadServices(cb){
+  if(window.SERVICES_CARE){ SERVICES = window.SERVICES_CARE; if(cb) cb(); return; }
+  var sc=document.createElement('script');
+  sc.src='/care/services.js?v=1';
+  sc.onload=function(){ SERVICES = window.SERVICES_CARE || []; if(cb) cb(); };
+  sc.onerror=function(){ if(cb) cb(); };
+  document.head.appendChild(sc);
+}
 var TRANSPORTS = ['도보','대중교통','택시 (부모님 호출)','택시 (선생님 결제 후 영수증 정산)','해당 없음 (병원 내 돌봄만)'];
 var OUTPATIENTS = ['예약 완료','당일 현장 접수','입원 중'];
 var TRAITS = ['밝고 활발해요','조용하고 숫기가 없어요','낯을 좀 가려요','혼자서도 잘 있어요','대화가 잘 통해요'];
@@ -362,7 +365,7 @@ function renderTab1(){
   h+='</div></div>'
     +'<div class="two">'
     +'<div class="field"><label>예약 시간 (선택)</label><input type="time" id="fOpTime" value="'+esc(f.opTime||'')+'"></div>'
-    +'<div class="field"><label>진료과 (선택)</label><input type="text" id="fDept" value="'+esc(f.dept||'')+'" placeholder="예) 소아청소년과"></div>'
+    +'<div class="field"><label>진료과 (선택)</label><input type="text" id="fDept" value="'+esc(f.dept||'')+'" placeholder="예) 소아과"></div>'
     +'</div>'
     +'<div class="two">'
     +'<div class="field"><label>희망 날짜 <span class="req">*</span></label><input type="date" id="fDate" value="'+esc(f.date||'')+'"></div>'
@@ -891,7 +894,8 @@ function bindView(v){
     if(!rv){ $('app').innerHTML='<div class="pv"><div class="empty">확인 링크가 올바르지 않습니다.<br>문의 '+PHONE+'</div></div>'; return; }
     viewPage(rv, q.k||''); return;
   }
-  renderTab1();
+  $('app').innerHTML='<div class="wrap"><div class="loading">불러오는 중입니다…</div></div>';
+  loadServices(function(){ renderTab1(); });
 })();
 </script>
 </body>
