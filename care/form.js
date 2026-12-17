@@ -131,7 +131,7 @@ function renderTab1(){
     +'<li>돌봄 시작·종료 시 <b>도착 인증 사진과 시간</b>이 실시간으로 전달됩니다.</li>'
     +'<li>배정된 담당 선생님께 돌봄 수행을 위해 <b>보호자 성함·연락처, 병원·일정, 만날 장소, 아이 연락처·주의사항</b>이 제공됩니다.</li>'
     +'</ul></div>'
-    +'<div class="quote" style="margin-top:9px">선생님 매칭 완료 시 <b>선입금</b> · 성향이 맞지 않으면 <b>선생님 교체 가능</b></div>'
+    +'<div class="quote" style="margin-top:9px">선생님 매칭 완료 시 <b>선입금</b> · <b>흡연·음주·막말·근무 태만 시 즉시 교체 가능</b></div>'
     +'<label class="check req"><input type="checkbox" id="fNurse"'+(f.nurse?' checked':'')+'>'
     +'<span><b>(필수)</b> 중요한 진료·동의·회진 연락은 <b>보호자에게 직접</b> 오도록 <b>간호사실에 미리 전달</b>하겠습니다.</span></label>'
     +'<label class="check req"><input type="checkbox" id="fAgree"'+(f.agree?' checked':'')+'>'
