@@ -89,6 +89,22 @@ header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius
   padding:12px;margin-top:10px;font-size:13.5px;font-weight:700;color:#2b3a4d;line-height:1.45}
 .check input{flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue)}
 .check.req{border-color:#f0c9a6;background:#fffaf4}
+/* 6. 꼭 확인해 주세요 — 소제목 카드 3개 */
+.n6{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.nb{border:1px solid #e7edf5;border-left:4px solid var(--blue);border-radius:12px;background:#fbfcfe;padding:10px 12px 11px}
+.nb.t{border-left-color:var(--orange);background:#fffbf6;border-color:#f4e3d3}
+.nb.b{border-left-color:var(--blue);background:#f8fbff;border-color:#dde8f7}
+.nb.g{border-left-color:var(--green);background:#f8fdfa;border-color:#d9eee2}
+.nb .nh{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:900;color:var(--navy);letter-spacing:-.3px;line-height:1.3}
+.nb .nh .ic{font-size:15px;line-height:1}
+.nb ul{margin:6px 0 0;padding:0;list-style:none}
+.nb li{display:flex;gap:7px;padding:5px 0;font-size:13.5px;line-height:1.55;color:#3a4b60;word-break:keep-all}
+.nb li+li{border-top:1px dashed #e6ecf4}
+.nb li .dt{flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:#9fb3cb;margin-top:7px}
+.nb li .tx{flex:1;min-width:0}
+.nb b{font-weight:800;color:var(--ink)}
+.nb em{font-style:normal;font-weight:900;color:#c25c15;letter-spacing:-.2px}
+.nb .sm{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.45;margin-top:1px}
 /* buttons */
 .btn{border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:800;background:#eef1f6;color:#33455c;text-align:center}
 .btn.p{background:var(--blue);color:#fff}
@@ -335,7 +351,7 @@ var TEACHER_TYPES = [
 function loadForm(cb){
   if(window.CARE_FORM_READY){ if(cb) cb(); return; }
   var sc=document.createElement('script');
-  sc.src='/care/form.js?v=3';
+  sc.src='/care/form.js?v=4';
   sc.onload=function(){ window.CARE_FORM_READY=true; if(cb) cb(); };
   sc.onerror=function(){ if(cb) cb(); };
   document.head.appendChild(sc);
