@@ -203,7 +203,9 @@ var PHONE = '010-8477-2264';
 var KAKAO = 'http://pf.kakao.com/_CNtNX';
 var ACC = { bank: '카카오뱅크 3333-38-9753961', holder: '권효정(효효간병)', num: '3333389753961' };
 var TOK_KEY = 'care_admin_token_v1';
-var S = { token: '', parents: [], teachers: [], tab: 1, atab: 1, form: {}, tform: {}, msg: {} };
+var S = { token: '', parents: [], teachers: [], tab: 1, atab: 1, form: {}, tform: {}, msg: {}, edit: {}, tedit: {} };
+var PAY = {};
+var SERVICES_ADM = ['하교 후 외래 병원동행','8시간 종일 돌봄','입원 동행','퇴원 동행'];
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s===undefined||s===null?'':s).replace(/[&<>"']/g, function(c){
@@ -428,12 +430,14 @@ function msgParent(p,t){
   return ['안녕하세요, 효효간병입니다.',
     (p.guardian||'보호자')+'님, 신청하신 돌봄·동행 건 담당 선생님이 정해졌습니다.',
     '',
+    '· 만날 장소 : '+(p.place||''),
+    '· 아이 핸드폰 : '+(p.childTel||''),
+    '· 병원 : '+(p.hospital||'')+(p.hospRoom?' '+p.hospRoom:''),
+    '· 외래 예약 : '+(p.outpatient||''),
+    '· 일정 : '+fmtTs(p.when),
+    '· 서비스 : '+(p.service||''),
     '· 담당 선생님 : '+nm+' 선생님',
     '· 연락처 : '+(tl||PHONE),
-    '· 일정 : '+fmtTs(p.when),
-    '· 만날 장소 : '+(p.place||''),
-    '· 병원 : '+(p.hospital||''),
-    '· 서비스 : '+(p.service||''),
     '',
     '예약 확정을 위해 선입금을 받고 있습니다. 아래 계좌로 입금해 주시면 일정이 확정됩니다.',
     '· 입금 계좌 : '+ACC.bank,
@@ -443,28 +447,42 @@ function msgParent(p,t){
     '아래 링크에서 당일 시작·종료·돌봄 일지를 실시간으로 확인하실 수 있습니다.',
     viewUrlOf(p),
     '',
-    '선생님이 방문 전에 먼저 연락드립니다.',
+    '선생님이 당일 만날 장소 도착 후 확인 연락드립니다.',
     '문의 '+PHONE].join('\n');
 }
 function msgTeacher(p,t){
   var nm=t?t.name:(p.teacher?String(p.teacher).split('(')[0].trim():'');
   return ['안녕하세요, 효효간병입니다.',
-    '아래 건 배정되었습니다.',
+    '아래 건 배정되었습니다. 만날 장소와 아이 연락처를 꼭 확인해 주세요.',
+    '',
+    '★ 만날 장소 : '+(p.place||''),
+    '★ 아이 핸드폰 : '+(p.childTel||'(없음)'),
     '',
     '· 보호자 : '+(p.guardian||'')+' ('+(p.tel||'')+')',
     '· 아이 : '+(p.child||''),
-    '· 병원 : '+(p.hospital||''),
-    '· 출발지 : '+(p.from||''),
-    '· 만날 장소 : '+(p.place||''),
+    '· 아이 성향 : '+(p.traits||''),
+    '· 병원 : '+(p.hospital||'')+(p.hospRoom?' '+p.hospRoom:''),
+    '· 외래 예약 : '+(p.outpatient||''),
     '· 일정 : '+fmtTs(p.when),
     '· 서비스 : '+serviceLabel(p.service),
     '',
+    '학교·학원 픽업이면 도착 후 아이에게 확인 전화·문자를 남겨 주세요.',
     '도착하시면 아래 링크에서 [간병 시작합니다]를 눌러 주세요.',
     '끝나실 때는 [간병 끝났어요]로 오늘 돌봄 일지와 실제 끝난 시간, 정산 받으실 계좌를 남겨 주세요. (사진 첨부 가능)',
     PAGE+'?mode=teacher&row='+p.row,
     '',
     '정산 : 프리랜서 (3.3% 원천징수 공제 후) 일지 확인 후 이틀 내 계좌로 입금됩니다.',
     '문의 '+PHONE].join('\n');
+}
+function teacherAckText(name){
+  return ['[효효간병] 지원서가 정상 접수되었습니다.',
+    (name||'')+' 선생님, 지원해 주셔서 감사합니다.',
+    '검토 후 배정이 정해지면 문자로 연락드립니다.',
+    '',
+    '· 급여 : 시급 12,000~15,000원 (경력·조건별 차등)',
+    '· 정산 : 프리랜서 3.3% 원천징수 공제 후 이틀 내 입금',
+    '',
+    '문의는 카카오톡 채널 ‘효효간병’으로 부탁드립니다.'].join('\n');
 }
 function msgAccount(p){
   return ['[효효간병] '+(p.guardian||'보호자')+'님 돌봄·동행 예약금 안내',
@@ -514,15 +532,24 @@ function parentCard(p){
   var h='<div class="card top" data-row="'+p.row+'">';
   h+='<h3>'+(esc(p.guardian)||'(보호자)')+'님 '+statusBadge(p.status)+'</h3>';
   h+='<div class="sub">'+esc(fmtTs(p.ts))+' · 신청 #'+p.row+(p.settle?' · '+esc(p.settle):'')+'</div>';
+  h+='<div class="btns" style="margin:2px 0 8px"><button class="btn line sm pedit" data-row="'+p.row+'">'+(S.edit[p.row]?'✏️ 수정 닫기':'✏️ 오타·내용 수정')+'</button></div>';
+  if(S.edit[p.row]) h+=parentEditHtml(p);
   h+='<div class="grid">';
   h+=row('보호자', esc(p.guardian)+' · '+telLink(p.tel));
   h+=row('아이', esc(p.child));
-  h+=row('병원', esc(p.hospital));
+  h+=row('병원', esc(p.hospital)+(p.hospRoom?' · '+esc(p.hospRoom):''));
   h+=row('일정', esc(fmtTs(p.when)));
   h+=row('출발지', esc(p.from));
   h+=row('만날 곳', esc(p.place));
   h+=row('서비스', esc(p.service));
   h+=row('이동', esc(p.transport));
+  if(p.childTel) h+=row('아이 연락처', telLink(p.childTel));
+  if(p.outpatient) h+=row('외래 예약', esc(p.outpatient));
+  if(p.traits) h+=row('아이 성향', esc(p.traits));
+  if(p.roundQ) h+=row('회진 질문', esc(p.roundQ));
+  if(p.roundA) h+=row('회진 답변', esc(p.roundA));
+  if(p.meal) h+=row('아이 식사량', esc(p.meal));
+  if(p.familyCare) h+=row('가족간병 특약', esc(p.familyCare));
   if(p.condition) h+=row('조건', esc(p.condition));
   if(p.source||p.review) h+=row('유입', esc(p.source||'')+(p.review?' · 후기할인 참여':''));
   if(p.insurance) h+=row('보험서류', esc(p.insurance));
@@ -546,8 +573,10 @@ function parentCard(p){
       var t=x.t, cls = x.score>=60?'t0':(x.score>=35?'t1':'');
       h+='<div class="trow"><div class="th"><span class="nm">'+esc(t.name)+'</span>'
         +'<span class="sc '+cls+'">'+x.score+'점</span></div>'
-        +'<div class="meta">'+esc(t.area||'지역 미기재')+' · '+esc(t.time||'시간 미기재')+'<br>'
-        +esc(t.career||'경력 미기재')+' · '+telLink(t.tel)+'</div>'
+        +'<div class="meta">'+esc(t.area||'지역 미기재')+' · '+esc(t.time||'시간 미기재')
+        +(t.urgent?'<br><b style="color:#c25c15">'+esc(t.urgent)+'</b>':'')
+        +(t.days?' · '+esc(t.days)+' 가능':'')
+        +'<br>'+esc(t.career||'경력 미기재')+' · '+telLink(t.tel)+'</div>'
         +'<div class="why">'+x.why.map(function(w){ return '<span>'+esc(w)+'</span>'; }).join('')+'</div>'
         +'<div class="act"><button class="btn p sm pick" data-row="'+p.row+'" data-trow="'+t.row+'">선택·알리기</button></div>'
         +'</div>';
@@ -592,6 +621,12 @@ function parentCard(p){
 
   h+='<div class="sect">정산<span class="ln"></span></div>';
   h+=row('정산 계좌', esc(p.settleAccount||'미입력'));
+  if(p.payTotal||p.payNet) h+=row('지급 내역', '지급총액 '+esc(p.payTotal||'-')+' · 원천세 '+esc(p.payTax||'-')+' · 실입금액 '+esc(p.payNet||'-'));
+  h+='<div class="field" style="margin-top:8px"><label>지급 총액 (원)</label>'
+    +'<input type="number" class="pay" data-row="'+p.row+'" value="'+esc(String(p.payTotal||'').replace(/[^0-9]/g,''))+'" placeholder="예) 120000"></div>'
+    +'<div class="btns"><button class="btn p sm pay3" data-row="'+p.row+'">3.3% 공제</button>'
+    +'<button class="btn g sm paysave" data-row="'+p.row+'">지급완료 저장</button></div>'
+    +'<div class="note" id="payout_'+p.row+'">지급 총액을 넣고 [3.3% 공제]를 누르면 원천세와 실입금액이 계산됩니다.</div>';
   h+='<div class="chips" style="margin-top:6px">';
   ['이틀 내 정산 예정','지급 완료'].forEach(function(st){
     h+='<button class="sg '+(p.settle===st?'on':'')+'" data-row="'+p.row+'" data-st="'+esc(st)+'">'+esc(st)+'</button>';
@@ -619,19 +654,79 @@ function teachersHtml(){
   var h='';
   S.teachers.slice().reverse().forEach(function(t){
     h+='<div class="card"><h3>'+esc(t.name)+'</h3>'
-      +'<div class="sub">'+esc(fmtTs(t.ts))+' · 등록 #'+t.row+'</div><div class="grid">'
+      +'<div class="sub">'+esc(fmtTs(t.ts))+' · 등록 #'+t.row+'</div>'
+      +'<div class="btns" style="margin:2px 0 8px">'
+      +'<button class="btn line sm tack" data-row="'+t.row+'">'+(S.tedit[t.row]?'✏️ 수정 닫기':'✏️ 오타·내용 수정')+'</button>'
+      +'<button class="btn k sm tackmsg" data-name="'+esc(t.name)+'">📩 접수 확인 문자 복사</button>'
+      +'</div>'
+      +(S.tedit[t.row]?teacherEditHtml(t):'')
+      +'<div class="grid">'
       +row('연락처', telLink(t.tel))
+      +row('성별·직업', esc(t.gender||'-')+' · '+esc(t.job||'-'))
       +row('지역', esc(t.area))
       +row('가능 시간', esc(t.time))
+      +row('가능 요일', esc(t.days||'-'))
+      +row('긴급 배정', esc(t.urgent||'-'))
+      +row('자차', esc(t.car||'-'))
       +row('경력·자격', esc(t.career))
       +row('생년월일', esc(t.birth))
       +'</div>'
       +'<div class="field" style="margin-top:10px"><label>입금 계좌 (은행명 / 계좌번호 / 예금주)</label>'
-      +'<input type="text" class="tacc" data-row="'+t.row+'" value="'+esc(t.account||'')+'" placeholder="예) 국민 123-45-6789 홍길동"></div>'
+      +'<input type="text" class="tacc" data-row="'+t.row+'" value="'+esc(t.account||'')+'" placeholder="예) 국민 123-45-6789"></div>'
       +'<button class="btn p sm tsave" data-row="'+t.row+'">계좌 저장</button>'
       +'</div>';
   });
   return h;
+}
+
+function parentEditHtml(p){
+  function inp(col,label,val){ return '<div class="field"><label>'+label+'</label><input type="text" class="ped" data-row="'+p.row+'" data-col="'+col+'" value="'+esc(val||'')+'"></div>'; }
+  var h='<div class="editbox" style="background:#f7faff;border:1.5px solid #d7e4f7;border-radius:12px;padding:11px;margin-bottom:10px">';
+  h+=inp('보호자','보호자 성함',p.guardian);
+  h+=inp('연락처','연락처',p.tel);
+  h+='<div class="field"><label>아이 (학년·성별·특이사항)</label><textarea class="ped" data-row="'+p.row+'" data-col="아이">'+esc(p.child||'')+'</textarea></div>';
+  h+=inp('아이핸드폰','아이 핸드폰',p.childTel);
+  h+=inp('만날장소','만날 장소',p.place);
+  h+=inp('병원','병원명',p.hospital);
+  h+=inp('층수·호실','층수·호실 / 진료과',p.hospRoom);
+  h+=inp('외래예약','외래 예약',p.outpatient);
+  h+=inp('일정','일정 (예: 12월 20일 09:00)',p.when);
+  h+=inp('서비스','서비스',p.service);
+  h+=inp('이동','이동 방법',p.transport);
+  h+=inp('사용일당','사용일당 특약 (있음/없음/잘 모름)',p.allowance);
+  h+=inp('성향','아이 성향',p.traits);
+  h+='<div class="field"><label>회진 질문</label><textarea class="ped" data-row="'+p.row+'" data-col="회진질문">'+esc(p.roundQ||'')+'</textarea></div>';
+  h+='<div class="field"><label>메모</label><textarea class="ped" data-row="'+p.row+'" data-col="메모">'+esc(p.memo||'')+'</textarea></div>';
+  h+='<div class="btns"><button class="btn p sm psave" data-row="'+p.row+'">수정 저장</button>'
+    +'<button class="btn line sm pcancel" data-row="'+p.row+'">취소</button></div>';
+  h+='</div>';
+  return h;
+}
+
+function teacherEditHtml(t){
+  function inp(col,label,val,type){ return '<div class="field"><label>'+label+'</label><input type="'+(type||'text')+'" class="ted" data-row="'+t.row+'" data-col="'+col+'" value="'+esc(val||'')+'"></div>'; }
+  var h='<div class="editbox" style="background:#f7faff;border:1.5px solid #d7e4f7;border-radius:12px;padding:11px;margin-bottom:10px">';
+  h+=inp('성함','성함',t.name);
+  h+=inp('연락처','연락처',t.tel,'tel');
+  h+=inp('성별','성별 (여성/남성)',t.gender);
+  h+=inp('직업','현재 직업',t.job);
+  h+=inp('지역','거주·이동 지역',t.area);
+  h+=inp('자차','자차 여부',t.car);
+  h+=inp('요일','활동 가능 요일 (월,화,수...)',t.days);
+  h+=inp('긴급','긴급 배정 가능 여부',t.urgent);
+  h+='<button class="btn p sm tedsave" data-row="'+t.row+'">수정 저장</button></div>';
+  return h;
+}
+
+function calcPay(row){
+  var el=document.querySelector('.pay[data-row="'+row+'"]');
+  var total=Number(digits(el?el.value:''))||0;
+  var tax=Math.floor(total*0.033);
+  var net=total-tax;
+  PAY[row]={ total:total, tax:tax, net:net };
+  var box=$('payout_'+row);
+  if(box) box.innerHTML='지급 총액 <b>'+total.toLocaleString()+'원</b> → 원천세 3.3% <b>'+tax.toLocaleString()+'원</b> (원 단위 절사) · <b>실입금액 '+net.toLocaleString()+'원</b>';
+  return PAY[row];
 }
 
 function bindAdmin(){
@@ -639,6 +734,70 @@ function bindAdmin(){
     b.addEventListener('click', function(){
       var box=b.closest('.msgbox');
       copyText(box.querySelector('pre').textContent, b);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pedit'), function(b){
+    b.addEventListener('click', function(){ var r=Number(b.getAttribute('data-row')); S.edit[r]=!S.edit[r]; renderAdmin(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pcancel'), function(b){
+    b.addEventListener('click', function(){ var r=Number(b.getAttribute('data-row')); S.edit[r]=false; renderAdmin(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.psave'), function(b){
+    b.addEventListener('click', function(){
+      var r=Number(b.getAttribute('data-row'));
+      var fields=[];
+      Array.prototype.forEach.call(document.querySelectorAll('.ped[data-row="'+r+'"]'), function(el){
+        fields.push({ col: el.getAttribute('data-col'), value: el.value });
+      });
+      var old=b.textContent; b.disabled=true; b.textContent='저장 중…';
+      api('save',[S.token, r, fields], function(res){
+        b.disabled=false; b.textContent=old;
+        if(!res||!res.ok){ toast((res&&res.message)||'저장하지 못했습니다.'); return; }
+        S.edit[r]=false; toast('수정 내용을 저장했습니다.'); loadData();
+      });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pay3'), function(b){
+    b.addEventListener('click', function(){ calcPay(Number(b.getAttribute('data-row'))); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.paysave'), function(b){
+    b.addEventListener('click', function(){
+      var r=Number(b.getAttribute('data-row'));
+      var v=PAY[r]||calcPay(r);
+      if(!v||!v.total){ toast('지급 총액을 먼저 입력해 주세요.'); return; }
+      var old=b.textContent; b.disabled=true; b.textContent='저장 중…';
+      api('save',[S.token, r, [
+        { col:'지급총액', value:String(v.total) },
+        { col:'원천세', value:String(v.tax) },
+        { col:'실입금액', value:String(v.net) },
+        { col:'정산상태', value:'지급 완료' }
+      ]], function(res){
+        b.disabled=false; b.textContent=old;
+        if(!res||!res.ok){ toast((res&&res.message)||'저장하지 못했습니다.'); return; }
+        toast('지급완료로 저장했습니다. (실입금액 '+v.net.toLocaleString()+'원)');
+        loadData();
+      });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.tack'), function(b){
+    b.addEventListener('click', function(){ var r=Number(b.getAttribute('data-row')); S.tedit[r]=!S.tedit[r]; renderAdmin(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.tackmsg'), function(b){
+    b.addEventListener('click', function(){ copyText(teacherAckText(b.getAttribute('data-name')), b); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.tedsave'), function(b){
+    b.addEventListener('click', function(){
+      var r=Number(b.getAttribute('data-row'));
+      var fields=[];
+      Array.prototype.forEach.call(document.querySelectorAll('.ted[data-row="'+r+'"]'), function(el){
+        fields.push({ col: el.getAttribute('data-col'), value: el.value });
+      });
+      var old=b.textContent; b.disabled=true; b.textContent='저장 중…';
+      api('saveTeacher',[S.token, r, fields], function(res){
+        b.disabled=false; b.textContent=old;
+        if(!res||!res.ok){ toast((res&&res.message)||'저장하지 못했습니다.'); return; }
+        S.tedit[r]=false; toast('선생님 정보를 저장했습니다.'); loadData();
+      });
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('.pick'), function(b){
