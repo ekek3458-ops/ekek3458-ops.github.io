@@ -36,7 +36,7 @@ function renderTab1(){
       +'</button>';
   });
   h+='</div><div class="note">입원·퇴원 동행은 병원·일정에 따라 요금을 안내드립니다. 2일 이상은 카카오톡으로 알려 주세요.<br>'
-    +'<b>하교 후 외래 병원동행</b>은 학교·학원에서 아이를 픽업해 병원까지 함께 가며 <b>기본 2시간 45,000원</b>, 2시간을 넘으면 <b>추가 시간당 20,000원</b>입니다.</div></div>';
+    +'<b>4시간 단시간·병원동행</b>은 오전·오후·하교 후 외래 집중 동행 기준이며, 4시간을 넘으면 <b>추가 시간당 20,000원</b>입니다. 진료비·교통비는 별도 실비로 정산합니다.</div></div>';
 
   /* 2. 만날 장소 (병원보다 먼저) */
   h+='<div class="card"><h3>2. 만날 장소 <span class="badge2 b-match">필수</span></h3>'
@@ -77,6 +77,9 @@ function renderTab1(){
     +'<div class="field"><label>아이 학년·성별 및 특이사항 <span class="req">*</span></label>'
     +'<textarea id="fChild" placeholder="예) 6학년 남자, 계란 알레르기">'+esc(f.child||'')+'</textarea>'
     +'<div class="note">음식·약·주의사항을 함께 적어 주시면 담당 선생님께 그대로 전달됩니다.</div></div>'
+    +'<div class="field"><label>아이 키·몸무게 <span style="color:var(--muted);font-weight:700">— 선택</span></label>'
+    +'<input type="text" id="fChildBody" value="'+esc(f.childBody||'')+'" placeholder="예) 약 155cm / 45kg · 부축 시 참고용">'
+    +'<div class="note">부축·휠체어 이동 보조나 안아 옮길 때 참고합니다. 모르시면 비워 두셔도 됩니다.</div></div>'
     +'<div class="field"><label>아이 핸드폰 번호</label>'
     +'<input type="tel" id="fChildTel" value="'+esc(f.childTel||'')+'" placeholder="010-0000-0000">'
     +'<div class="note" style="margin-top:6px">학교·병원에서 아이와 바로 연락하고 인계할 때 씁니다. 없으면 비워 두셔도 됩니다.</div></div>'
@@ -135,7 +138,7 @@ function renderTab1(){
     +'<li><i class="dt"></i><div class="tx"><b>병동 교대 상주 가능 여부</b>를 미리 확인하시고, 오전에 간호사실에 말씀 후 <b>보호자 출입증</b>을 인계해 주세요.</div></li>'
     +'<li><i class="dt"></i><div class="tx"><b>중요한 진료·동의·회진 사항</b>은 담당 선생님이 간호사실에 <b>보호자님 직통 연락</b>을 전달해 드립니다.</div></li>'
     +'<li><i class="dt"></i><div class="tx"><b>외래 진료비·약제비</b>는 보호자 <b>원격 결제</b> 또는 선생님 <b>대납 후 영수증 정산</b>입니다.</div></li>'
-    +'<li><i class="dt"></i><div class="tx"><b>선생님 자차 이동은 불가</b>합니다. 도보·대중교통·보호자가 호출한 택시만 이용합니다.</div></li>'
+    +'<li><i class="dt"></i><div class="tx"><b>선생님 자차 이동은 불가</b>합니다. 도보 · 버스 · 택시(선생님 자차 불가)만 이용합니다.</div></li>'
     +'</ul></div>'
 
     +'<div class="nb g"><div class="nh"><span class="ic">📋</span>보험 · 기록 · 정보</div><ul>'
@@ -187,7 +190,7 @@ function bindTab1(){
   });
   function keep(id,key){ var el=$(id); if(el) el.addEventListener('input', function(){ f[key]=el.value; }); }
   keep('fPlace','place'); keep('fFrom','from'); keep('fHospital','hospital'); keep('fHospRoom','hospRoom');
-  keep('fDept','dept'); keep('fChild','child'); keep('fChildTel','childTel'); keep('fTraitMemo','traitMemo');
+  keep('fDept','dept'); keep('fChild','child'); keep('fChildBody','childBody'); keep('fChildTel','childTel'); keep('fTraitMemo','traitMemo');
   keep('fGuardian','guardian'); keep('fTel','tel'); keep('fCondition','condition'); keep('fRoundQ','roundQ');
   keep('fCash','cash');
   var op=$('fOpTime'); if(op) op.addEventListener('change', function(){ f.opTime=op.value; });
@@ -227,9 +230,11 @@ function submitParent(){
   var op = f.outpatient || '';
   var extra = [f.opTime||'', (f.dept||'').trim()].filter(Boolean).join(' ');
   if(op && extra) op = op + ' · ' + extra;
+  var body=String(f.childBody||'').trim();
+  var childText=String(f.child||'')+(body?' / 키·몸무게: '+body:'');
   var btn=$('fSubmit'); btn.disabled=true; btn.textContent='보내는 중…';
   api('submitParent',[{
-    guardian:f.guardian, tel:f.tel, child:f.child,
+    guardian:f.guardian, tel:f.tel, child:childText,
     place:f.place, from:f.from, hospital:f.hospital, hospRoom:f.hospRoom||'',
     outpatient:op, childTel:f.childTel||'', traits:traitsText(f),
     roundQ:f.roundQ||'', familyCare:f.familyCare?'가족간병 포함 특약 (서류 필요)':'',
@@ -240,7 +245,7 @@ function submitParent(){
   }], function(r){
     if(!r||!r.ok){ btn.disabled=false; btn.textContent='신청서 보내기'; toast((r&&r.message)||'접수하지 못했습니다.'); return; }
     S.form={};
-    renderDoneParent(r, {guardian:f.guardian, child:f.child, hospital:f.hospital, when:whenText(f), service:f.service, place:f.place, allowance:f.allowance||'', outpatient:op, childTel:f.childTel||'', cash:f.cash||'', teacherType:f.teacherType||''});
+    renderDoneParent(r, {guardian:f.guardian, child:childText, hospital:f.hospital, when:whenText(f), service:f.service, place:f.place, allowance:f.allowance||'', outpatient:op, childTel:f.childTel||'', cash:f.cash||'', teacherType:f.teacherType||''});
   });
 }
 

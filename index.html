@@ -179,6 +179,22 @@
         "@type": "Answer",
         "text": "병원 간호기록, 입퇴원 기록, 계좌이체 내역, 간병 사용확인서를 함께 대조합니다. 실제 사실과 다르거나 외출·외박이 겹친 날을 적으면 지급이 보류되거나 거절될 수 있으니 날짜와 사람, 이체 내역을 꼭 맞춰 주세요."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "효효간병은 정식 등록된 업체인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 구청에 정식 등록한 유료직업소개사업자입니다. 상호 효효간병, 대표자 권효정, 사업 구분 구청 정식 등록 유료직업소개사업자(경남 창원시 의창구), 등록번호 제 2026-5670566-14-5-00013 호, 사업자등록번호 443-94-02204, 소재지 경남 창원시 의창구, 연락처 010-8477-2264·카카오톡 채널 ‘효효간병’. 효효간병은 입원 전 가족간병 등록부터 실제 간병 확인, 퇴원 후 증빙서류 발급까지 절차를 지원합니다. 실제 이용 절차는 입원 전 등록 → 실제 간병 → 간병비 이체·증빙 준비 → 퇴원 후 서류 접수 → 서류 확인·발급, 5단계로 진행됩니다. 실제 간병비는 보호자께서 간병인 계좌로 직접 지급합니다. 효효간병은 중개·서류 발급 수수료만 받습니다. 서류 발급 수수료는 입원 1일당 5,000원 × 실제 입원일수입니다. 효효간병은 가족간병 등록 확인과 증빙서류 발급을 지원하는 업체이며, 보험금 지급 여부나 금액을 결정·보장하지 않습니다. 보험금 지급 여부는 가입하신 상품의 약관과 보험사 심사에 따릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "제출한 서류와 개인정보는 어떻게 관리·파기되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입·퇴원확인서, 간병비 계좌이체증 등 개인정보가 포함된 자료를 취급하므로 수집·보관·파기 기준을 투명하게 안내합니다. 맡겨 주신 자료는 서류 발급에만 사용합니다. 개인정보 수집 및 이용 목적은 간병인 등록 및 이용 확인, 실제 간병 사실 확인, 증빙서류(간병인 회원가입 확인서·영수증·간병인 사용 확인서·사업자등록증) 발급, 고객 안내 및 문의 응대입니다. 서류 발급 완료 및 확인 후 지체 없이 파기하며, 단 세무·관련 법령상 보관 의무가 있는 거래·정산 내역은 5년 보관합니다. 보유기간이 지나거나 이용 목적이 달성되면 지체 없이 파기하며, 전자파일은 복구할 수 없는 방법으로 삭제하고 종이 문서는 분쇄합니다. 제출받은 서류는 서류 확인·발급 목적에만 사용하며 담당자 외 접근을 제한합니다. 수집한 개인정보는 위 목적 외로 이용하거나 제3자에게 제공하지 않으며, 열람·정정·삭제를 원하시면 카카오톡 채널 또는 전화(010-8477-2264)로 요청해 주세요."
+      }
     }
   ]
 }
@@ -253,12 +269,16 @@
     font-size:12.5px;color:var(--sub);letter-spacing:.02em;
     padding-left:12px;border-left:1px solid var(--line);
   }
-  .hd-nav{display:flex;align-items:center;gap:22px}
-  .hd-nav a.nav-link{font-size:15px;color:var(--sub);font-weight:600;white-space:nowrap}
+  .brand span.brand-tag{color:var(--ink);font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
+  .brand span.brand-tag i{font-style:normal;color:var(--blue);padding:0 3px}
+  .hd-nav{display:flex;align-items:center;gap:16px}
+  .hd-nav a.nav-link{font-size:14.5px;color:var(--sub);font-weight:600;white-space:nowrap}
   .hd-nav a.nav-link:hover{color:var(--ink)}
-  /* 2026-12-18 — 병원동행사업 탭 강조 */
-  .hd-nav a.nav-link.nav-new{background:var(--blue);color:#fff;padding:8px 13px;letter-spacing:-0.02em}
+  /* 2026-12-18 — 대표 탭 2개(가족간병서류발급 · 병원동행) 나란히 강조 */
+  .hd-nav a.nav-link.nav-new{background:var(--blue);color:#fff;padding:8px 13px;letter-spacing:-0.02em;font-weight:700}
   .hd-nav a.nav-link.nav-new:hover{background:var(--blue-deep);color:#fff}
+  .hd-nav a.nav-link.nav-care{background:var(--ink);color:#fff;padding:8px 13px;letter-spacing:-0.02em;font-weight:700}
+  .hd-nav a.nav-link.nav-care:hover{background:#000;color:var(--yellow)}
   .btn-kakao{
     display:inline-flex;align-items:center;gap:9px;
     background:var(--blue);color:#fff;
@@ -281,6 +301,7 @@
   }
   .m-nav a.m-hot{background:var(--ink);border-color:var(--ink);color:var(--yellow)}
   .m-nav a.m-new{background:var(--blue);border-color:var(--blue);color:#fff}
+  .m-nav a.m-care{background:var(--ink);border-color:var(--ink);color:#fff}
 
   /* ---------- shared bits ---------- */
   .tick{display:inline-flex;gap:3px;align-items:center}
@@ -320,6 +341,7 @@
     letter-spacing:-0.02em;color:var(--yellow);white-space:nowrap;
   }
   .tb-k i{width:8px;height:8px;background:var(--yellow);display:block;flex:none}
+  .tb-k em{font-style:normal;color:#fff;opacity:.55;font-weight:600}
   .tb-t{font-size:clamp(13px,1.35vw,16px);font-weight:600;color:#E6EAF0;letter-spacing:-0.01em}
 
   /* ---------- hero ---------- */
@@ -655,49 +677,10 @@
     padding-left:14px;border-left:2px solid var(--yellow);
   }
 
-  /* ---------- 05 공식 등록 안내 ---------- */
-  .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:14px;align-items:start}
-  .reg-card{
-    background:var(--cream);border:1px solid #E9E2CE;border-top:3px solid var(--ink);
-    padding:clamp(20px,2.4vw,28px);
-  }
-  .reg-card .rc-lab{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--blue-deep)}
-  .reg-list{margin:10px 0 0;padding:0}
-  .reg-list>div{
-    display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;
-    padding:9px 0;border-bottom:1px solid #E9E2CE;font-size:14.5px;line-height:1.5;
-  }
-  .reg-list>div:last-child{border-bottom:0}
-  .reg-list dt{color:var(--sub);font-weight:600}
-  .reg-list dd{margin:0;font-weight:700;color:var(--ink)}
-  .trust-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .trust-item{border:1px solid var(--line);background:#fff;padding:18px 16px;min-width:0}
-  .trust-item h3{display:flex;gap:8px;align-items:center;font-size:16px;font-weight:800;letter-spacing:-0.02em}
-  .trust-item h3 i{width:6px;height:6px;background:var(--blue);display:block;flex:none}
-  .trust-item p{margin-top:6px;font-size:14px;color:#3B414B;line-height:1.62}
-  .trust-item a{color:var(--blue-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
-  .about-note{
-    margin-top:16px;padding-left:14px;border-left:2px solid var(--yellow);
-    font-size:14px;color:var(--sub);line-height:1.65;
-  }
+  /* FAQ 답변 안의 참고 링크 */
+  .qa .tx a{color:var(--blue-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
-  /* ---------- 06 개인정보 보호 ---------- */
-  .priv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .priv-item{
-    display:flex;gap:14px;align-items:flex-start;min-width:0;
-    padding:18px 16px;border:1px solid var(--line);background:#fff;
-  }
-  .priv-item:last-child{grid-column:1/-1;background:var(--cream);border-color:#E9E2CE}
-  .priv-item .pv-no{
-    flex:none;width:28px;height:28px;
-    display:inline-flex;align-items:center;justify-content:center;
-    background:var(--blue-pale);color:var(--blue-deep);font-size:12px;font-weight:800;
-  }
-  .priv-item h3{font-size:16px;font-weight:800;letter-spacing:-0.02em;line-height:1.4}
-  .priv-item p{margin-top:5px;font-size:14.5px;line-height:1.65;color:#3B414B}
-  .priv-item p b{color:var(--ink);font-weight:700}
-
-  /* ---------- 08 제휴 문의 ---------- */
+  /* ---------- 06 제휴 문의 ---------- */
   .sec.partner{background:var(--blue-pale)}
   .p-targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .p-target{
@@ -708,7 +691,7 @@
   .p-target p{margin-top:6px;font-size:14px;color:#3B414B;line-height:1.6}
   .p-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;max-width:640px}
 
-  /* ---------- 09 병원동행사업 ---------- */
+  /* ---------- 07 병원동행 ---------- */
   .acc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .acc-card{
     display:flex;flex-direction:column;gap:10px;min-width:0;
@@ -739,7 +722,7 @@
     font-size:15px;font-weight:600;line-height:1.55;letter-spacing:-0.015em;word-break:keep-all;
   }
   .acc-trust li span{flex:none;color:var(--yellow);font-weight:800;font-size:16px;line-height:1.5}
-  .acc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin-top:16px}
+  .acc-actions{display:grid;grid-template-columns:1fr;gap:10px;max-width:360px;margin-top:16px}
   .acc-actions .btn{min-width:0}
 
   /* ---------- worklog ---------- */
@@ -988,6 +971,11 @@
   }
 
   /* ---------- responsive ---------- */
+  @media (max-width:1200px){
+    .hd-nav{gap:12px}
+    .hd-nav a.nav-link{font-size:13.5px}
+    .brand span.brand-tag{display:none}
+  }
   @media (max-width:1080px){
     .hd-nav{gap:14px}
     .hd-nav a.nav-link{font-size:13.5px}
@@ -1010,7 +998,6 @@
     .fee-top{grid-template-columns:1fr}
     .fee-note ul{grid-template-columns:1fr}
     .case-flow{grid-template-columns:1fr 1fr}
-    .about-grid{grid-template-columns:1fr}
     .p-targets{grid-template-columns:1fr 1fr}
     .acc-trust{grid-template-columns:1fr}
   }
@@ -1066,10 +1053,6 @@
     .fee-note li{font-size:13.5px}
     .case-flow{grid-template-columns:1fr;gap:8px}
     .case-flow li{padding:13px 12px}
-    .reg-list>div{grid-template-columns:88px minmax(0,1fr);gap:8px;font-size:14px}
-    .trust-list{grid-template-columns:1fr}
-    .priv-grid{grid-template-columns:1fr;gap:8px}
-    .priv-item:last-child{grid-column:auto}
     .p-targets{grid-template-columns:1fr;gap:8px}
     .acc-cards{grid-template-columns:1fr;gap:8px}
     .acc-card{padding:18px 16px 16px;gap:8px}
@@ -1133,10 +1116,11 @@
   <div class="wrap hd-in">
     <a class="brand" href="#top">
       <b>효효간병</b>
-      <span>가족간병 서류 발급</span>
+      <span class="brand-tag">가족간병서류발급 <i>|</i> 병원동행</span>
     </a>
     <nav class="hd-nav" aria-label="주요 메뉴">
-      <a class="nav-link nav-new" href="#accompany">병원동행사업</a>
+      <a class="nav-link nav-care" href="#top">가족간병서류발급</a>
+      <a class="nav-link nav-new" href="#accompany">병원동행</a>
       <a class="nav-link" href="#steps">이용 절차</a>
       <a class="nav-link" href="#fee">이용 수수료</a>
       <a class="nav-link" href="#docs">서류 안내</a>
@@ -1148,14 +1132,13 @@
   </div>
   <div class="wrap m-nav-wrap">
     <nav class="m-nav" aria-label="모바일 메뉴">
-      <a class="m-new" href="#accompany">병원동행사업</a>
+      <a class="m-care" href="#top">가족간병서류발급</a>
+      <a class="m-new" href="#accompany">병원동행</a>
       <a href="#steps">이용 절차</a>
       <a href="#fee">이용 수수료</a>
       <a href="#docs">서류 안내</a>
       <a href="#cases">이용 사례</a>
       <a href="#faq">자주 묻는 질문</a>
-      <a href="#about">공식 등록</a>
-      <a href="#privacy">개인정보</a>
       <a class="m-hot" href="#partner">제휴 문의</a>
     </nav>
   </div>
@@ -1165,7 +1148,7 @@
 
   <div class="topband">
     <div class="wrap tb-in">
-      <span class="tb-k"><i></i>가족간병 서류</span>
+      <span class="tb-k"><i></i>가족간병서류발급 <em>|</em> 병원동행</span>
       <span class="tb-t">발급 공식업체 · 입원 전 등록부터 퇴원 접수까지</span>
     </div>
   </div>
@@ -1445,121 +1428,12 @@
     </div>
   </section>
 
-  <!-- 05 공식 등록 안내 -->
-  <section class="sec" id="about">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>05</em> 공식 등록 안내</div>
-          <h2>구청에 정식 등록한<br>유료직업소개사업자입니다.</h2>
-        </div>
-        <p class="sec-sub">
-          효효간병은 <b>입원 전 가족간병 등록부터 실제 간병 확인, 퇴원 후 증빙서류 발급</b>까지 절차를 지원합니다.
-          등록 정보와 서비스 범위를 정확하게 안내해 드립니다.
-        </p>
-      </div>
-
-      <div class="about-grid">
-        <div class="reg-card">
-          <div class="rc-lab">유료직업소개사업 등록 정보</div>
-          <dl class="reg-list">
-            <div><dt>상호</dt><dd>효효간병</dd></div>
-            <div><dt>대표자</dt><dd>권효정</dd></div>
-            <div><dt>사업 구분</dt><dd>구청 정식 등록 유료직업소개사업자 (경남 창원시 의창구)</dd></div>
-            <div><dt>등록번호</dt><dd>제 2026-5670566-14-5-00013 호</dd></div>
-            <div><dt>사업자등록번호</dt><dd>443-94-02204</dd></div>
-            <div><dt>소재지</dt><dd>경남 창원시 의창구</dd></div>
-            <div><dt>연락처</dt><dd>010-8477-2264 · 카카오톡 채널 ‘효효간병’</dd></div>
-          </dl>
-        </div>
-
-        <div class="trust-list">
-          <div class="trust-item">
-            <h3><i></i>실제 이용 절차</h3>
-            <p>입원 전 등록 → 실제 간병 → 간병비 이체·증빙 준비 → 퇴원 후 서류 접수 → 서류 확인·발급, 5단계로 진행됩니다. <a href="#steps">이용 절차 보기</a></p>
-          </div>
-          <div class="trust-item">
-            <h3><i></i>비용 지급 관계</h3>
-            <p>실제 간병비는 보호자께서 간병인 계좌로 직접 지급합니다. 효효간병은 중개·서류 발급 수수료만 받습니다.</p>
-          </div>
-          <div class="trust-item">
-            <h3><i></i>수수료 안내</h3>
-            <p>서류 발급 수수료는 입원 1일당 5,000원 × 실제 입원일수입니다. <a href="#fee">수수료 자세히 보기</a></p>
-          </div>
-          <div class="trust-item">
-            <h3><i></i>개인정보 보호 및 서류 관리</h3>
-            <p>서류 발급 완료·확인 후 지체 없이 파기하며, 세무·법령상 보관 의무가 있는 거래·정산 내역만 5년 보관합니다. <a href="#privacy">개인정보 보호 보기</a></p>
-          </div>
-        </div>
-      </div>
-
-      <p class="about-note">
-        효효간병은 가족간병 등록 확인과 증빙서류 발급을 지원하는 업체이며, 보험금 지급 여부나 금액을 결정·보장하지 않습니다.
-        보험금 지급 여부는 가입하신 상품의 약관과 보험사 심사에 따릅니다.
-      </p>
-    </div>
-  </section>
-
-  <!-- 06 개인정보 보호 -->
-  <section class="sec" id="privacy">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>06</em> 개인정보 보호</div>
-          <h2>맡겨 주신 자료는<br>서류 발급에만 사용합니다.</h2>
-        </div>
-        <p class="sec-sub">
-          입·퇴원확인서, 간병비 계좌이체증 등 <b>개인정보가 포함된 자료</b>를 취급하므로
-          수집·보관·파기 기준을 투명하게 안내합니다.
-        </p>
-      </div>
-
-      <div class="priv-grid">
-        <div class="priv-item">
-          <span class="pv-no">01</span>
-          <div>
-            <h3>개인정보 수집 및 이용 목적</h3>
-            <p>간병인 등록 및 이용 확인, 실제 간병 사실 확인, 증빙서류(간병인 회원가입 확인서·영수증·간병인 사용 확인서·사업자등록증) 발급, 고객 안내 및 문의 응대에만 사용합니다.</p>
-          </div>
-        </div>
-        <div class="priv-item">
-          <span class="pv-no">02</span>
-          <div>
-            <h3>자료 보유기간</h3>
-            <p>서류 발급 완료 및 확인 후 <b>지체 없이 파기</b>합니다. 단, 세무·관련 법령상 보관 의무가 있는 거래·정산 내역은 <b>5년 보관</b>합니다.</p>
-          </div>
-        </div>
-        <div class="priv-item">
-          <span class="pv-no">03</span>
-          <div>
-            <h3>개인정보 파기 절차</h3>
-            <p>보유기간이 지나거나 이용 목적이 달성되면 지체 없이 파기합니다. 전자파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄합니다.</p>
-          </div>
-        </div>
-        <div class="priv-item">
-          <span class="pv-no">04</span>
-          <div>
-            <h3>서류 제출 및 보안 안내</h3>
-            <p>제출받은 서류는 서류 확인·발급 목적에만 사용하며 담당자 외 접근을 제한합니다. 온라인 접수, 카카오톡, 문자 등 안내된 경로로 제출해 주세요.</p>
-          </div>
-        </div>
-        <div class="priv-item">
-          <span class="pv-no">05</span>
-          <div>
-            <h3>개인정보 처리방침 요약</h3>
-            <p>수집한 개인정보는 위 목적 외로 이용하거나 제3자에게 제공하지 않습니다. 개인정보 열람·정정·삭제를 원하시면 카카오톡 채널 또는 전화(010-8477-2264)로 요청해 주세요.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 자주 묻는 질문 (접이식) -->
+  <!-- 05 자주 묻는 질문 (접이식) -->
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>07</em> 자주 묻는 질문</div>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>05</em> 자주 묻는 질문</div>
           <h2>고객님이 가장 많이<br>물어보시는 것.</h2>
         </div>
         <p class="sec-sub">
@@ -1835,6 +1709,63 @@
           </div>
         </article>
 
+        <article class="qa">
+          <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a16" id="faq-q16">
+            <span class="mk">Q16</span>
+            <span class="qt">효효간병은 정식 등록된 업체인가요?</span>
+            <span class="tg" aria-hidden="true"></span>
+          </button></h3>
+          <div class="a" id="faq-a16" role="region" aria-labelledby="faq-q16">
+            <div class="a-in">
+              <span class="mk">A</span>
+              <div class="tx">
+                <b>네, 구청에 정식 등록한 유료직업소개사업자입니다.</b><br>
+                상호 효효간병 · 대표자 권효정<br>
+                사업 구분 구청 정식 등록 유료직업소개사업자 (경남 창원시 의창구)<br>
+                등록번호 제 2026-5670566-14-5-00013 호<br>
+                사업자등록번호 443-94-02204<br>
+                소재지 경남 창원시 의창구<br>
+                연락처 010-8477-2264 · 카카오톡 채널 ‘효효간병’
+                <br><br>
+                효효간병은 입원 전 가족간병 등록부터 실제 간병 확인, 퇴원 후 증빙서류 발급까지 절차를 지원합니다.
+                실제 이용 절차는 입원 전 등록 → 실제 간병 → 간병비 이체·증빙 준비 → 퇴원 후 서류 접수 → 서류 확인·발급, 5단계로 진행됩니다. <a href="#steps">이용 절차 보기</a>
+                <br><br>
+                실제 간병비는 보호자께서 간병인 계좌로 직접 지급합니다. 효효간병은 중개·서류 발급 수수료만 받습니다.
+                서류 발급 수수료는 입원 1일당 5,000원 × 실제 입원일수입니다. <a href="#fee">수수료 자세히 보기</a>
+                <br><br>
+                제출한 자료의 보관·파기는 바로 아래 질문 ‘제출한 서류와 개인정보는 어떻게 관리·파기되나요?’에서 안내합니다.<br>
+                효효간병은 가족간병 등록 확인과 증빙서류 발급을 지원하는 업체이며, 보험금 지급 여부나 금액을 결정·보장하지 않습니다. 보험금 지급 여부는 가입하신 상품의 약관과 보험사 심사에 따릅니다.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="qa">
+          <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a17" id="faq-q17">
+            <span class="mk">Q17</span>
+            <span class="qt">제출한 서류와 개인정보는 어떻게 관리·파기되나요?</span>
+            <span class="tg" aria-hidden="true"></span>
+          </button></h3>
+          <div class="a" id="faq-a17" role="region" aria-labelledby="faq-q17">
+            <div class="a-in">
+              <span class="mk">A</span>
+              <div class="tx">
+                입·퇴원확인서, 간병비 계좌이체증 등 <b>개인정보가 포함된 자료</b>를 취급하므로 수집·보관·파기 기준을 투명하게 안내합니다. 맡겨 주신 자료는 <b>서류 발급에만 사용</b>합니다.<br><br>
+                <b>① 개인정보 수집 및 이용 목적</b><br>
+                간병인 등록 및 이용 확인, 실제 간병 사실 확인, 증빙서류(간병인 회원가입 확인서·영수증·간병인 사용 확인서·사업자등록증) 발급, 고객 안내 및 문의 응대에만 사용합니다.<br><br>
+                <b>② 자료 보유기간</b><br>
+                서류 발급 완료 및 확인 후 <b>지체 없이 파기</b>합니다. 단, 세무·관련 법령상 보관 의무가 있는 거래·정산 내역은 <b>5년 보관</b>합니다.<br><br>
+                <b>③ 개인정보 파기 절차</b><br>
+                보유기간이 지나거나 이용 목적이 달성되면 지체 없이 파기합니다. 전자파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄합니다.<br><br>
+                <b>④ 서류 제출 및 보안 안내</b><br>
+                제출받은 서류는 서류 확인·발급 목적에만 사용하며 담당자 외 접근을 제한합니다. 온라인 접수, 카카오톡, 문자 등 안내된 경로로 제출해 주세요.<br><br>
+                <b>⑤ 개인정보 처리방침 요약</b><br>
+                수집한 개인정보는 위 목적 외로 이용하거나 제3자에게 제공하지 않습니다. 개인정보 열람·정정·삭제를 원하시면 카카오톡 채널 또는 전화(010-8477-2264)로 요청해 주세요.
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
 
       <p class="faq-note">
@@ -1845,12 +1776,12 @@
     </div>
   </section>
 
-  <!-- 08 제휴 문의 -->
+  <!-- 06 제휴 문의 -->
   <section class="sec partner" id="partner">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>08</em> 제휴 문의</div>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>06</em> 제휴 문의</div>
           <h2>가족간병 절차와 서류 안내를<br>함께 지원해 주실 분을 찾습니다.</h2>
         </div>
         <p class="sec-sub">
@@ -1873,22 +1804,22 @@
     </div>
   </section>
 
-  <!-- 09 병원동행사업 -->
+  <!-- 07 병원동행 -->
   <section class="sec" id="accompany">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>09</em> 입원 돌봄 · 외래 동행</div>
-          <h2>병원동행사업</h2>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>07</em> 돌봄 · 병원동행</div>
+          <h2>병원동행</h2>
         </div>
         <p class="sec-sub">
-          <b>창원 지역</b>에서 보호자 대신 <b>병원 입원 돌봄</b>과 <b>외래 진료 동행</b>을 함께합니다.
+          <b>창원 지역</b>에서 보호자 대신 <b>8시간 종일 돌봄·동행</b>과 <b>4시간 단시간 돌봄·동행</b>을 함께합니다.
         </p>
       </div>
 
       <div class="acc-cards">
         <article class="acc-card">
-          <h3>입원 돌봄 <small>(8시간 종일)</small></h3>
+          <h3>8시간 종일 돌봄·동행</h3>
           <div class="acc-price">150,000<small>원</small></div>
           <ul class="acc-list">
             <li>07~15시 · 08~16시 · 09~17시</li>
@@ -1896,24 +1827,24 @@
           </ul>
         </article>
         <article class="acc-card">
-          <h3>외래 병원동행 <small>(기본 2시간)</small></h3>
-          <div class="acc-price">45,000<small>원</small></div>
+          <h3>4시간 단시간 돌봄·동행</h3>
+          <div class="acc-price">80,000<small>원</small></div>
           <ul class="acc-list">
+            <li>오전·오후·외래 집중 동행</li>
             <li>추가 시간당 20,000원</li>
             <li>진료비·교통비 별도 실비 정산</li>
           </ul>
         </article>
       </div>
 
-      <ul class="acc-trust" aria-label="병원동행사업 신뢰 포인트">
+      <ul class="acc-trust" aria-label="병원동행 신뢰 포인트">
         <li><span>①</span>시작·종료 도착 인증 사진 실시간 전달</li>
         <li><span>②</span>의사 회진·진료 내용 사실 메모 전달</li>
-        <li><span>③</span>선생님 자차 이동 불가(도보·대중교통·보호자 호출 택시)</li>
+        <li><span>③</span>도보 · 버스 · 택시 (선생님 자차 불가)</li>
       </ul>
 
       <div class="acc-actions">
         <a class="btn primary" href="/care/"><span>병원동행 신청하기</span></a>
-        <a class="btn" href="/care/teacher/"><span>동행 선생님 지원하기</span></a>
       </div>
     </div>
   </section>
@@ -2071,8 +2002,6 @@
           <a href="#fee">이용 수수료</a>
           <a href="#docs">서류 안내</a>
           <a href="#cases">이용 사례</a>
-          <a href="#about">공식 등록 안내</a>
-          <a href="#privacy">개인정보 보호</a>
           <a href="#faq">자주 묻는 질문</a>
           <a href="#partner">제휴 문의</a>
           <a href="#worklog">간병일지</a>

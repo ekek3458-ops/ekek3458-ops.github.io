@@ -329,7 +329,7 @@ var SERVICES = [];
 function loadServices(cb){
   if(window.SERVICES_CARE){ SERVICES = window.SERVICES_CARE; if(cb) cb(); return; }
   var sc=document.createElement('script');
-  sc.src='/care/services.js?v=1';
+  sc.src='/care/services.js?v=2';
   sc.onload=function(){ SERVICES = window.SERVICES_CARE || []; if(cb) cb(); };
   sc.onerror=function(){ if(cb) cb(); };
   document.head.appendChild(sc);
@@ -351,7 +351,7 @@ var TEACHER_TYPES = [
 function loadForm(cb){
   if(window.CARE_FORM_READY){ if(cb) cb(); return; }
   var sc=document.createElement('script');
-  sc.src='/care/form.js?v=4';
+  sc.src='/care/form.js?v=5';
   sc.onload=function(){ window.CARE_FORM_READY=true; if(cb) cb(); };
   sc.onerror=function(){ if(cb) cb(); };
   document.head.appendChild(sc);
