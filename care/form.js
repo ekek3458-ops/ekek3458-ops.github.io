@@ -139,6 +139,7 @@ function renderTab1(){
     +'<li><i class="dt"></i><div class="tx"><b>중요한 진료·동의·회진 사항</b>은 담당 선생님이 간호사실에 <b>보호자님 직통 연락</b>을 전달해 드립니다.</div></li>'
     +'<li><i class="dt"></i><div class="tx"><b>외래 진료비·약제비</b>는 보호자 <b>원격 결제</b> 또는 선생님 <b>대납 후 영수증 정산</b>입니다.</div></li>'
     +'<li><i class="dt"></i><div class="tx"><b>선생님 자차 이동은 불가</b>합니다. 도보 · 버스 · 택시(선생님 자차 불가)만 이용합니다.</div></li>'
+    +'<li><i class="dt"></i><div class="tx"><b>외부 음식 희망 시</b> 식사 3시간 전까지 간호사실에 <b>병원식 취소 요청</b>을 해 주세요.</div></li>'
     +'</ul></div>'
 
     +'<div class="nb g"><div class="nh"><span class="ic">📋</span>보험 · 기록 · 정보</div><ul>'
@@ -149,7 +150,7 @@ function renderTab1(){
     +'</ul></div>'
 
     +'</div>'
-    +'<div class="quote" style="margin-top:9px">선생님 매칭 완료 시 <b>선입금</b> · <b>부적절한 언행·근무 태만 시 즉시 교체 가능</b></div>'
+    +'<div class="quote" style="margin-top:9px">선생님 배정 확정 후 <b>사전 입금</b> · <b>부적절한 언행·근무 태만 시 즉시 교체 가능</b></div>'
     +'<label class="check req"><input type="checkbox" id="fAgree"'+(f.agree?' checked':'')+'>'
     +'<span><b>(필수)</b> 위 내용을 확인했고, 개인정보 수집·이용 및 담당 선생님 제3자 제공에 동의합니다.</span></label>'
     +'</div>';
