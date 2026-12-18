@@ -175,7 +175,7 @@ function renderTab1(){
     +'<div class="nb b"><div class="nh"><span class="ic">🏥</span>병원 · 이동 · 결제</div><ul>'
     +'<li><i class="dt"></i><div class="tx"><b>병동 교대 상주 가능 여부</b>를 미리 확인하시고, 오전에 간호사실에 말씀 후 <b>보호자 출입증</b>을 인계해 주세요.</div></li>'
     +'<li><i class="dt"></i><div class="tx"><b>중요한 진료·동의·회진 사항</b>은 담당 선생님이 간호사실에 <b>보호자님 직통 연락</b>을 전달해 드립니다.</div></li>'
-    +'<li><i class="dt"></i><div class="tx"><b>외래 진료비·약제비</b>는 보호자 <b>원격 결제</b> 또는 선생님 <b>대납 후 영수증 정산</b>입니다.</div></li>'
+    +'<li><i class="dt"></i><div class="tx"><b>외래 진료비·약제비</b>는 환자 카드 소지 또는 보호자 직접 결제(병원 앱·계좌이체)로 진행됩니다.</div></li>'
     +'<li><i class="dt"></i><div class="tx"><b>선생님 자차 이동은 불가</b>합니다. 도보 · 버스 · 택시(선생님 자차 불가)만 이용합니다.</div></li>'
     +'<li><i class="dt"></i><div class="tx"><b>외부 음식 희망 시</b> 식사 3시간 전까지 간호사실에 <b>병원식 취소 요청</b>을 해 주세요.</div></li>'
     +'</ul></div>'
