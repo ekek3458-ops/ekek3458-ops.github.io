@@ -13,6 +13,30 @@ function traitsText(f){
   return t;
 }
 
+var FULLDAY_SVC = '8시간 종일 돌봄';
+var FULLDAY_TIMES = ['07:00~15:00','08:00~16:00','09:00~17:00'];
+var FULLDAY_PRICE = ' — 150,000원';
+function isFullDay(s){ return String(s||'').indexOf(FULLDAY_SVC) === 0; }
+function addHours(hhmm, h){
+  var p = String(hhmm||'').split(':');
+  if(p.length < 2 || p[0]==='' || p[1]==='') return '';
+  var m = parseInt(p[0],10)*60 + parseInt(p[1],10) + h*60;
+  m = ((m % 1440) + 1440) % 1440;
+  var hh = Math.floor(m/60), mm = m%60;
+  return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+}
+function svcRange(f){
+  if(f.svcTime === 'custom') return f.svcStart ? (f.svcStart + '~' + addHours(f.svcStart, 8)) : '';
+  return f.svcTime || '';
+}
+function serviceText(f){
+  var s = f.service || '';
+  if(!isFullDay(s)) return s;
+  var r = svcRange(f);
+  if(!r) return s;
+  return FULLDAY_SVC + ' (' + r + ')' + FULLDAY_PRICE;
+}
+
 function renderTab1(){
   var f = S.form;
   var h = '<div class="wrap">';
@@ -35,7 +59,21 @@ function renderTab1(){
       +(s.price?'<span class="price">'+esc(s.price)+'</span>':'<span class="price">문의</span>')
       +'</button>';
   });
-  h+='</div><div class="note">입원·퇴원 동행은 병원·일정에 따라 요금을 안내드립니다. 2일 이상은 카카오톡으로 알려 주세요.<br>'
+  h+='</div>';
+  if(isFullDay(f.service)){
+    h+='<div class="svctime"><div class="stlab">8시간 시간대 선택 <span class="req">*</span></div><div class="chips" data-grp="svcTime">';
+    FULLDAY_TIMES.forEach(function(t){
+      h+='<button type="button" data-v="'+t+'" class="'+(f.svcTime===t?'on':'')+'">'+t.replace('~',' ~ ')+'</button>';
+    });
+    h+='<button type="button" data-v="custom" class="'+(f.svcTime==='custom'?'on':'')+'">직접 입력</button></div>';
+    if(f.svcTime==='custom'){
+      var end=addHours(f.svcStart||'',8);
+      h+='<div class="stcustom"><input type="time" id="fSvcStart" value="'+esc(f.svcStart||'')+'" aria-label="시작 시간">'
+        +'<span class="stend">'+(end?('~ '+end+' (8시간)'):'시작 시간을 고르면 8시간 뒤 종료')+'</span></div>';
+    }
+    h+='<div class="note" style="margin-top:6px"><b>8시간 기준</b>으로 접수됩니다. 직접 입력은 시작 시간만 고르면 8시간 뒤 종료로 계산합니다.</div></div>';
+  }
+  h+='<div class="note">2일 이상은 카카오톡으로 알려 주세요.<br>'
     +'<b>4시간 단시간·병원동행</b>은 오전·오후·하교 후 외래 집중 동행 기준이며, 4시간을 넘으면 <b>시간 초과 시 30분당 10,000원</b>입니다. 진료비·교통비는 별도 실비로 정산합니다.</div></div>';
 
   /* 2. 만날 장소 (병원보다 먼저) */
@@ -100,7 +138,7 @@ function renderTab1(){
   h+='</div>'
     +'<div class="note">상해·수술처럼 집중 케어가 필요하면 <b>경력 선생님</b>, 일반 입원·외래·소통 위주면 <b>전공 대학생</b>, 빨리 배정받고 싶으면 <b>유형 무관</b>을 골라 주세요.</div></div>'
     +'<div class="field"><label>원하시는 선생님 조건 (선택)</label>'
-    +'<input type="text" id="fCondition" value="'+esc(f.condition||'')+'" placeholder="예) 아이 말동무·보드게임·입원 중 학원 숙제 봐줄 수 있는 20~30대 선생님 희망"></div>'
+    +'<textarea id="fCondition" rows="2" placeholder="예) 아이 말동무·보드게임·입원 중 학원 숙제 봐줄 수 있는 20~30대 선생님 희망">'+esc(f.condition||'')+'</textarea></div>'
     +'<div class="field"><label>어떻게 알게 되셨나요? (선택)</label><select id="fSource"><option value="">선택 안 함</option>';
   SOURCES.forEach(function(s){ h+='<option value="'+esc(s)+'"'+(f.source===s?' selected':'')+'>'+esc(s)+'</option>'; });
   h+='</select></div>'
@@ -167,12 +205,27 @@ function bindTab1(){
   var f = S.form;
   Array.prototype.forEach.call(document.querySelectorAll('.svc button'), function(b){
     b.addEventListener('click', function(){
-      f.service=b.getAttribute('data-v');
+      var v=b.getAttribute('data-v');
+      if(f.service!==v){ f.svcTime=''; f.svcStart=''; }
+      f.service=v;
       var m=/\((\d{2}:\d{2})~\d{2}:\d{2}\)/.exec(f.service);
       if(m) f.time=m[1];
       renderTab1();
     });
   });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-grp="svcTime"] button'), function(b){
+    b.addEventListener('click', function(){
+      var v=b.getAttribute('data-v');
+      f.svcTime=v;
+      if(v==='custom'){ renderTab1(); var ss=$('fSvcStart'); if(ss) ss.scrollIntoView({block:'center'}); }
+      else { f.svcStart=''; f.time=v.split('~')[0]; renderTab1(); }
+    });
+  });
+  var ss=$('fSvcStart');
+  if(ss){
+    ss.addEventListener('input', function(){ f.svcStart=ss.value; if(ss.value) f.time=ss.value; });
+    ss.addEventListener('change', function(){ f.svcStart=ss.value; if(ss.value) f.time=ss.value; renderTab1(); });
+  }
   function single(grp, key){
     Array.prototype.forEach.call(document.querySelectorAll('[data-grp="'+grp+'"] button'), function(b){
       b.addEventListener('click', function(){ f[key]=b.getAttribute('data-v'); renderTab1(); });
@@ -223,6 +276,8 @@ function submitParent(){
   var f=S.form;
   var problem='';
   if(!f.service) problem='서비스·요금을 골라 주세요.';
+  else if(isFullDay(f.service) && !f.svcTime) problem='8시간 종일 돌봄 시간대를 골라 주세요.';
+  else if(isFullDay(f.service) && f.svcTime==='custom' && !f.svcStart) problem='직접 입력하실 시작 시간을 골라 주세요.';
   else if(!f.place) problem='만날 장소를 구체적으로 적어 주세요.';
   else if(!f.from) problem='출발 지역(동·구)을 적어 주세요.';
   else if(!f.hospital) problem='방문 병원명을 적어 주세요.';
@@ -246,14 +301,15 @@ function submitParent(){
     place:f.place, from:f.from, hospital:f.hospital, hospRoom:f.hospRoom||'',
     outpatient:op, childTel:f.childTel||'', traits:traitsText(f),
     roundQ:f.roundQ||'', familyCare:f.familyCare?'가족간병 포함 특약 (서류 필요)':'',
-    when:whenText(f), service:f.service, transport:f.transport, condition:f.condition||'',
+    when:whenText(f), service:serviceText(f), transport:f.transport, condition:f.condition||'',
     teacherType:f.teacherType||'',
     source:f.source||'', review:f.review?'네, 참여 희망합니다':'',
     insurance:!!f.insurance, allowance:f.allowance||'', cash:f.cash||'', agree:!!f.agree
   }], function(r){
     if(!r||!r.ok){ btn.disabled=false; btn.textContent='신청서 보내기'; toast((r&&r.message)||'접수하지 못했습니다.'); return; }
+    var svcDone=serviceText(f);
     S.form={};
-    renderDoneParent(r, {guardian:f.guardian, child:childText, hospital:f.hospital, when:whenText(f), service:f.service, place:f.place, allowance:f.allowance||'', outpatient:op, childTel:f.childTel||'', cash:f.cash||'', teacherType:f.teacherType||''});
+    renderDoneParent(r, {guardian:f.guardian, child:childText, hospital:f.hospital, when:whenText(f), service:svcDone, place:f.place, allowance:f.allowance||'', outpatient:op, childTel:f.childTel||'', cash:f.cash||'', teacherType:f.teacherType||''});
   });
 }
 

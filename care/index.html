@@ -81,6 +81,14 @@ header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:9px 12px;font-size:13px;font-weight:800;color:#44566d}
 .chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* 8시간 종일 돌봄 시간대 선택 */
+.svctime{margin-top:10px;background:#f7faff;border:1.5px solid #dbe8fb;border-radius:13px;padding:11px 11px 9px}
+.svctime .stlab{font-size:13px;font-weight:800;color:#3b4d63;margin-bottom:7px}
+.svctime .stlab .req{color:var(--orange)}
+.svctime .stcustom{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.svctime .stcustom input[type=time]{flex:0 0 150px;width:150px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.svctime .stcustom input[type=time]:focus{outline:none;border-color:var(--blue)}
+.svctime .stcustom .stend{font-size:13px;font-weight:800;color:var(--blue-d)}
 /* consent */
 .terms{background:#fbfcfe;border:1.5px solid var(--line);border-radius:14px;padding:13px;font-size:12.5px;color:#3d4d61;line-height:1.6}
 .terms ul{margin:0;padding-left:16px}
@@ -329,7 +337,7 @@ var SERVICES = [];
 function loadServices(cb){
   if(window.SERVICES_CARE){ SERVICES = window.SERVICES_CARE; if(cb) cb(); return; }
   var sc=document.createElement('script');
-  sc.src='/care/services.js?v=2';
+  sc.src='/care/services.js?v=3';
   sc.onload=function(){ SERVICES = window.SERVICES_CARE || []; if(cb) cb(); };
   sc.onerror=function(){ if(cb) cb(); };
   document.head.appendChild(sc);
@@ -352,7 +360,7 @@ var TEACHER_TYPES = [
 function loadForm(cb){
   if(window.CARE_FORM_READY){ if(cb) cb(); return; }
   var sc=document.createElement('script');
-  sc.src='/care/form.js?v=10';
+  sc.src='/care/form.js?v=11';
   sc.onload=function(){ window.CARE_FORM_READY=true; if(cb) cb(); };
   sc.onerror=function(){ if(cb) cb(); };
   document.head.appendChild(sc);
