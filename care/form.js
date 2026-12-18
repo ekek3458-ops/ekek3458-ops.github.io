@@ -97,7 +97,7 @@ function renderTab1(){
   h+='</div></div>'
     +'<div class="two">'
     +'<div class="field"><label>예약 시간 (선택)</label><input type="time" id="fOpTime" value="'+esc(f.opTime||'')+'"></div>'
-    +'<div class="field"><label>진료과 (선택)</label><input type="text" id="fDept" value="'+esc(f.dept||'')+'" placeholder="예) 소아과"></div>'
+    +'<div class="field"><label>진료과 · 담당의 (선택)</label><input type="text" id="fDept" value="'+esc(f.dept||'')+'" placeholder="예) 소아청소년과 · 김○○ 원장님"></div>'
     +'</div>'
     +'<div class="two">'
     +'<div class="field"><label>희망 날짜 <span class="req">*</span></label><input type="date" id="fDate" value="'+esc(f.date||'')+'"></div>'
