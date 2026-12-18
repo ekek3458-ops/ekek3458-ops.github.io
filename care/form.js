@@ -13,6 +13,15 @@ function traitsText(f){
   return t;
 }
 
+var PERIODS = ['1일','2일 연속','3일 이상','상주 희망'];
+function periodValue(f){ return (f && f.period) ? f.period : '1일'; }
+function periodTag(p){ return (p && p !== '1일') ? p : ''; }
+var HELPS = ['머리감기·간단 씻기 도움 (링거·초등 저학년 등)','식사·간식 챙기기','복약·체온 체크','학원 숙제·말동무','필요 준비물 사 오기 (간호사실 말씀 후)'];
+function helpsText(f){
+  var list = (f.helps||[]).slice();
+  return list.length ? ('아이가 원하는 도움: '+list.join(', ')) : '';
+}
+
 var FULLDAY_SVC = '8시간 종일 돌봄';
 var FULLDAY_TIMES = ['07:00~15:00','08:00~16:00','09:00~17:00'];
 var FULLDAY_PRICE = ' — 150,000원';
@@ -73,7 +82,7 @@ function renderTab1(){
     }
     h+='<div class="note" style="margin-top:6px"><b>8시간 기준</b>으로 접수됩니다. 직접 입력은 시작 시간만 고르면 8시간 뒤 종료로 계산합니다.</div></div>';
   }
-  h+='<div class="note">2일 이상은 카카오톡으로 알려 주세요.<br>'
+  h+='<div class="note">2일·3일 이상 연속 돌봄이나 상주 돌봄도 신청서에서 바로 선택하실 수 있으며, 배정 확정 후 문자로 안내해 드립니다.<br>'
     +'<b>4시간 단시간·병원동행</b>은 오전·오후·하교 후 외래 집중 동행 기준이며, 4시간을 넘으면 <b>시간 초과 시 30분당 10,000원</b>입니다. 진료비·교통비는 별도 실비로 정산합니다.</div></div>';
 
   /* 2. 만날 장소 (병원보다 먼저) */
@@ -97,18 +106,24 @@ function renderTab1(){
   h+='</div></div>'
     +'<div class="two">'
     +'<div class="field"><label>예약 시간 (선택)</label><input type="time" id="fOpTime" value="'+esc(f.opTime||'')+'"></div>'
-    +'<div class="field"><label>진료과 · 담당의 (선택)</label><input type="text" id="fDept" value="'+esc(f.dept||'')+'" placeholder="예) 소아청소년과 · 김○○ 원장님"></div>'
     +'</div>'
+    +'<div class="field"><label>진료과 · 담당의 (선택)</label><input type="text" id="fDept" value="'+esc(f.dept||'')+'" placeholder="예) 소아청소년과 · 김○○ 원장님"></div>'
     +'<div class="two">'
     +'<div class="field"><label>희망 날짜 <span class="req">*</span></label><input type="date" id="fDate" value="'+esc(f.date||'')+'"></div>'
     +'<div class="field"><label>만날 시간 <span class="req">*</span></label><input type="time" id="fTime" value="'+esc(f.time||'09:00')+'"></div>'
-    +'</div><div class="note">예: 12/20 오전 09:00 처럼 접수됩니다. 여러 날 필요하시면 카카오톡으로 알려 주세요.</div></div>';
+    +'</div>'
+    +'<div class="field"><label>이용 기간 <span style="color:var(--muted);font-weight:700">— 선택</span></label><div class="chips" data-grp="period">';
+  PERIODS.forEach(function(p){
+    h+='<button type="button" data-v="'+esc(p)+'" class="'+(periodValue(f)===p?'on':'')+'">'+esc(p)+'</button>';
+  });
+  h+='</div></div>'
+    +'<div class="note">예: 12/20 오전 09:00 처럼 접수됩니다. 여러 날 이용은 위 <b>이용 기간</b>에서 골라 주세요.</div></div>';
 
   /* 4. 이동 방법 */
   h+='<div class="card"><h3>4. 이동 방법 <span class="badge2 b-match">필수</span></h3>'
     +'<div class="chips" data-grp="transport">';
   TRANSPORTS.forEach(function(t){ h+='<button type="button" data-v="'+esc(t)+'" class="'+(f.transport===t?'on':'')+'">'+esc(t)+'</button>'; });
-  h+='</div><div class="note">※ 유상운송 금지법에 따라 <b>선생님 자차 탑승은 불가</b>합니다. 택시는 <b>부모님이 호출</b>하시거나, 선생님이 결제한 <b>영수증 사진을 받아 실비로 정산</b>합니다(추가 요금은 없습니다).</div></div>';
+  h+='</div><div class="note">※ 유상운송 금지법에 따라 <b>선생님 자차 탑승은 불가</b>합니다. 택시는 <b>부모님이 호출</b>하시거나 <b>자녀 카드로 결제</b>합니다(추가 요금은 없습니다).</div></div>';
 
   /* 5. 아이 · 보호자 */
   h+='<div class="card"><h3>5. 아이 · 보호자 정보</h3>'
@@ -126,6 +141,9 @@ function renderTab1(){
   h+='</div></div>'
     +'<div class="field"><label>성향 메모 (선택)</label>'
     +'<input type="text" id="fTraitMemo" value="'+esc(f.traitMemo||'')+'" placeholder="예) 처음 30분은 조용해요"></div>'
+    +'<div class="field"><label>아이가 원하는 도움 <span style="color:var(--muted);font-weight:700">(복수 선택 · 선택)</span></label><div class="chips" data-grp="helps">';
+  HELPS.forEach(function(x){ h+='<button type="button" data-v="'+esc(x)+'" class="'+((f.helps||[]).indexOf(x)>=0?'on':'')+'">'+esc(x)+'</button>'; });
+  h+='</div></div>'
     +'<div class="two">'
     +'<div class="field"><label>보호자 성함 <span class="req">*</span></label><input type="text" id="fGuardian" value="'+esc(f.guardian||'')+'" placeholder="예) 김서연"></div>'
     +'<div class="field"><label>연락처 <span class="req">*</span></label><input type="tel" id="fTel" value="'+esc(f.tel||'')+'" placeholder="010-0000-0000"></div>'
@@ -232,6 +250,7 @@ function bindTab1(){
     });
   }
   single('outpatient','outpatient');
+  single('period','period');
   single('transport','transport');
   single('allowance','allowance');
   single('ttype','teacherType');
@@ -247,6 +266,13 @@ function bindTab1(){
       var v=b.getAttribute('data-v'); var list=(f.traits||[]).slice();
       var i=list.indexOf(v); if(i>=0) list.splice(i,1); else list.push(v);
       f.traits=list; renderTab1();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-grp="helps"] button'), function(b){
+    b.addEventListener('click', function(){
+      var v=b.getAttribute('data-v'); var list=(f.helps||[]).slice();
+      var i=list.indexOf(v); if(i>=0) list.splice(i,1); else list.push(v);
+      f.helps=list; renderTab1();
     });
   });
   function keep(id,key){ var el=$(id); if(el) el.addEventListener('input', function(){ f[key]=el.value; }); }
@@ -269,7 +295,9 @@ function whenText(f){
   if(!f.date) return '';
   var p=f.date.split('-');
   if(p.length!==3) return '';
-  return Number(p[1])+'월 '+Number(p[2])+'일 '+(f.time||'09:00');
+  var t = Number(p[1])+'월 '+Number(p[2])+'일 '+(f.time||'09:00');
+  var tag = periodTag(periodValue(f));
+  return tag ? (t+' ['+tag+']') : t;
 }
 
 function submitParent(){
@@ -294,7 +322,7 @@ function submitParent(){
   var extra = [f.opTime||'', (f.dept||'').trim()].filter(Boolean).join(' ');
   if(op && extra) op = op + ' · ' + extra;
   var body=String(f.childBody||'').trim();
-  var childText=String(f.child||'')+(body?' / 키·몸무게: '+body:'');
+  var childText=String(f.child||'')+(helpsText(f)?' / '+helpsText(f):'')+(body?' / 키·몸무게: '+body:'');
   var btn=$('fSubmit'); btn.disabled=true; btn.textContent='보내는 중…';
   api('submitParent',[{
     guardian:f.guardian, tel:f.tel, child:childText,

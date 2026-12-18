@@ -342,7 +342,7 @@ function loadServices(cb){
   sc.onerror=function(){ if(cb) cb(); };
   document.head.appendChild(sc);
 }
-var TRANSPORTS = ['도보','대중교통','택시 (부모님 호출)','택시 (자녀 카드 결제)','택시 (선생님 결제 후 영수증 정산)','병원 1층에서 만남 (병원 내 돌봄만)'];
+var TRANSPORTS = ['도보','대중교통','택시 (부모님 호출)','택시 (자녀 카드 결제)','병원 1층에서 만남 (병원 내 돌봄만)'];
 var OUTPATIENTS = ['예약 완료','당일 현장 접수','입원 중'];
 var TRAITS = ['밝고 활발해요','조용하고 숫기가 없어요','낯을 좀 가려요','혼자서도 잘 있어요','대화가 잘 통해요'];
 var MEALS = ['전부 먹음','절반 먹음','조금 먹음','거의 못 먹음'];
@@ -360,7 +360,7 @@ var TEACHER_TYPES = [
 function loadForm(cb){
   if(window.CARE_FORM_READY){ if(cb) cb(); return; }
   var sc=document.createElement('script');
-  sc.src='/care/form.js?v=15';
+  sc.src='/care/form.js?v=16';
   sc.onload=function(){ window.CARE_FORM_READY=true; if(cb) cb(); };
   sc.onerror=function(){ if(cb) cb(); };
   document.head.appendChild(sc);
