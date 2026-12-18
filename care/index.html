@@ -97,6 +97,12 @@ header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius
   padding:12px;margin-top:10px;font-size:13.5px;font-weight:700;color:#2b3a4d;line-height:1.45}
 .check input{flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue)}
 .check.req{border-color:#f0c9a6;background:#fffaf4}
+/* 전자서명 */
+.sigpad{width:100%;height:auto;display:block;background:#fff;border:1.5px dashed #cbd6e4;border-radius:12px;touch-action:none;cursor:crosshair}
+.signbar{display:flex;align-items:center;gap:8px;margin-top:7px}
+.signbar span{flex:1;font-size:12px;color:var(--muted);line-height:1.4}
+.signbar span.ok{color:var(--green);font-weight:800}
+.sigfield{margin-top:12px}
 /* 6. 꼭 확인해 주세요 — 소제목 카드 3개 */
 .n6{display:flex;flex-direction:column;gap:8px;margin-top:2px}
 .nb{border:1px solid #e7edf5;border-left:4px solid var(--blue);border-radius:12px;background:#fbfcfe;padding:10px 12px 11px}
@@ -360,7 +366,7 @@ var TEACHER_TYPES = [
 function loadForm(cb){
   if(window.CARE_FORM_READY){ if(cb) cb(); return; }
   var sc=document.createElement('script');
-  sc.src='/care/form.js?v=16';
+  sc.src='/care/form.js?v=17';
   sc.onload=function(){ window.CARE_FORM_READY=true; if(cb) cb(); };
   sc.onerror=function(){ if(cb) cb(); };
   document.head.appendChild(sc);

@@ -549,7 +549,9 @@ function parentCard(p){
   var h='<div class="card top" data-row="'+p.row+'">';
   h+='<h3>'+(esc(p.guardian)||'(보호자)')+'님 '+statusBadge(p.status)+'</h3>';
   h+='<div class="sub">'+esc(fmtTs(p.ts))+' · 신청 #'+p.row+(p.settle?' · '+esc(p.settle):'')+'</div>';
-  h+='<div class="btns" style="margin:2px 0 8px"><button class="btn line sm pedit" data-row="'+p.row+'">'+(S.edit[p.row]?'✏️ 수정 닫기':'✏️ 오타·내용 수정')+'</button></div>';
+  h+='<div class="btns" style="margin:2px 0 8px"><button class="btn line sm pedit" data-row="'+p.row+'">'+(S.edit[p.row]?'✏️ 수정 닫기':'✏️ 오타·내용 수정')+'</button>'
+    +(p.sign?'<button class="btn g sm signview" data-kind="parent" data-row="'+p.row+'">서명 보기</button>':'')
+    +'</div>';
   if(S.edit[p.row]) h+=parentEditHtml(p);
   h+='<div class="grid">';
   h+=row('보호자', esc(p.guardian)+' · '+telLink(p.tel));
@@ -859,7 +861,7 @@ function bindAdmin(){
     b.addEventListener('click', function(){ setDeposit(Number(b.getAttribute('data-row')), b.getAttribute('data-st')); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('.signview'), function(b){
-    b.addEventListener('click', function(){ showSign(Number(b.getAttribute('data-row'))); });
+    b.addEventListener('click', function(){ showSign(Number(b.getAttribute('data-row')), b.getAttribute('data-kind') || 'teacher'); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('.jcopy'), function(b){
     b.addEventListener('click', function(){
@@ -933,15 +935,19 @@ function setDeposit(row, st){
     toast(st==='입금 확인'?'입금 확인으로 저장했습니다. 부모님 화면에 표시됩니다.':'입금 대기로 되돌렸습니다.');
   });
 }
-function showSign(row){
-  var t=null; for(var i=0;i<S.teachers.length;i++) if(S.teachers[i].row===row) t=S.teachers[i];
+function showSign(row, kind){
+  var t=null, isParent=(kind==='parent');
+  if(isParent){ for(var i=0;i<S.parents.length;i++) if(S.parents[i].row===row) t=S.parents[i]; }
+  else { for(var j=0;j<S.teachers.length;j++) if(S.teachers[j].row===row) t=S.teachers[j]; }
   if(!t || !t.sign){ toast('저장된 서명이 없습니다.'); return; }
   var ov=document.createElement('div');
   ov.className='modal';
   ov.innerHTML='<div class="modalbox">'
-    +'<div class="mh"><b>'+esc(t.name||'')+' 선생님 서명</b><button class="btn line sm" id="mclose">닫기</button></div>'
+    +'<div class="mh"><b>'+esc(isParent ? ((t.guardian||'')+' 보호자님 서명') : ((t.name||'')+' 선생님 서명'))+'</b><button class="btn line sm" id="mclose">닫기</button></div>'
     +'<img src="'+esc(t.sign)+'" alt="전자서명">'
-    +'<div class="note">업무위탁계약 핵심 조항에 전자서명으로 동의했습니다. (접수 '+esc(fmtTs(t.ts))+' · #'+t.row+')</div>'
+    +'<div class="note">'+(isParent
+      ? '위 내용 확인 및 개인정보 수집·이용·담당 선생님 제3자 제공에 전자서명으로 동의했습니다. (접수 '+esc(fmtTs(t.ts))+' · #'+t.row+')'
+      : '업무위탁계약 핵심 조항에 전자서명으로 동의했습니다. (접수 '+esc(fmtTs(t.ts))+' · #'+t.row+')')+'</div>'
     +'</div>';
   document.body.appendChild(ov);
   function close(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }

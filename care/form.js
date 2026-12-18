@@ -186,7 +186,7 @@ function renderTab1(){
     +'<li><i class="dt"></i><div class="tx"><b>종료 시각 인계</b>가 원칙입니다. 늦어지면 <em>시간 초과 시 30분당 10,000원</em>이 추가됩니다.'
     +'<span class="sm">고등학생 등 자립 가능한 경우 교대 생략 가능</span></div></li>'
     +'<li><i class="dt"></i><div class="tx"><b>조기 종료</b>해도 최초 신청하신 시간 기준으로 정산합니다.</div></li>'
-    +'<li><i class="dt"></i><div class="tx"><b>취소</b>는 전날 <em>20,000원</em> · 당일·노쇼 <em>50%</em>입니다.'
+    +'<li><i class="dt"></i><div class="tx"><b>취소·환불</b> — 보호자 사정 취소 시 전날 <em>20,000원</em> · 당일 취소 <em>50%</em> · 선생님 출발 후 취소 및 무단 노쇼는 전액(<em>100%</em>) 환불 불가입니다.'
     +'<span class="sm">조기 퇴원·일정 변경은 미리 상의 후 정산</span></div></li>'
     +'</ul></div>'
 
@@ -209,6 +209,11 @@ function renderTab1(){
     +'<div class="quote" style="margin-top:9px">선생님 배정 확정 후 <b>사전 입금</b> · <b>부적절한 언행·근무 태만 시 즉시 교체 가능</b></div>'
     +'<label class="check req"><input type="checkbox" id="fAgree"'+(f.agree?' checked':'')+'>'
     +'<span><b>(필수)</b> 위 내용을 확인했고, 개인정보 수집·이용 및 담당 선생님 제3자 제공에 동의합니다.</span></label>'
+    +'<div class="field sigfield"><label>전자서명 <span class="req">*</span></label>'
+    +'<canvas id="sigPad" class="sigpad" width="640" height="230"></canvas>'
+    +'<div class="signbar"><span id="sigHint">손가락(또는 마우스)으로 서명해 주세요</span>'
+    +'<button type="button" class="btn line sm" id="sigClear">지우기</button></div>'
+    +'<div class="note">서명은 신청 확인용으로만 저장됩니다.</div></div>'
     +'</div>';
 
   h+='<button class="btn p full" id="fSubmit">신청서 보내기</button>'
@@ -289,6 +294,60 @@ function bindTab1(){
   var fc=$('fFamilyCare'); if(fc) fc.addEventListener('change', function(){ S.form.familyCare=fc.checked; });
   var ag=$('fAgree'); if(ag) ag.addEventListener('change', function(){ S.form.agree=ag.checked; });
   var sub=$('fSubmit'); if(sub) sub.addEventListener('click', submitParent);
+  initSig();
+}
+
+/* ---------- 전자서명 캔버스 ---------- */
+function initSig(){
+  var cv=$('sigPad'); if(!cv) return;
+  var ctx=cv.getContext('2d');
+  function blank(){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); }
+  blank();
+  if(S.form.sig){
+    var im=new Image();
+    im.onload=function(){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+      try{ ctx.drawImage(im,0,0,cv.width,cv.height); }catch(e){} };
+    im.src=S.form.sig;
+    var h0=$('sigHint'); if(h0){ h0.textContent='서명했습니다 ✓ (다시 그리면 덮어씁니다)'; h0.className='ok'; }
+  }
+  var drawing=false, last=null;
+  function pos(e){
+    var r=cv.getBoundingClientRect();
+    return { x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height) };
+  }
+  function start(e){
+    e.preventDefault();
+    drawing=true; last=pos(e);
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    ctx.strokeStyle='#16202c'; ctx.lineWidth=3.4; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath(); ctx.arc(last.x,last.y,1.7,0,Math.PI*2); ctx.fillStyle='#16202c'; ctx.fill();
+  }
+  function move(e){
+    if(!drawing) return; e.preventDefault();
+    var p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p;
+  }
+  function end(){ if(!drawing) return; drawing=false; saveSig(cv); }
+  cv.addEventListener('pointerdown', start);
+  cv.addEventListener('pointermove', move);
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  cv.addEventListener('pointerleave', function(e){ if(drawing && e.buttons===0) end(); });
+  var cl=$('sigClear');
+  if(cl) cl.addEventListener('click', function(){
+    blank(); S.form.sig='';
+    var h1=$('sigHint'); if(h1){ h1.textContent='손가락(또는 마우스)으로 서명해 주세요'; h1.className=''; }
+  });
+}
+/* 캔버스를 320×115 JPEG 축소본으로 (구글시트 셀 50,000자 제한 안전) */
+function saveSig(cv){
+  var out=document.createElement('canvas'); out.width=320; out.height=115;
+  var o=out.getContext('2d'); o.fillStyle='#fff'; o.fillRect(0,0,320,115);
+  try{ o.drawImage(cv,0,0,320,115); }catch(e){}
+  var url=''; try{ url=out.toDataURL('image/jpeg',0.72); }catch(e){ url=''; }
+  if(url.length>48000) url='';   /* 셀 제한 넘으면 저장하지 않음 */
+  S.form.sig=url;
+  var hint=$('sigHint');
+  if(hint && url){ hint.textContent='서명했습니다 ✓ (다시 그리면 덮어씁니다)'; hint.className='ok'; }
 }
 
 function whenText(f){
@@ -317,6 +376,7 @@ function submitParent(){
   else if(digits(f.tel).length<9) problem='연락처를 정확히 적어 주세요.';
   else if(!f.allowance) problem='간병인 사용일당(지원) 특약 유무를 골라 주세요.';
   else if(!f.agree) problem='이용·요금 안내와 개인정보 제공에 동의해 주세요.';
+  else if(!f.sig) problem='아래 전자서명란에 손가락으로 서명해 주세요.';
   if(problem){ toast(problem); return; }
   var op = f.outpatient || '';
   var extra = [f.opTime||'', (f.dept||'').trim()].filter(Boolean).join(' ');
@@ -332,7 +392,7 @@ function submitParent(){
     when:whenText(f), service:serviceText(f), transport:f.transport, condition:f.condition||'',
     teacherType:f.teacherType||'',
     source:f.source||'', review:f.review?'네, 참여 희망합니다':'',
-    insurance:!!f.insurance, allowance:f.allowance||'', cash:f.cash||'', agree:!!f.agree
+    insurance:!!f.insurance, allowance:f.allowance||'', cash:f.cash||'', agree:!!f.agree, sign:f.sig||''
   }], function(r){
     if(!r||!r.ok){ btn.disabled=false; btn.textContent='신청서 보내기'; toast((r&&r.message)||'접수하지 못했습니다.'); return; }
     var svcDone=serviceText(f);
