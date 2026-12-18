@@ -256,6 +256,9 @@
   .hd-nav{display:flex;align-items:center;gap:22px}
   .hd-nav a.nav-link{font-size:15px;color:var(--sub);font-weight:600;white-space:nowrap}
   .hd-nav a.nav-link:hover{color:var(--ink)}
+  /* 2026-12-18 — 병원동행사업 탭 강조 */
+  .hd-nav a.nav-link.nav-new{background:var(--blue);color:#fff;padding:8px 13px;letter-spacing:-0.02em}
+  .hd-nav a.nav-link.nav-new:hover{background:var(--blue-deep);color:#fff}
   .btn-kakao{
     display:inline-flex;align-items:center;gap:9px;
     background:var(--blue);color:#fff;
@@ -277,6 +280,7 @@
     font-size:13px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;
   }
   .m-nav a.m-hot{background:var(--ink);border-color:var(--ink);color:var(--yellow)}
+  .m-nav a.m-new{background:var(--blue);border-color:var(--blue);color:#fff}
 
   /* ---------- shared bits ---------- */
   .tick{display:inline-flex;gap:3px;align-items:center}
@@ -704,6 +708,40 @@
   .p-target p{margin-top:6px;font-size:14px;color:#3B414B;line-height:1.6}
   .p-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;max-width:640px}
 
+  /* ---------- 09 병원동행사업 ---------- */
+  .acc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .acc-card{
+    display:flex;flex-direction:column;gap:10px;min-width:0;
+    border:1px solid var(--line);border-top:3px solid var(--blue);
+    background:#fff;padding:clamp(20px,2.4vw,28px);
+  }
+  .acc-card h3{font-size:clamp(18px,1.9vw,22px);font-weight:800;letter-spacing:-0.03em;line-height:1.35;word-break:keep-all}
+  .acc-card h3 small{font-size:.72em;font-weight:600;color:var(--sub);letter-spacing:-0.01em}
+  .acc-price{
+    display:flex;align-items:baseline;gap:5px;
+    font-size:clamp(32px,3.6vw,44px);font-weight:800;letter-spacing:-0.04em;line-height:1.05;
+  }
+  .acc-price small{font-size:.42em;font-weight:800;letter-spacing:-0.02em}
+  .acc-list{
+    list-style:none;margin:4px 0 0;padding:14px 0 0;
+    border-top:1px solid var(--line);
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .acc-list li{position:relative;padding-left:13px;font-size:15px;line-height:1.6;color:#3B414B;word-break:keep-all}
+  .acc-list li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;background:var(--blue)}
+  .acc-trust{
+    list-style:none;margin:14px 0 0;padding:0;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  }
+  .acc-trust li{
+    display:flex;gap:10px;align-items:flex-start;min-width:0;
+    background:var(--ink);color:#fff;padding:16px 16px;
+    font-size:15px;font-weight:600;line-height:1.55;letter-spacing:-0.015em;word-break:keep-all;
+  }
+  .acc-trust li span{flex:none;color:var(--yellow);font-weight:800;font-size:16px;line-height:1.5}
+  .acc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin-top:16px}
+  .acc-actions .btn{min-width:0}
+
   /* ---------- worklog ---------- */
   .log-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,28px)}
   /* 2026-12-11 — 간병일지 양식·작성예시를 카드 1개로 통합 */
@@ -974,6 +1012,7 @@
     .case-flow{grid-template-columns:1fr 1fr}
     .about-grid{grid-template-columns:1fr}
     .p-targets{grid-template-columns:1fr 1fr}
+    .acc-trust{grid-template-columns:1fr}
   }
   @media (max-width:680px){
     body{font-size:16.5px}
@@ -1032,6 +1071,12 @@
     .priv-grid{grid-template-columns:1fr;gap:8px}
     .priv-item:last-child{grid-column:auto}
     .p-targets{grid-template-columns:1fr;gap:8px}
+    .acc-cards{grid-template-columns:1fr;gap:8px}
+    .acc-card{padding:18px 16px 16px;gap:8px}
+    .acc-list li{font-size:14.5px}
+    .acc-trust{gap:8px}
+    .acc-trust li{padding:13px 14px;font-size:14.5px}
+    .acc-actions{grid-template-columns:1fr;gap:8px;margin-top:14px}
     .log-grid{grid-template-columns:1fr}
     .flyer{padding:20px 0}
     .flyer-card{padding:16px 15px 14px}
@@ -1091,6 +1136,7 @@
       <span>가족간병 서류 발급</span>
     </a>
     <nav class="hd-nav" aria-label="주요 메뉴">
+      <a class="nav-link nav-new" href="#accompany">병원동행사업</a>
       <a class="nav-link" href="#steps">이용 절차</a>
       <a class="nav-link" href="#fee">이용 수수료</a>
       <a class="nav-link" href="#docs">서류 안내</a>
@@ -1102,6 +1148,7 @@
   </div>
   <div class="wrap m-nav-wrap">
     <nav class="m-nav" aria-label="모바일 메뉴">
+      <a class="m-new" href="#accompany">병원동행사업</a>
       <a href="#steps">이용 절차</a>
       <a href="#fee">이용 수수료</a>
       <a href="#docs">서류 안내</a>
@@ -1822,6 +1869,51 @@
       <div class="p-actions">
         <a class="contact-btn kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>카카오톡 제휴 상담</span></a>
         <a class="contact-btn tel" href="tel:01084772264"><i aria-hidden="true"></i><span>전화 제휴 상담 <span class="nw">010-8477-2264</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 병원동행사업 -->
+  <section class="sec" id="accompany">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>09</em> 입원 돌봄 · 외래 동행</div>
+          <h2>병원동행사업</h2>
+        </div>
+        <p class="sec-sub">
+          <b>창원 지역</b>에서 보호자 대신 <b>병원 입원 돌봄</b>과 <b>외래 진료 동행</b>을 함께합니다.
+        </p>
+      </div>
+
+      <div class="acc-cards">
+        <article class="acc-card">
+          <h3>입원 돌봄 <small>(8시간 종일)</small></h3>
+          <div class="acc-price">150,000<small>원</small></div>
+          <ul class="acc-list">
+            <li>07~15시 · 08~16시 · 09~17시</li>
+            <li>교대 지연 시 시간당 20,000원 추가</li>
+          </ul>
+        </article>
+        <article class="acc-card">
+          <h3>외래 병원동행 <small>(기본 2시간)</small></h3>
+          <div class="acc-price">45,000<small>원</small></div>
+          <ul class="acc-list">
+            <li>추가 시간당 20,000원</li>
+            <li>진료비·교통비 별도 실비 정산</li>
+          </ul>
+        </article>
+      </div>
+
+      <ul class="acc-trust" aria-label="병원동행사업 신뢰 포인트">
+        <li><span>①</span>시작·종료 도착 인증 사진 실시간 전달</li>
+        <li><span>②</span>의사 회진·진료 내용 사실 메모 전달</li>
+        <li><span>③</span>선생님 자차 이동 불가(도보·대중교통·보호자 호출 택시)</li>
+      </ul>
+
+      <div class="acc-actions">
+        <a class="btn primary" href="/care/"><span>병원동행 신청하기</span></a>
+        <a class="btn" href="/care/teacher/"><span>동행 선생님 지원하기</span></a>
       </div>
     </div>
   </section>
