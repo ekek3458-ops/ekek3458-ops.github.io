@@ -100,7 +100,7 @@ function renderTab1(){
   h+='</div>'
     +'<div class="note">상해·수술처럼 집중 케어가 필요하면 <b>경력 선생님</b>, 일반 입원·외래·소통 위주면 <b>전공 대학생</b>, 빨리 배정받고 싶으면 <b>유형 무관</b>을 골라 주세요.</div></div>'
     +'<div class="field"><label>원하시는 선생님 조건 (선택)</label>'
-    +'<input type="text" id="fCondition" value="'+esc(f.condition||'')+'" placeholder="예) 아이 말동무나 보드게임 같이 해 줄 수 있는 20~30대 대학생 선생님 희망"></div>'
+    +'<input type="text" id="fCondition" value="'+esc(f.condition||'')+'" placeholder="예) 아이 말동무·보드게임·입원 중 학원 숙제 봐줄 수 있는 20~30대 선생님 희망"></div>'
     +'<div class="field"><label>어떻게 알게 되셨나요? (선택)</label><select id="fSource"><option value="">선택 안 함</option>';
   SOURCES.forEach(function(s){ h+='<option value="'+esc(s)+'"'+(f.source===s?' selected':'')+'>'+esc(s)+'</option>'; });
   h+='</select></div>'
