@@ -107,7 +107,7 @@ function renderTab1(){
     +'<label class="check"><input type="checkbox" id="fReview"'+(f.review?' checked':'')+'>'
     +'<span>[선택] 돌봄 후 <b>리뷰·사진 후기</b>(얼굴 모자이크)를 남겨 주시면 <b>3,000원 할인</b> 안내를 보내드립니다.</span></label>'
     +'<label class="check"><input type="checkbox" id="fInsurance"'+(f.insurance?' checked':'')+'>'
-    +'<span>[선택] <b>보험 청구·연말정산 서류</b> 발급 안내를 받겠습니다.</span></label>'
+    +'<span>[선택] <b>보험 청구 서류</b> 발급 안내를 받겠습니다.</span></label>'
     +'<div class="field" style="margin-top:12px"><label>현금영수증 발급 번호 <span style="color:var(--muted);font-weight:700">— 선택 · 휴대폰 또는 사업자번호</span></label>'
     +'<input type="tel" id="fCash" inputmode="numeric" value="'+esc(f.cash||'')+'" placeholder="예) 010-0000-1234">'
     +'<div class="note">10만 원 이상 계좌이체 시 발급용입니다. 미입력 시 자진발급 처리됩니다.</div></div>'
