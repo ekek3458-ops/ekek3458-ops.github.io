@@ -374,10 +374,10 @@
   }
   .hero-sub b{font-weight:700;color:var(--ink)}
 
-  /* 2026-12-18 — 핵심 포인트 4가지 */
+  /* 2026-12-18 — 핵심 포인트 4가지 (접수 CTA 아래 배치) */
   .points{
     display:grid;grid-template-columns:1.32fr 1fr 1fr 1fr;gap:10px;
-    margin-top:clamp(24px,3vw,34px);
+    margin-top:clamp(30px,3.4vw,44px);
   }
   .point{
     display:flex;flex-direction:column;gap:6px;min-width:0;
@@ -1020,7 +1020,7 @@
     .badge .bx em{display:block;margin-left:0;margin-top:2px;font-size:15px}
     h1{font-size:clamp(30px,8.6vw,40px);margin-bottom:14px;line-height:1.1}
     .hero-sub{font-size:16.5px}
-    .points{grid-template-columns:1fr;gap:8px;margin-top:20px}
+    .points{grid-template-columns:1fr;gap:8px;margin-top:30px}
     .point.main{grid-column:auto}
     .point{padding:14px 16px 13px;gap:4px}
     .point b{font-size:17px}
@@ -1164,6 +1164,23 @@
       <h1>가족이 직접 간병할 때,<br><span class="dot">시작부터 제대로.</span></h1>
       <p class="hero-sub">입원 전 간병인 등록부터 실제 간병 확인, 퇴원 후 증빙서류까지. 효효간병이 가족간병 절차를 함께합니다.</p>
 
+      <!-- 2026-12-18 — 접수 CTA를 01~04 카드 위로 올려 모바일 첫 화면에 노출 -->
+      <div class="cta-row">
+        <a class="btn primary btn-hero" href="/apply/">
+          <span>가족간병 접수하기</span>
+          <small>여기 클릭해서 바로 접수하기</small>
+        </a>
+        <div class="cta-sub">
+          <a class="btn aux" href="/apply/?mode=check"><span>내 접수 확인 · 병실 수정</span></a>
+          <a class="btn aux" href="/settle/"><span>퇴원 접수 바로가기</span></a>
+        </div>
+      </div>
+
+      <div class="contact-row" aria-label="상담 연결">
+        <a class="contact-btn kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>카카오톡 1:1 상담</span></a>
+        <a class="contact-btn tel" href="tel:01084772264"><i aria-hidden="true"></i><span>전화 010-8477-2264</span></a>
+      </div>
+
       <div class="points" aria-label="효효간병 핵심 안내">
         <div class="point main">
           <div class="p-top"><span class="p-no">01</span><em class="p-tag">가장 먼저</em></div>
@@ -1185,22 +1202,6 @@
           <b>전국 비대면 접수</b>
           <small>온라인·카카오톡·문자로 어디서나 접수하실 수 있습니다.</small>
         </div>
-      </div>
-
-      <div class="cta-row">
-        <a class="btn primary btn-hero" href="/apply/">
-          <span>가족간병 접수하기</span>
-          <small>여기 클릭해서 바로 접수하기</small>
-        </a>
-        <div class="cta-sub">
-          <a class="btn aux" href="/apply/?mode=check"><span>내 접수 확인 · 병실 수정</span></a>
-          <a class="btn aux" href="/settle/"><span>퇴원 접수 바로가기</span></a>
-        </div>
-      </div>
-
-      <div class="contact-row" aria-label="상담 연결">
-        <a class="contact-btn kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>카카오톡 1:1 상담</span></a>
-        <a class="contact-btn tel" href="tel:01084772264"><i aria-hidden="true"></i><span>전화 010-8477-2264</span></a>
       </div>
 
       <div class="keynote">
