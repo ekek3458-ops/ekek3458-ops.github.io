@@ -75,7 +75,7 @@ function renderTab1(){
   /* 5. 아이 · 보호자 */
   h+='<div class="card"><h3>5. 아이 · 보호자 정보</h3>'
     +'<div class="field"><label>아이 학년·성별 및 특이사항 <span class="req">*</span></label>'
-    +'<textarea id="fChild" placeholder="예) 6학년 남자, 계란 알레르기">'+esc(f.child||'')+'</textarea>'
+    +'<textarea id="fChild" placeholder="예) 초4 여아, 독감 입원 · 해열제는 맥시부펜만 복용 · 퇴원 시 약 처방 희망">'+esc(f.child||'')+'</textarea>'
     +'<div class="note">음식·약·주의사항을 함께 적어 주시면 담당 선생님께 그대로 전달됩니다.</div></div>'
     +'<div class="field"><label>아이 키·몸무게 <span style="color:var(--muted);font-weight:700">— 선택</span></label>'
     +'<input type="text" id="fChildBody" value="'+esc(f.childBody||'')+'" placeholder="예) 약 155cm / 45kg · 부축 시 참고용">'
@@ -100,7 +100,7 @@ function renderTab1(){
   h+='</div>'
     +'<div class="note">상해·수술처럼 집중 케어가 필요하면 <b>경력 선생님</b>, 일반 입원·외래·소통 위주면 <b>전공 대학생</b>, 빨리 배정받고 싶으면 <b>유형 무관</b>을 골라 주세요.</div></div>'
     +'<div class="field"><label>원하시는 선생님 조건 (선택)</label>'
-    +'<input type="text" id="fCondition" value="'+esc(f.condition||'')+'" placeholder="예) 남자 선생님 희망 / 40~50대"></div>'
+    +'<input type="text" id="fCondition" value="'+esc(f.condition||'')+'" placeholder="예) 아이 말동무나 보드게임 같이 해 줄 수 있는 20~30대 대학생 선생님 희망"></div>'
     +'<div class="field"><label>어떻게 알게 되셨나요? (선택)</label><select id="fSource"><option value="">선택 안 함</option>';
   SOURCES.forEach(function(s){ h+='<option value="'+esc(s)+'"'+(f.source===s?' selected':'')+'>'+esc(s)+'</option>'; });
   h+='</select></div>'
