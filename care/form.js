@@ -22,7 +22,7 @@ function renderTab1(){
     +'<div class="badge"><span class="dot">✓</span><span><b>맞벌이·한부모·조손가정 아이 입원 시 낮 시간 돌봄</b></span></div>'
     +'<div class="badge"><span class="dot">✓</span><span><b>초·중·고 학생만 (만 7~19세)</b> 입원 낮 돌봄 · 입·퇴원 동행 · 외래 동행</span></div>'
     +'<div class="badge"><span class="dot">!</span><span><b>최소 3일 전 신청 권장</b> (당일·임박 시 연결이 어려울 수 있습니다)</span></div>'
-    +'<div class="badge"><span class="dot">⏱</span><span><b>종료 시각 인계 원칙</b> (교대 지연 시 <b>시간당 20,000원(30분 단위)</b> 추가 · 고등학생 등 자립 가능 시 <b>보호자 교대 생략 가능</b>)</span></div>'
+    +'<div class="badge"><span class="dot">⏱</span><span><b>종료 시각 인계 원칙</b> (<b>시간 초과 시 30분당 10,000원</b> · 고등학생 등 자립 가능 시 <b>보호자 교대 생략 가능</b>)</span></div>'
     +'</div>';
   h+=contactButtons('top');
 
@@ -36,7 +36,7 @@ function renderTab1(){
       +'</button>';
   });
   h+='</div><div class="note">입원·퇴원 동행은 병원·일정에 따라 요금을 안내드립니다. 2일 이상은 카카오톡으로 알려 주세요.<br>'
-    +'<b>4시간 단시간·병원동행</b>은 오전·오후·하교 후 외래 집중 동행 기준이며, 4시간을 넘으면 <b>추가 시간당 20,000원</b>입니다. 진료비·교통비는 별도 실비로 정산합니다.</div></div>';
+    +'<b>4시간 단시간·병원동행</b>은 오전·오후·하교 후 외래 집중 동행 기준이며, 4시간을 넘으면 <b>시간 초과 시 30분당 10,000원</b>입니다. 진료비·교통비는 별도 실비로 정산합니다.</div></div>';
 
   /* 2. 만날 장소 (병원보다 먼저) */
   h+='<div class="card"><h3>2. 만날 장소 <span class="badge2 b-match">필수</span></h3>'
@@ -127,7 +127,7 @@ function renderTab1(){
     +'<div class="n6">'
 
     +'<div class="nb t"><div class="nh"><span class="ic">⏰</span>시간 · 교대 · 취소</div><ul>'
-    +'<li><i class="dt"></i><div class="tx"><b>종료 시각 인계</b>가 원칙입니다. 늦어지면 <em>시간당 20,000원</em>(30분 단위)이 추가됩니다.'
+    +'<li><i class="dt"></i><div class="tx"><b>종료 시각 인계</b>가 원칙입니다. 늦어지면 <em>시간 초과 시 30분당 10,000원</em>이 추가됩니다.'
     +'<span class="sm">고등학생 등 자립 가능한 경우 교대 생략 가능</span></div></li>'
     +'<li><i class="dt"></i><div class="tx"><b>조기 종료</b>해도 최초 신청하신 시간 기준으로 정산합니다.</div></li>'
     +'<li><i class="dt"></i><div class="tx"><b>취소</b>는 전날 <em>20,000원</em> · 당일·노쇼 <em>50%</em>입니다.'
