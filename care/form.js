@@ -42,7 +42,7 @@ function renderTab1(){
   h+='<div class="card"><h3>2. 만날 장소 <span class="badge2 b-match">필수</span></h3>'
     +'<div class="sub">선생님과 <b>엇갈리지 않게</b> 구체적으로 적어 주세요.</div>'
     +'<div class="field"><label>만날 장소 <span class="req">*</span></label>'
-    +'<input type="text" id="fPlace" value="'+esc(f.place||'')+'" placeholder="예) ○○초교 정문 / 5병동 502호 앞">'
+    +'<input type="text" id="fPlace" value="'+esc(f.place||'')+'" placeholder="예) ○○초교 정문 / 병원 1층 로비">'
     +'<div class="note" style="margin-top:6px">학교는 <b>정문·후문·돌봄교실</b> 중 어디인지, 병원은 <b>건물·층·호실</b>까지 적어 주세요.</div></div>'
     +'<div class="field"><label>출발 지역 (동·구) <span class="req">*</span></label>'
     +'<input type="text" id="fFrom" value="'+esc(f.from||'')+'" placeholder="예) 상남동·용호동"></div>'
@@ -182,6 +182,13 @@ function bindTab1(){
   single('transport','transport');
   single('allowance','allowance');
   single('ttype','teacherType');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-grp="ttype"] button'), function(b){
+    b.addEventListener('click', function(){
+      if(f.teacherType === '기타 / 아래 직접 입력'){
+        var el=$('fCondition'); if(el){ el.scrollIntoView({block:'center'}); el.focus(); }
+      }
+    });
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-grp="traits"] button'), function(b){
     b.addEventListener('click', function(){
       var v=b.getAttribute('data-v'); var list=(f.traits||[]).slice();
