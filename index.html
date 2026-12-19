@@ -696,6 +696,12 @@
   .p-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;max-width:640px}
 
   /* ---------- 07 병원동행 ---------- */
+  .acc-title small{
+    display:inline-block;vertical-align:middle;margin-left:10px;
+    font-size:.46em;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+    color:var(--blue-deep);background:var(--blue-pale);border:1px solid #C9DBF2;
+    padding:6px 12px;white-space:nowrap;
+  }
   .acc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .acc-card{
     display:flex;flex-direction:column;gap:10px;min-width:0;
@@ -1058,6 +1064,7 @@
     .case-flow{grid-template-columns:1fr;gap:8px}
     .case-flow li{padding:13px 12px}
     .p-targets{grid-template-columns:1fr;gap:8px}
+    .acc-title small{margin-left:6px;padding:4px 9px}
     .acc-cards{grid-template-columns:1fr;gap:8px}
     .acc-card{padding:18px 16px 16px;gap:8px}
     .acc-list li{font-size:14.5px}
@@ -1815,10 +1822,10 @@
       <div class="sec-head">
         <div>
           <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>07</em> 돌봄 · 병원동행</div>
-          <h2>병원동행</h2>
+          <h2 class="acc-title">창원 병원동행 <small>초·중·고 학생</small></h2>
         </div>
         <p class="sec-sub">
-          <b>창원 지역</b>에서 보호자 대신 <b>8시간 종일 돌봄·동행</b>과 <b>4시간 단시간 돌봄·동행</b>을 함께합니다.
+          <b>창원 지역 초·중·고 학생 전용</b> · <b>전염병 입원이나 맞벌이</b>로 보호자가 함께하기 어려울 때 대신 곁을 지킵니다.
         </p>
       </div>
 
