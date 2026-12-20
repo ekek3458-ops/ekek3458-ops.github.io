@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/files/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/files/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/files/apple-touch-icon.png">
+<meta name="theme-color" content="#2D7BDF">
+<title>효효간병 · 모바일 간병일지 (전자서명 · A4 저장)</title>
+<meta name="description" content="폰에서 입력하고 손가락으로 서명하면 A4 간병일지가 바로 만들어집니다. JPG 저장 · PDF 인쇄까지 한 번에.">
+<meta property="og:title" content="효효간병 | 모바일 간병일지">
+<meta property="og:description" content="폰으로 쓰고 손가락으로 서명하는 간병일지. A4 1장 JPG·PDF로 바로 저장하세요.">
+<meta property="og:image" content="https://hyohyo.co.kr/files/og-image.png">
+<style>
+  @font-face{
+    font-family:"Pretendard";
+    src:url("/files/fonts/Pretendard-Regular.woff2") format("woff2");
+    font-weight:400;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:"Pretendard";
+    src:url("/files/fonts/Pretendard-SemiBold.woff2") format("woff2");
+    font-weight:600;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:"Pretendard";
+    src:url("/files/fonts/Pretendard-ExtraBold.woff2") format("woff2");
+    font-weight:800;font-style:normal;font-display:swap;
+  }
+
+  :root{
+    --blue:#2D7BDF; --blue-deep:#1A5CB8; --blue-pale:#F2F7FD;
+    --ink:#0A0A0B; --sub:#525A66; --line:#E4E7EC;
+    --yellow:#FCE287; --green:#1E9E6A; --red:#D9463A;
+    --pad:clamp(16px,4.2vw,28px);
+    --shadow:0 10px 30px rgba(16,42,77,.07);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#F6F8FB;color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;line-height:1.55;letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;word-break:keep-all;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  h1,h2,h3,p{margin:0}
+  [hidden]{display:none !important}
+  .wrap{max-width:760px;margin:0 auto;padding:0 var(--pad) 60px}
+
+  /* ---------- header ---------- */
+  .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:saturate(180%) blur(8px)}
+  .top-in{max-width:760px;margin:0 auto;padding:0 var(--pad);height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand b{font-size:20px;font-weight:800;letter-spacing:-0.04em;white-space:nowrap}
+  .brand .dot{width:9px;height:9px;background:var(--blue);flex:none}
+  .brand .dot::after{content:"";display:block;width:4px;height:4px;background:var(--yellow);margin:2px 0 0 7px}
+  .badge{font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);padding:4px 8px;white-space:nowrap}
+  .top-link{flex:none;font-size:13px;font-weight:800;color:var(--blue-deep);background:#fff;border:1px solid #CFE0F5;padding:9px 11px;white-space:nowrap;letter-spacing:-0.02em}
+  .top-link:active{background:var(--blue-pale)}
+  @media(max-width:430px){.badge{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:26px 0 6px}
+  .hero .eyebrow{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
+  .hero .eyebrow i{display:block;height:3px;width:26px;background:var(--blue)}
+  .hero .eyebrow i:nth-child(2){width:10px;background:var(--yellow)}
+  .hero h1{font-size:clamp(25px,6.4vw,34px);font-weight:800;letter-spacing:-0.045em;line-height:1.16;margin:12px 0 10px}
+  .hero p{font-size:15px;color:var(--sub);max-width:560px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;background:#fff;border:1px solid var(--line);padding:6px 10px;color:var(--sub)}
+  .chip::before{content:"";width:5px;height:5px;background:var(--blue);flex:none}
+
+  /* ---------- cards / form ---------- */
+  .card{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:22px clamp(16px,4vw,26px);margin-top:14px}
+  .sec-head{display:flex;align-items:center;gap:10px}
+  .sec-no{width:27px;height:27px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:800;flex:none}
+  .sec-head h2{font-size:18.5px;font-weight:800;letter-spacing:-0.03em}
+  .sec-desc{font-size:13.5px;color:var(--sub);margin:4px 0 18px;padding-left:37px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}}
+  .field label.fl{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+  .field label.fl .req{color:var(--blue);margin-left:2px}
+  .field label.fl .opt{font-size:11.5px;font-weight:600;color:#98A1AE;margin-left:5px}
+  .field input[type=text],.field input[type=tel],.field input[type=date],.field select{
+    width:100%;height:54px;border:1px solid #D7DCE3;background:#fff;color:var(--ink);
+    padding:0 14px;font-family:inherit;font-size:16px;font-weight:500;border-radius:0;appearance:none;min-width:0;
+  }
+  .field input[type=date]{padding:0 10px}
+  .field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,123,223,.12)}
+  .field input::placeholder{color:#AEB6C1;font-weight:400}
+  .field .hint{font-size:12.5px;color:#8A93A0;margin-top:6px}
+  .field.err input[type=text],.field.err input[type=tel],.field.err input[type=date]{border-color:#E0574A;background:#FFF8F7}
+  .field .errmsg{display:none;font-size:12.5px;font-weight:700;color:var(--red);margin-top:6px}
+  .field.err .errmsg{display:block}
+
+  /* 성별 선택 */
+  .choice-row{display:flex;flex-wrap:wrap;gap:8px}
+  .choice{position:relative}
+  .choice input{position:absolute;opacity:0;width:1px;height:1px}
+  .choice span{display:inline-flex;align-items:center;justify-content:center;min-width:84px;height:54px;padding:0 20px;border:1px solid #D7DCE3;background:#fff;font-size:15px;font-weight:700;color:var(--sub)}
+  .choice input:checked+span{border-color:var(--blue);background:var(--blue-pale);color:var(--blue-deep);font-weight:800;box-shadow:inset 0 0 0 1px var(--blue)}
+  .choice input:focus-visible+span{box-shadow:0 0 0 3px rgba(45,123,223,.25)}
+
+  /* 기간 · 시각 한 줄 */
+  .range2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+  .range2 .sep{font-size:15px;font-weight:800;color:#8A93A0}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .preset{border:1px solid #CFE0F5;background:var(--blue-pale);color:var(--blue-deep);font-size:12.5px;font-weight:800;padding:7px 10px;letter-spacing:-0.02em}
+  .preset:active{background:#DCEBFC}
+
+  /* 계산 요약 */
+  .calc{margin-top:14px;background:var(--blue-pale);border:1px solid #D5E3F6;padding:12px 14px}
+  .calc-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:13.5px;padding:3px 0}
+  .calc-row .k{flex:none;font-weight:700;color:var(--sub)}
+  .calc-row .v{font-weight:800;color:var(--blue-deep);text-align:right;letter-spacing:-0.02em}
+  .calc-row .v.muted{color:#8A93A0;font-weight:700}
+  .calc-row .v.bad{color:var(--red)}
+  .tip{margin-top:14px;padding:11px 13px;background:#FFF7DC;border:1px solid #EBC94E;font-size:12.5px;color:#5A4A18;line-height:1.6;font-weight:600}
+
+  /* 수행한 간병 업무 */
+  .tasks{display:flex;flex-wrap:wrap;gap:8px}
+  .task{position:relative;display:inline-flex}
+  .task input{position:absolute;opacity:0;width:1px;height:1px}
+  .task span{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 14px;border:1px solid #D7DCE3;background:#fff;font-size:14.5px;font-weight:700;color:#3B4453}
+  .task span::before{content:"";width:19px;height:19px;border:2px solid #A9B3C1;flex:none;background:#fff}
+  .task input:checked+span{border-color:var(--blue);background:var(--blue-pale);color:var(--blue-deep);font-weight:800;box-shadow:inset 0 0 0 1px var(--blue)}
+  .task input:checked+span::before{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/13px 13px no-repeat}
+  .task input:focus-visible+span{box-shadow:0 0 0 3px rgba(45,123,223,.25)}
+
+  /* 사실 확인 체크 */
+  .consent{display:flex;gap:11px;align-items:flex-start;border:1px solid #D7DCE3;background:#FBFCFE;padding:14px 14px;font-size:14px;font-weight:700;line-height:1.55;color:#2A3340;cursor:pointer}
+  .consent input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+  .consent:has(input:checked){border-color:var(--blue);background:var(--blue-pale);color:#1B3F6E}
+  .consent.err{border-color:#E0574A;background:#FFF8F7}
+
+  /* 전자서명 */
+  .sigfield{margin-top:18px}
+  .sigfield .sigmask{background:#fff;border:1.5px dashed #B9C8DA;padding:0}
+  .sigpad{width:100%;height:auto;display:block;background:#fff;touch-action:none;cursor:crosshair}
+  .signbar{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .signbar .sig-hint{flex:1;font-size:12.5px;color:#7C8592;font-weight:600;line-height:1.45}
+  .signbar .sig-hint.ok{color:var(--green);font-weight:800}
+  .sig-clear{flex:none;height:40px;padding:0 14px;border:1px solid #D7DCE3;background:#fff;font-size:13.5px;font-weight:800;color:#3B4453}
+  .sig-clear:active{background:#F2F5F9}
+  .field.err .sigmask{border-color:#E0574A;background:#FFF8F7}
+
+  /* ---------- make button ---------- */
+  .make-wrap{margin-top:18px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:60px;border:0;background:var(--blue);color:#fff;font-size:18px;font-weight:800;letter-spacing:-0.02em}
+  .btn:hover{background:var(--blue-deep)}
+  .btn:active{background:var(--blue-deep)}
+  .btn.ghost{background:#fff;border:1px solid #D7DCE3;color:var(--ink);font-weight:800}
+  .btn.ghost:hover{background:var(--blue-pale)}
+  .btn .arrow{font-size:19px;line-height:1}
+  .privacy-note{margin-top:10px;font-size:12px;color:#8A93A0;text-align:center;line-height:1.55}
+  .form-msg{display:none;margin-top:12px;padding:11px 13px;border:1px solid #F0B7B0;background:#FFF4F2;color:#B33228;font-size:13.5px;font-weight:700;line-height:1.5}
+  .form-msg.show{display:block}
+
+  /* ---------- result ---------- */
+  .result{border-color:#CFE0F5}
+  .result .sec-no{background:var(--green)}
+  .stale{margin:0 0 12px;padding:10px 12px;background:#FFF7DC;border:1px solid #EBC94E;font-size:12.5px;font-weight:700;color:#5A4A18;line-height:1.5}
+  .preview{background:#EEF2F7;border:1px solid var(--line);padding:clamp(8px,2.4vw,18px);display:flex;justify-content:center}
+  .preview canvas{display:block;width:100%;max-width:560px;height:auto;background:#fff;box-shadow:0 4px 18px rgba(16,42,77,.16)}
+  .preview-meta{margin-top:8px;font-size:12px;color:#8A93A0;text-align:center}
+  .result-actions{display:grid;gap:8px;margin-top:14px}
+  .result-actions .btn{height:56px;font-size:16.5px}
+  .result-actions .btn.jpg{background:#EF6C2B}
+  .result-actions .btn.jpg:hover{background:#DD5C1C}
+  .result-actions .btn.pdf{background:#fff;border:1px solid var(--blue);color:var(--blue-deep)}
+  .result-actions .btn.pdf:hover{background:var(--blue-pale)}
+  @media(min-width:620px){.result-actions{grid-template-columns:1fr 1fr}}
+  .file-note{margin-top:9px;font-size:12.5px;color:var(--sub);text-align:center;font-weight:600;word-break:break-all}
+
+  .page-foot{margin-top:26px;text-align:center;font-size:11.5px;color:#8A93A0;line-height:1.7}
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);background:#0A0A0B;color:#fff;font-size:13.5px;font-weight:700;padding:12px 18px;z-index:80;opacity:0;pointer-events:none;transition:.22s;max-width:88vw;text-align:center;border-radius:4px}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- print (A4 1장) ---------- */
+  #printArea{display:none}
+  @media print{
+    @page{size:A4 portrait;margin:0}
+    html,body{margin:0 !important;padding:0 !important;background:#fff !important;width:210mm;height:297mm;overflow:hidden}
+    body > *:not(#printArea){display:none !important}
+    #printArea{display:block !important;width:210mm;height:297mm;margin:0;padding:0}
+    #printArea img{display:block;width:210mm;height:297mm;object-fit:contain}
+  }
+  @media(max-width:799px){
+    .card{padding:18px 16px}
+    .sec-desc{padding-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" target="_top"><i class="dot"></i><b>효효간병</b><span class="badge">모바일 간병일지</span></a>
+    <a class="top-link" href="/apply/" target="_top">← 간병일지 탭</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow"><i></i><i></i>모바일 간병일지</div>
+    <h1>폰으로 쓰고, 손가락으로 서명</h1>
+    <p>환자·간병인 정보를 입력하고 손가락으로 서명하면 A4 1장 간병일지가 바로 만들어집니다. JPG로 저장하거나 PDF로 인쇄·저장하세요.</p>
+    <div class="meta">
+      <span class="chip">손가락 전자서명</span>
+      <span class="chip">최대 31일 자동 계산</span>
+      <span class="chip">서버 전송 없음</span>
+    </div>
+  </div>
+
+  <form id="logForm" novalidate autocomplete="off">
+
+    <!-- ============ 1. 환자 인적사항 ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">1</span><h2>환자 인적사항</h2></div>
+      <p class="sec-desc">간병일지에 적히는 환자분 정보입니다.</p>
+      <div class="grid two">
+        <div class="field" data-f="pName">
+          <label class="fl" for="pName">환자 성명<span class="req">*</span></label>
+          <input type="text" id="pName" name="pName" placeholder="예: 권효정" maxlength="20">
+          <p class="errmsg">환자 성명을 입력해 주세요.</p>
+        </div>
+        <div class="field" data-f="pGender">
+          <label class="fl">성별<span class="req">*</span></label>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="pGender" value="남"><span>남</span></label>
+            <label class="choice"><input type="radio" name="pGender" value="여"><span>여</span></label>
+          </div>
+          <p class="errmsg">성별을 선택해 주세요.</p>
+        </div>
+        <div class="field" data-f="pBirth">
+          <label class="fl" for="pBirth">생년월일<span class="req">*</span><span class="opt">6자리 숫자</span></label>
+          <input type="text" id="pBirth" name="pBirth" inputmode="numeric" maxlength="6" placeholder="예: 880318">
+          <p class="errmsg">생년월일 6자리를 입력해 주세요. (예: 880318)</p>
+        </div>
+        <div class="field" data-f="pHosp">
+          <label class="fl" for="pHosp">병원명 · 병실<span class="req">*</span></label>
+          <input type="text" id="pHosp" name="pHosp" placeholder="예: 창원삼성병원 502호" maxlength="30">
+          <p class="errmsg">병원명과 병실을 입력해 주세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. 간병인 인적사항 ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">2</span><h2>작성자(간병인) 인적사항</h2></div>
+      <p class="sec-desc">간병일지를 작성하는 간병인분 정보입니다.</p>
+      <div class="grid two">
+        <div class="field" data-f="cName">
+          <label class="fl" for="cName">간병인 성명<span class="req">*</span></label>
+          <input type="text" id="cName" name="cName" placeholder="예: 이훈열" maxlength="20">
+          <p class="errmsg">간병인 성명을 입력해 주세요.</p>
+        </div>
+        <div class="field" data-f="cGender">
+          <label class="fl">성별<span class="req">*</span></label>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="cGender" value="남"><span>남</span></label>
+            <label class="choice"><input type="radio" name="cGender" value="여"><span>여</span></label>
+          </div>
+          <p class="errmsg">성별을 선택해 주세요.</p>
+        </div>
+        <div class="field" data-f="cBirth">
+          <label class="fl" for="cBirth">생년월일<span class="req">*</span><span class="opt">6자리 숫자</span></label>
+          <input type="text" id="cBirth" name="cBirth" inputmode="numeric" maxlength="6" placeholder="예: 800316">
+          <p class="errmsg">생년월일 6자리를 입력해 주세요. (예: 800316)</p>
+        </div>
+        <div class="field" data-f="cPhone">
+          <label class="fl" for="cPhone">연락처<span class="req">*</span></label>
+          <input type="tel" id="cPhone" name="cPhone" inputmode="numeric" maxlength="13" placeholder="예: 010-1234-5678">
+          <p class="errmsg">연락처를 입력해 주세요. (예: 010-1234-5678)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. 간병 일시 · 업무 ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">3</span><h2>간병 일시 · 업무</h2></div>
+      <p class="sec-desc">실제로 간병한 기간과 시간, 수행한 업무를 적어 주세요.</p>
+
+      <div class="field" data-f="dStart" style="margin-bottom:14px">
+        <label class="fl">간병 기간<span class="req">*</span><span class="opt">시작일 ~ 종료일 (최대 31일)</span></label>
+        <div class="range2">
+          <input type="date" id="dStart" name="dStart" aria-label="간병 시작일">
+          <span class="sep">~</span>
+          <input type="date" id="dEnd" name="dEnd" aria-label="간병 종료일">
+        </div>
+        <p class="errmsg" id="dStartErr" style="margin-top:6px">간병 시작일과 종료일을 선택해 주세요.</p>
+      </div>
+
+      <div class="field" data-f="tStart" style="margin-bottom:0">
+        <label class="fl">간병 시각<span class="req">*</span><span class="opt">시작 시각 ~ 종료 시각</span></label>
+        <div class="range2">
+          <input type="text" id="tStart" name="tStart" inputmode="numeric" maxlength="5" placeholder="08:00" aria-label="시작 시각">
+          <span class="sep">~</span>
+          <input type="text" id="tEnd" name="tEnd" inputmode="numeric" maxlength="5" placeholder="19:00" aria-label="종료 시각">
+        </div>
+        <p class="errmsg" id="tStartErr">시작 시각과 종료 시각을 적어 주세요. (예: 08:00 ~ 19:00)</p>
+        <div class="presets" aria-label="자주 쓰는 시간대">
+          <button type="button" class="preset" data-ts="08:00" data-te="19:00">08:00 ~ 19:00</button>
+          <button type="button" class="preset" data-ts="09:00" data-te="18:00">09:00 ~ 18:00</button>
+          <button type="button" class="preset" data-ts="07:00" data-te="17:00">07:00 ~ 17:00</button>
+          <button type="button" class="preset" data-ts="00:00" data-te="24:00">00:00 ~ 24:00 (24시간 상주)</button>
+        </div>
+        <p class="hint">숫자만 넣어도 됩니다. 24시간 상주는 종료 시각을 <b>24:00</b>으로 적어 주세요. (00:00~24:00)</p>
+      </div>
+
+      <div class="field" data-f="tBreak" style="margin-top:14px;margin-bottom:0">
+        <label class="fl" for="tBreak">하루 중 자리 비운 시간<span class="opt">선택 · 기본 없음</span></label>
+        <input type="text" id="tBreak" name="tBreak" maxlength="14" placeholder="없음  (예: 40분, 1시간 30분)">
+        <p class="errmsg" id="tBreakErr">비운 시간은 '없음' 또는 '40분'·'1시간 30분'처럼 적어 주세요.</p>
+      </div>
+
+      <div class="calc" aria-live="polite">
+        <div class="calc-row"><span class="k">간병 기간</span><span class="v muted" id="sumDays">시작일과 종료일을 선택해 주세요</span></div>
+        <div class="calc-row"><span class="k">하루 합계</span><span class="v muted" id="sumHours">시작·종료 시각을 적어 주세요</span></div>
+      </div>
+
+      <div class="tip">※ 집에서 출퇴근하시는 경우 자는 시간은 빼고, 실제 병실에 계신 시간만 적어 주세요.</div>
+
+      <div class="field" data-f="tasks" style="margin-top:16px;margin-bottom:0">
+        <label class="fl">수행한 간병 업무<span class="opt">복수 체크</span></label>
+        <div class="tasks">
+          <label class="task"><input type="checkbox" name="task" value="식사보조"><span>식사보조</span></label>
+          <label class="task"><input type="checkbox" name="task" value="활동보조"><span>활동보조</span></label>
+          <label class="task"><input type="checkbox" name="task" value="배변보조"><span>배변보조</span></label>
+          <label class="task"><input type="checkbox" name="task" value="위생보조"><span>위생보조</span></label>
+          <label class="task"><input type="checkbox" name="task" value="기타"><span>기타</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. 사실 확인 및 서명 ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">4</span><h2>사실 확인 및 손가락 전자서명</h2></div>
+      <p class="sec-desc">아래 내용을 확인하고 직접 서명해 주세요.</p>
+
+      <div class="field" data-f="consent" style="margin-bottom:0">
+        <label class="consent" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>본 간병일지는 작성자 본인 작성 및 확인에 따른 것이며, 사실과 다를 경우 그 책임은 작성자에게 있습니다.</span>
+        </label>
+        <p class="errmsg" id="consentErr">사실 확인 문구에 체크해 주세요.</p>
+      </div>
+
+      <div class="field sigfield" data-f="sig">
+        <label class="fl">작성자(간병인) 전자서명<span class="req">*</span></label>
+        <div class="sigmask">
+          <canvas id="sigPad" class="sigpad" width="640" height="240" aria-label="작성자 전자서명 입력란"></canvas>
+        </div>
+        <div class="signbar">
+          <span class="sig-hint" id="sigHint">손가락(또는 마우스)으로 아래 칸에 서명해 주세요.</span>
+          <button type="button" class="sig-clear" id="sigClear">지우기</button>
+        </div>
+        <p class="errmsg" id="sigErr">작성자(간병인) 전자서명을 해 주세요.</p>
+      </div>
+    </section>
+
+    <div class="make-wrap">
+      <button type="submit" class="btn" id="makeBtn"><span>간병일지 만들기</span><span class="arrow">→</span></button>
+      <p class="privacy-note">입력하신 내용은 이 기기(브라우저) 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+      <p class="form-msg" id="formMsg" role="alert"></p>
+    </div>
+  </form>
+
+  <!-- ============ 결과 미리보기 ============ -->
+  <section class="card result" id="resultCard" hidden>
+    <div class="sec-head"><span class="sec-no">✓</span><h2>A4 간병일지가 만들어졌습니다</h2></div>
+    <p class="sec-desc">아래 미리보기를 확인한 뒤 JPG로 저장하거나 PDF로 인쇄·저장하세요.</p>
+    <p class="stale" id="staleMsg" hidden>입력 내용이 바뀌었습니다. 다시 <b>간병일지 만들기</b>를 눌러 최신 내용으로 만들어 주세요.</p>
+    <div class="preview">
+      <canvas id="a4canvas" width="1654" height="2339" aria-label="A4 간병일지 미리보기"></canvas>
+    </div>
+    <p class="preview-meta">A4 1장 · 1654 × 2339 px · 위 미리보기 그대로 저장됩니다</p>
+    <div class="result-actions">
+      <button type="button" class="btn jpg" id="btnJpg">JPG 이미지 저장</button>
+      <button type="button" class="btn pdf" id="btnPdf">PDF로 인쇄 · 저장</button>
+    </div>
+    <p class="file-note" id="fileNote"></p>
+  </section>
+
+  <p class="page-foot">효효간병 · 대표 권효정 · 유료직업소개사업 등록번호 제 2026-5670566-14-5-00013호</p>
+</main>
+
+<!-- 인쇄 전용 (A4 1장) -->
+<div id="printArea" aria-hidden="true"><img id="printImg" alt="효효간병 간병일지"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- A4 캔버스 상수 ---------- */
+  var W = 1654, H = 2339, M = 104, TW = W - 2*M;   /* A4 200dpi 비율 */
+  var INK = '#111827', LINE = '#2F3744', FILL = '#EEF3FA', BLUEINK = '#1A5CB8';
+  var FF = 'Pretendard, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif';
+  var TASKS = [['meal','식사보조'],['activity','활동보조'],['toilet','배변보조'],['hygiene','위생보조'],['etc','기타']];
+
+  var form = $('logForm');
+  var a4 = $('a4canvas'), ctx = a4.getContext('2d');
+  var sigCanvas = $('sigPad'), sigCtx = sigCanvas.getContext('2d');
+  var resultCard = $('resultCard'), staleMsg = $('staleMsg'), printImg = $('printImg');
+  var toastEl = $('toast');
+  var generated = false, lastJpeg = '', lastFilename = '', lastState = null;
+
+  /* ---------- 직인 이미지 ---------- */
+  var sealImg = new Image(), sealReady = false;
+  sealImg.onload = function(){ sealReady = true; };
+  sealImg.src = 'seal.png';
+
+  /* ---------- 공통 유틸 ---------- */
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function digits(s){ return String(s || '').replace(/\D/g, ''); }
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 전자서명 캔버스 ---------- */
+  var sigDrawing = false, sigLast = null, sigHasInk = false;
+
+  function sigPos(e){
+    var r = sigCanvas.getBoundingClientRect();
+    return { x:(e.clientX - r.left) * (sigCanvas.width / r.width),
+             y:(e.clientY - r.top)  * (sigCanvas.height / r.height) };
+  }
+  function sigStart(e){
+    e.preventDefault();
+    sigDrawing = true;
+    sigLast = sigPos(e);
+    try{ sigCanvas.setPointerCapture(e.pointerId); }catch(err){}
+    sigCtx.strokeStyle = '#16202c';
+    sigCtx.fillStyle = '#16202c';
+    sigCtx.lineWidth = 4.2;
+    sigCtx.lineCap = 'round';
+    sigCtx.lineJoin = 'round';
+    sigCtx.beginPath();
+    sigCtx.arc(sigLast.x, sigLast.y, 2.0, 0, Math.PI * 2);
+    sigCtx.fill();
+    sigHasInk = true;
+  }
+  function sigMove(e){
+    if(!sigDrawing) return;
+    e.preventDefault();
+    var p = sigPos(e);
+    sigCtx.beginPath();
+    sigCtx.moveTo(sigLast.x, sigLast.y);
+    sigCtx.lineTo(p.x, p.y);
+    sigCtx.stroke();
+    sigLast = p;
+    sigHasInk = true;
+  }
+  function sigEnd(){
+    if(!sigDrawing) return;
+    sigDrawing = false;
+    if(sigHasInk){
+      var h = $('sigHint');
+      h.textContent = '서명했습니다 ✓ (다시 그리면 덮어씁니다)';
+      h.className = 'sig-hint ok';
+      clearErr('sig');
+      markStale();
+    }
+  }
+  function clearSig(){
+    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    sigHasInk = false;
+    var h = $('sigHint');
+    h.textContent = '손가락(또는 마우스)으로 아래 칸에 서명해 주세요.';
+    h.className = 'sig-hint';
+  }
+  sigCanvas.addEventListener('pointerdown', sigStart);
+  sigCanvas.addEventListener('pointermove', sigMove);
+  sigCanvas.addEventListener('pointerup', sigEnd);
+  sigCanvas.addEventListener('pointercancel', sigEnd);
+  sigCanvas.addEventListener('pointerleave', function(e){ if(sigDrawing && e.buttons === 0) sigEnd(); });
+  $('sigClear').addEventListener('click', function(){ clearSig(); markStale(); });
+
+  /* ---------- 시각 · 비운 시간 ---------- */
+  function normTime(raw, allow24){
+    var d = digits(raw);
+    if(!d) return '';
+    var h, m;
+    if(d.length <= 2){ h = parseInt(d, 10); m = 0; }
+    else if(d.length === 3){
+      var h2 = parseInt(d.slice(0,2), 10), m1 = parseInt(d.slice(2), 10);
+      if(h2 <= 23 && m1 === 0){ h = h2; m = 0; }       /* 800 → 08:00, 190 → 19:00 */
+      else { h = parseInt(d.charAt(0), 10); m = parseInt(d.slice(1), 10); }  /* 830 → 08:30 */
+    } else {
+      h = parseInt(d.slice(0,2), 10);
+      m = parseInt(d.slice(2,4), 10);
+    }
+    if(h === 24 && m === 0) return allow24 ? '24:00' : null;
+    if(isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
+    return pad2(h) + ':' + pad2(m);
+  }
+  function toMin(t){ var p = t.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
+  function fmtMin(m){
+    var h = Math.floor(m / 60), r = m % 60;
+    if(h === 0) return r + '분';
+    if(r === 0) return h + '시간';
+    return h + '시간 ' + r + '분';
+  }
+  function parseBreak(s){
+    var t = String(s || '').replace(/\s+/g, '');
+    var hm = t.match(/^(\d{1,2}):(\d{1,2})$/);
+    if(hm) return parseInt(hm[1], 10) * 60 + parseInt(hm[2], 10);
+    var ok = false, h = 0, m = 0;
+    var mh = t.match(/(\d+)시간/);
+    if(mh){ h = parseInt(mh[1], 10); ok = true; }
+    var mm = t.match(/(\d+)분/);
+    if(mm){ m = parseInt(mm[1], 10); ok = true; }
+    if(!ok){
+      var mn = t.match(/^(\d+)$/);
+      if(mn){ m = parseInt(mn[1], 10); ok = true; }
+    }
+    if(!ok) return null;
+    return h * 60 + m;
+  }
+  function timeInfo(){
+    var s = normTime($('tStart').value, false);
+    var e = normTime($('tEnd').value, true);
+    var res = { ok:false };
+    if(!s){ res.field = 'tStart'; res.msg = '시작 시각을 적어 주세요. (예: 08:00)'; return res; }
+    if(!e){ res.field = 'tStart'; res.msg = '종료 시각을 적어 주세요. (예: 19:00)'; return res; }
+    var sm = toMin(s), em = toMin(e);
+    if(em <= sm){ res.field = 'tStart'; res.msg = '종료 시각은 시작 시각보다 늦어야 합니다. 24시간 상주는 00:00~24:00으로 적어 주세요.'; return res; }
+    var dur = em - sm;
+    var braw = $('tBreak').value.trim();
+    var bmin = 0, bLabel = '없음';
+    if(braw && braw !== '없음' && braw !== '0'){
+      bmin = parseBreak(braw);
+      if(bmin === null){ res.field = 'tBreak'; res.msg = '비운 시간은 "없음" 또는 "40분"·"1시간 30분"처럼 적어 주세요.'; return res; }
+      bLabel = braw.replace(/\s+/g, ' ');
+    }
+    if(bmin >= dur){ res.field = 'tBreak'; res.msg = '비운 시간은 하루 간병 시간(' + fmtMin(dur) + ')보다 짧아야 합니다.'; return res; }
+    res.ok = true;
+    res.start = s; res.end = e;
+    res.durMin = dur; res.breakMin = bmin; res.breakLabel = bLabel;
+    res.netMin = dur - bmin;
+    res.dailyText = fmtMin(res.netMin);
+    res.timeRange = s + '~' + e;
+    return res;
+  }
+
+  /* ---------- 날짜 ---------- */
+  function parseISO(s){ var p = s.split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function dateList(){
+    var sv = $('dStart').value, ev = $('dEnd').value;
+    if(!sv) return { ok:false, field:'dStart', msg:'간병 시작일을 선택해 주세요.' };
+    if(!ev) return { ok:false, field:'dStart', msg:'간병 종료일을 선택해 주세요.' };
+    var sd = parseISO(sv), ed = parseISO(ev);
+    if(ed < sd) return { ok:false, field:'dStart', msg:'종료일은 시작일과 같거나 그 뒤여야 합니다.' };
+    var n = Math.round((ed - sd) / 86400000) + 1;
+    if(n > 31) return { ok:false, field:'dStart', msg:'간병 기간은 최대 31일까지 작성할 수 있습니다.' };
+    var list = [];
+    for(var i = 0; i < n; i++){
+      var d = new Date(sd.getFullYear(), sd.getMonth(), sd.getDate() + i);
+      list.push({ date:d, label: pad2(d.getFullYear() % 100) + '/' + pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) });
+    }
+    return { ok:true, list:list, days:n, start:sd, end:ed };
+  }
+  function dotDate(d){ return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+
+  function syncEndRange(){
+    var sv = $('dStart').value, ev = $('dEnd').value;
+    var de = $('dEnd');
+    if(sv){
+      de.min = sv;
+      var sd = parseISO(sv);
+      var mx = new Date(sd.getFullYear(), sd.getMonth(), sd.getDate() + 30);
+      de.max = mx.getFullYear() + '-' + pad2(mx.getMonth() + 1) + '-' + pad2(mx.getDate());
+      if(!ev || ev < sv) de.value = sv;
+    } else {
+      de.removeAttribute('min'); de.removeAttribute('max');
+    }
+  }
+
+  /* ---------- 계산 요약 표시 ---------- */
+  function updateSummary(){
+    var dl = dateList();
+    var sdEl = $('sumDays');
+    if(dl.ok){
+      sdEl.textContent = '총 ' + dl.days + '일 (' + dotDate(dl.start) + ' ~ ' + dotDate(dl.end) + ')';
+      sdEl.className = 'v';
+    } else if($('dStart').value && $('dEnd').value){
+      sdEl.textContent = dl.msg;
+      sdEl.className = 'v bad';
+    } else {
+      sdEl.textContent = '시작일과 종료일을 선택해 주세요';
+      sdEl.className = 'v muted';
+    }
+
+    var ti = timeInfo();
+    var shEl = $('sumHours');
+    if(ti.ok){
+      var extra = ti.breakMin > 0 ? ' · 비운 시간 ' + ti.breakLabel : '';
+      shEl.textContent = '하루 합계 ' + ti.dailyText + ' (' + ti.timeRange + extra + ')';
+      shEl.className = 'v';
+    } else if(($('tStart').value && $('tEnd').value) || $('tBreak').value){
+      shEl.textContent = ti.msg;
+      shEl.className = 'v bad';
+    } else {
+      shEl.textContent = '시작·종료 시각을 적어 주세요';
+      shEl.className = 'v muted';
+    }
+  }
+
+  /* ---------- 오류 표시 ---------- */
+  function fieldDiv(key){ return form.querySelector('.field[data-f="' + key + '"]'); }
+  function setErr(key, msg){
+    var el = fieldDiv(key); if(!el) return;
+    var p = el.querySelector('.errmsg');
+    if(p){ p.textContent = msg; p.style.display = 'block'; }
+    el.classList.add('err');
+    if(key === 'consent'){ var c = $('consent'); if(c) c.parentElement.classList.add('err'); }
+  }
+  function clearErr(key){
+    var el = fieldDiv(key); if(!el) return;
+    var p = el.querySelector('.errmsg');
+    if(p){ p.style.display = ''; }
+    el.classList.remove('err');
+    if(key === 'consent'){ var c = $('consent'); if(c) c.parentElement.classList.remove('err'); }
+  }
+  function clearAllErr(){
+    ['pName','pGender','pBirth','pHosp','cName','cGender','cBirth','cPhone','dStart','tStart','tBreak','consent','sig'].forEach(clearErr);
+    var m = $('formMsg'); m.classList.remove('show'); m.textContent = '';
+  }
+
+  /* ---------- 입력 포맷 도우미 ---------- */
+  function fmtPhone(d){
+    if(d.length < 4) return d;
+    if(d.indexOf('02') === 0){
+      if(d.length <= 6) return d.slice(0,2) + '-' + d.slice(2);
+      if(d.length <= 10) return d.slice(0,2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+      return d.slice(0,2) + '-' + d.slice(2,6) + '-' + d.slice(6,10);
+    }
+    if(d.length <= 7) return d.slice(0,3) + '-' + d.slice(3);
+    if(d.length <= 10) return d.slice(0,3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+    return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7,11);
+  }
+  function birthOk(v){
+    if(!/^\d{6}$/.test(v)) return false;
+    var m = parseInt(v.slice(2,4), 10), d = parseInt(v.slice(4,6), 10);
+    return m >= 1 && m <= 12 && d >= 1 && d <= 31;
+  }
+
+  /* ---------- 검증 · 값 수집 ---------- */
+  function validate(){
+    clearAllErr();
+    var bad = [];
+    function fail(key, msg){ setErr(key, msg); bad.push(key); }
+
+    var pName = $('pName').value.trim();
+    if(!pName) fail('pName', '환자 성명을 입력해 주세요.');
+
+    var pG = form.querySelector('input[name="pGender"]:checked');
+    if(!pG) fail('pGender', '환자 성별을 선택해 주세요.');
+
+    var pB = digits($('pBirth').value);
+    if(!birthOk(pB)) fail('pBirth', '생년월일 6자리를 정확히 입력해 주세요. (예: 880318)');
+
+    var pHosp = $('pHosp').value.trim();
+    if(!pHosp) fail('pHosp', '병원명과 병실을 입력해 주세요.');
+
+    var cName = $('cName').value.trim();
+    if(!cName) fail('cName', '간병인 성명을 입력해 주세요.');
+
+    var cG = form.querySelector('input[name="cGender"]:checked');
+    if(!cG) fail('cGender', '간병인 성별을 선택해 주세요.');
+
+    var cB = digits($('cBirth').value);
+    if(!birthOk(cB)) fail('cBirth', '생년월일 6자리를 정확히 입력해 주세요. (예: 800316)');
+
+    var cPhoneD = digits($('cPhone').value);
+    if(cPhoneD.length < 9 || cPhoneD.length > 11) fail('cPhone', '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)');
+
+    var dl = dateList();
+    if(!dl.ok) fail('dStart', dl.msg);
+    if($('dEnd').value && dl.ok && dl.days > 31) fail('dStart', '간병 기간은 최대 31일까지 작성할 수 있습니다.');
+
+    var ti = timeInfo();
+    if(!ti.ok) fail(ti.field, ti.msg);
+
+    var consent = $('consent').checked;
+    if(!consent) fail('consent', '사실 확인 문구에 체크해 주세요.');
+
+    if(!sigHasInk || !sigBounds()) fail('sig', '작성자(간병인) 전자서명을 해 주세요.');
+
+    if(bad.length){
+      var first = fieldDiv(bad[0]);
+      if(first){
+        try{ first.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){ first.scrollIntoView(); }
+      }
+      var fm = $('formMsg');
+      fm.textContent = '입력하지 않았거나 다시 확인할 항목이 ' + bad.length + '개 있습니다. 빨간 표시를 확인해 주세요.';
+      fm.classList.add('show');
+      return null;
+    }
+
+    var tasks = { meal:false, activity:false, toilet:false, hygiene:false, etc:false };
+    var map = { '식사보조':'meal', '활동보조':'activity', '배변보조':'toilet', '위생보조':'hygiene', '기타':'etc' };
+    form.querySelectorAll('input[name="task"]:checked').forEach(function(cb){ tasks[map[cb.value]] = true; });
+
+    var now = new Date();
+    return {
+      pName: pName, pGender: pG.value, pBirth: pB, pHosp: pHosp,
+      cName: cName, cGender: cG.value, cBirth: cB, cPhone: fmtPhone(cPhoneD),
+      dates: dl.list, days: dl.days,
+      timeRange: ti.timeRange, breakLabel: ti.breakLabel, dailyText: ti.dailyText,
+      tasks: tasks,
+      todayStr: now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일'
+    };
+  }
+
+  /* ---------- A4 캔버스 그리기 ---------- */
+  function txt(c, text, x, y, o){
+    o = o || {};
+    var size = o.size || 26, weight = o.weight || 400, align = o.align || 'left', color = o.color || INK;
+    c.textAlign = align; c.textBaseline = 'alphabetic'; c.fillStyle = color;
+    c.font = weight + ' ' + size + 'px ' + FF;
+    if(o.maxWidth){
+      var w = c.measureText(text).width;
+      while(w > o.maxWidth && size > 14){
+        size -= 1;
+        c.font = weight + ' ' + size + 'px ' + FF;
+        w = c.measureText(text).width;
+      }
+    }
+    c.fillText(text, x, y);
+    return c.measureText(text).width;
+  }
+  function vCenter(yTop, h, size){ return yTop + h/2 + size * 0.36; }
+  function sectionLabel(c, text, y){
+    txt(c, text, M, y, { weight:800, size:30 });
+  }
+  function drawInfoTable(c, top, widths, rows){
+    var rowH = 70, totalW = widths.reduce(function(a,b){ return a + b; }, 0);
+    rows.forEach(function(r, ri){
+      var x = M, y = top + ri * rowH;
+      for(var ci = 0; ci < 4; ci++){
+        var w = widths[ci];
+        if(ci % 2 === 0){
+          c.fillStyle = FILL; c.fillRect(x, y, w, rowH);
+          txt(c, r[ci], x + 22, vCenter(y, rowH, 25), { weight:600, size:25, maxWidth:w - 34 });
+        } else {
+          txt(c, r[ci], x + 22, vCenter(y, rowH, 27), { weight:600, size:27, maxWidth:w - 40 });
+        }
+        x += w;
+      }
+    });
+    var Ht = rows.length * rowH;
+    c.strokeStyle = LINE; c.lineWidth = 2.2;
+    for(var ri = 0; ri <= rows.length; ri++){
+      c.beginPath(); c.moveTo(M, top + ri * rowH); c.lineTo(M + totalW, top + ri * rowH); c.stroke();
+    }
+    var xl = M;
+    for(var ci = 0; ci <= widths.length; ci++){
+      c.beginPath(); c.moveTo(xl, top); c.lineTo(xl, top + Ht); c.stroke();
+      if(ci < widths.length) xl += widths[ci];
+    }
+    return top + Ht;
+  }
+  function drawTaskBoxes(c, x, y, w, h, tasks){
+    var fs = 23, box = 21, gap = 6, sepPad = 8;
+    c.font = '400 ' + fs + 'px ' + FF;
+    var total = 0, i;
+    for(i = 0; i < TASKS.length; i++){
+      total += box + gap + c.measureText(TASKS[i][1]).width;
+      if(i < TASKS.length - 1) total += sepPad * 2 + c.measureText('/').width;
+    }
+    var cx = x + Math.max(6, (w - total) / 2);
+    var midY = y + h / 2;
+    c.textBaseline = 'middle'; c.textAlign = 'left';
+    for(i = 0; i < TASKS.length; i++){
+      var key = TASKS[i][0], label = TASKS[i][1];
+      var bx = cx, by = midY - box / 2;
+      var on = !!tasks[key];
+      c.lineWidth = 2.2;
+      c.strokeStyle = on ? BLUEINK : '#1F2937';
+      c.strokeRect(bx, by, box, box);
+      if(on){
+        c.strokeStyle = BLUEINK; c.lineWidth = 3.6; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(bx + 4.5, by + 11.5); c.lineTo(bx + 9, by + 16.2); c.lineTo(bx + 17, by + 5.5);
+        c.stroke();
+      }
+      c.fillStyle = INK; c.font = '400 ' + fs + 'px ' + FF;
+      c.fillText(label, bx + box + gap, midY + 1);
+      cx += box + gap + c.measureText(label).width;
+      if(i < TASKS.length - 1){
+        c.fillStyle = '#6B7280';
+        c.fillText('/', cx + sepPad, midY + 1);
+        cx += sepPad * 2 + c.measureText('/').width;
+      }
+    }
+  }
+  function drawLogTable(c, top, st){
+    var cols = [150, 230, 160, 150, 756];
+    var totalW = cols.reduce(function(a,b){ return a + b; }, 0);
+    var headH = 64, rowH = 39, NROWS = 31;
+    c.fillStyle = FILL; c.fillRect(M, top, totalW, headH);
+    var heads = ['간병일자', '시작~종료 시간', '비운 시간', '하루 합계', '간병 업무'];
+    var x = M, i;
+    for(i = 0; i < heads.length; i++){
+      txt(c, heads[i], x + cols[i] / 2, vCenter(top, headH, 25), { weight:800, size:25, align:'center', maxWidth:cols[i] - 12 });
+      x += cols[i];
+    }
+    for(var r = 0; r < NROWS; r++){
+      var y = top + headH + r * rowH;
+      if(st.dates[r]){
+        var d = st.dates[r];
+        x = M;
+        txt(c, d.label, x + cols[0] / 2, vCenter(y, rowH, 24), { weight:600, size:24, align:'center' }); x += cols[0];
+        txt(c, st.timeRange, x + cols[1] / 2, vCenter(y, rowH, 23), { weight:400, size:23, align:'center', maxWidth:cols[1] - 8 }); x += cols[1];
+        txt(c, st.breakLabel, x + cols[2] / 2, vCenter(y, rowH, 23), { weight:400, size:23, align:'center', maxWidth:cols[2] - 8 }); x += cols[2];
+        txt(c, st.dailyText, x + cols[3] / 2, vCenter(y, rowH, 23), { weight:600, size:23, align:'center', maxWidth:cols[3] - 8 }); x += cols[3];
+        drawTaskBoxes(c, x, y, cols[4], rowH, st.tasks);
+      }
+    }
+    var bottom = top + headH + NROWS * rowH;
+    c.strokeStyle = LINE; c.lineWidth = 2.2;
+    c.beginPath(); c.moveTo(M, top); c.lineTo(M + totalW, top); c.stroke();
+    c.beginPath(); c.moveTo(M, top + headH); c.lineTo(M + totalW, top + headH); c.stroke();
+    for(var rr = 0; rr <= NROWS; rr++){
+      var ly = top + headH + rr * rowH;
+      c.beginPath(); c.moveTo(M, ly); c.lineTo(M + totalW, ly); c.stroke();
+    }
+    x = M;
+    for(i = 0; i <= cols.length; i++){
+      c.beginPath(); c.moveTo(x, top); c.lineTo(x, bottom); c.stroke();
+      if(i < cols.length) x += cols[i];
+    }
+    return bottom;
+  }
+  function sigBounds(){
+    var w = sigCanvas.width, h = sigCanvas.height;
+    var data;
+    try{ data = sigCtx.getImageData(0, 0, w, h).data; }catch(e){ return null; }
+    var minX = w, minY = h, maxX = -1, maxY = -1;
+    for(var y = 0; y < h; y++){
+      var row = y * w * 4;
+      for(var x = 0; x < w; x++){
+        if(data[row + x * 4 + 3] > 16){
+          if(x < minX) minX = x;
+          if(x > maxX) maxX = x;
+          if(y < minY) minY = y;
+          if(y > maxY) maxY = y;
+        }
+      }
+    }
+    if(maxX < 0) return null;
+    return { x:minX, y:minY, w:maxX - minX + 1, h:maxY - minY + 1 };
+  }
+  function drawSignature(c, x, bottom, maxW, maxH){
+    var b = sigBounds(); if(!b) return;
+    var sc = Math.min(maxW / b.w, maxH / b.h);
+    var dw = b.w * sc, dh = b.h * sc;
+    c.drawImage(sigCanvas, b.x, b.y, b.w, b.h, x, bottom - dh, dw, dh);
+    /* 서명 밑줄 */
+    c.strokeStyle = '#9CA3AF'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(x, bottom + 8); c.lineTo(x + maxW, bottom + 8); c.stroke();
+  }
+  function drawSealFallback(c, x, y, s){
+    c.strokeStyle = '#D43A3A'; c.lineWidth = 4;
+    c.strokeRect(x + 3, y + 3, s - 6, s - 6);
+    c.strokeRect(x + 9, y + 9, s - 18, s - 18);
+    txt(c, '효효', x + s/2, y + s*0.44, { weight:800, size:26, align:'center', color:'#D43A3A' });
+    txt(c, '간병', x + s/2, y + s*0.80, { weight:800, size:26, align:'center', color:'#D43A3A' });
+  }
+
+  function drawA4(st){
+    var c = ctx;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+
+    /* 제목 */
+    txt(c, '간 병 일 지', W / 2, 158, { weight:800, size:60, align:'center' });
+
+    /* 1. 환자 인적사항 */
+    sectionLabel(c, '1. 환자 인적사항', 246);
+    drawInfoTable(c, 266, [176, 500, 186, 584], [
+      ['성 명', st.pName, '성 별', st.pGender],
+      ['생년월일', st.pBirth, '병원·병실', st.pHosp]
+    ]);
+
+    /* 2. 간병인 인적사항 */
+    sectionLabel(c, '2. 간병인 인적사항', 470);
+    drawInfoTable(c, 490, [176, 500, 186, 584], [
+      ['성 명', st.cName, '성 별', st.cGender],
+      ['생년월일', st.cBirth, '연락처', st.cPhone]
+    ]);
+
+    /* 3. 간병 업무 내역 */
+    sectionLabel(c, '3. 간병 업무 내역', 694);
+    drawLogTable(c, 714, st);
+
+    /* 하단 사실확인 문구 */
+    txt(c, '본 간병일지는 작성자(간병인) 본인 작성 및 확인에 따른 것이며,', W / 2, 2052, { weight:600, size:25, align:'center' });
+    txt(c, '사실과 다를 경우 그 책임은 작성자에게 있습니다.', W / 2, 2086, { weight:600, size:25, align:'center' });
+
+    /* 작성일자 · 작성자 + 서명 */
+    var x0 = 330;
+    txt(c, '작성일자: ' + st.todayStr, x0, 2140, { weight:600, size:27 });
+    var authText = '작성자(간병인) : ' + st.cName;
+    var aw = txt(c, authText, x0, 2200, { weight:600, size:28, maxWidth:460 });
+    var sigX = x0 + aw + 26;
+    drawSignature(c, sigX, 2208, 290, 82);
+
+    /* 효효간병 + 직인 */
+    c.font = '800 38px ' + FF;
+    var brandW = c.measureText('효효간병').width;
+    var sealS = 82, gap = 14;
+    var gx = (W - (brandW + gap + sealS)) / 2;
+    txt(c, '효효간병', gx, 2290, { weight:800, size:38 });
+    var sealX = gx + brandW + gap, sealY = 2238;
+    if(sealReady){
+      try{ c.drawImage(sealImg, sealX, sealY, sealS, sealS); }catch(e){ drawSealFallback(c, sealX, sealY, sealS); }
+    } else {
+      drawSealFallback(c, sealX, sealY, sealS);
+    }
+
+    /* 미리보기 · 인쇄용 이미지 */
+    lastJpeg = a4.toDataURL('image/jpeg', 0.93);
+    printImg.src = lastJpeg;
+  }
+
+  /* ---------- 결과 표시 ---------- */
+  function safeName(s){
+    var t = String(s || '').replace(/[\\\/:*?"<>|]/g, '').replace(/\s+/g, '');
+    return t || '환자';
+  }
+  function markStale(){
+    if(generated) staleMsg.hidden = false;
+  }
+  function showResult(st){
+    lastFilename = '효효간병_간병일지_' + safeName(st.pName) + '.jpg';
+    generated = true;
+    staleMsg.hidden = true;
+    resultCard.hidden = false;
+    $('fileNote').textContent = '저장 파일명: ' + lastFilename;
+    setTimeout(function(){
+      try{ resultCard.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){ resultCard.scrollIntoView(); }
+    }, 60);
+  }
+
+  /* ---------- 생성 실행 ---------- */
+  var making = false;
+  function make(){
+    if(making) return;
+    var st = validate();
+    if(!st) return;
+    making = true;
+    var btn = $('makeBtn');
+    btn.disabled = true;
+    var fonts = [];
+    if(document.fonts && document.fonts.load){
+      fonts.push(document.fonts.load('400 24px Pretendard'));
+      fonts.push(document.fonts.load('600 26px Pretendard'));
+      fonts.push(document.fonts.load('800 30px Pretendard'));
+    }
+    Promise.all(fonts).catch(function(){}).then(function(){
+      return new Promise(function(res){
+        if(sealReady || sealImg.complete){ sealReady = true; res(); }
+        else { sealImg.onload = function(){ sealReady = true; res(); }; sealImg.onerror = function(){ res(); }; setTimeout(res, 1200); }
+      });
+    }).then(function(){
+      try{
+        drawA4(st);
+        lastState = st;
+        showResult(st);
+        toast('A4 간병일지가 만들어졌습니다.');
+      }catch(err){
+        var fm = $('formMsg');
+        fm.textContent = '간병일지를 만드는 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.';
+        fm.classList.add('show');
+      }
+      btn.disabled = false;
+      making = false;
+    });
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); make(); });
+
+  /* ---------- JPG 저장 / PDF 인쇄 ---------- */
+  $('btnJpg').addEventListener('click', function(){
+    if(!generated) return;
+    var filename = lastFilename;
+    function download(url, revoke){
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      if(revoke) setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    }
+    if(a4.toBlob){
+      a4.toBlob(function(blob){
+        if(blob){ download(URL.createObjectURL(blob), true); }
+        else { download(lastJpeg, false); }
+        toast('JPG 이미지를 저장했습니다. (' + filename + ')');
+      }, 'image/jpeg', 0.93);
+    } else {
+      download(lastJpeg, false);
+      toast('JPG 이미지를 저장했습니다. (' + filename + ')');
+    }
+  });
+  $('btnPdf').addEventListener('click', function(){
+    if(!generated) return;
+    if(!printImg.src) printImg.src = lastJpeg;
+    setTimeout(function(){ window.print(); }, 80);
+  });
+
+  /* ---------- 입력 이벤트 ---------- */
+  $('pBirth').addEventListener('input', function(){ this.value = digits(this.value).slice(0, 6); });
+  $('cBirth').addEventListener('input', function(){ this.value = digits(this.value).slice(0, 6); });
+  $('cPhone').addEventListener('input', function(){
+    var d = digits(this.value).slice(0, 11);
+    this.value = fmtPhone(d);
+  });
+  ['tStart', 'tEnd'].forEach(function(id){
+    sliceTimeInput(id);
+  });
+  function sliceTimeInput(id){
+    $(id).addEventListener('input', function(){
+      var d = digits(this.value).slice(0, 4);
+      if(!d){ this.value = ''; }
+      else if(d.length <= 2){ this.value = d; }
+      else { this.value = d.slice(0, 2) + ':' + d.slice(2); }
+      updateSummary();
+    });
+    $(id).addEventListener('blur', function(){
+      var allow24 = (id === 'tEnd');
+      var n = normTime(this.value, allow24);
+      if(n) this.value = n;
+      updateSummary();
+    });
+  }
+  arrayBind(['tStart', 'tEnd', 'tBreak', 'dStart', 'dEnd']);
+  function arrayBind(ids){
+    ids.forEach(function(id){
+      var el = $(id);
+      if(!el) return;
+      var errKey = (id === 'tBreak') ? 'tBreak' : ((id === 'dStart' || id === 'dEnd') ? 'dStart' : 'tStart');
+      el.addEventListener('input', function(){ clearErr(errKey); updateSummary(); markStale(); });
+      el.addEventListener('change', function(){
+        if(id === 'dStart') syncEndRange();
+        clearErr(errKey);
+        updateSummary(); markStale();
+      });
+    });
+  }
+  /* presets */
+  Array.prototype.forEach.call(document.querySelectorAll('.preset'), function(b){
+    b.addEventListener('click', function(){
+      $('tStart').value = b.getAttribute('data-ts');
+      $('tEnd').value = b.getAttribute('data-te');
+      clearErr('tStart'); clearErr('tBreak');
+      updateSummary(); markStale();
+    });
+  });
+
+  /* 필드 오류 지우기 + stale 표시 */
+  ['pName', 'pHosp', 'cName'].forEach(function(id){
+    $(id).addEventListener('input', function(){ clearErr(id); markStale(); });
+  });
+  ['pBirth', 'cBirth', 'cPhone'].forEach(function(id){
+    $(id).addEventListener('input', function(){ clearErr(id); markStale(); });
+  });
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="pGender"]'), function(r){
+    r.addEventListener('change', function(){ clearErr('pGender'); markStale(); });
+  });
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="cGender"]'), function(r){
+    r.addEventListener('change', function(){ clearErr('cGender'); markStale(); });
+  });
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="task"]'), function(cb){
+    cb.addEventListener('change', function(){ markStale(); });
+  });
+  $('consent').addEventListener('change', function(){ clearErr('consent'); markStale(); });
+
+  /* ---------- 초기화 ---------- */
+  (function init(){
+    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    var today = new Date();
+    var iso = today.getFullYear() + '-' + pad2(today.getMonth() + 1) + '-' + pad2(today.getDate());
+    $('dStart').value = iso;
+    syncEndRange();
+    updateSummary();
+  })();
+})();
+</script>
+</body>
+</html>

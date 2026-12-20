@@ -379,6 +379,22 @@
     .log-card .actions{max-width:400px;margin-top:12px}
   }
 
+  /* ---------- 모바일 간병일지 바로가기 카드 (2026-12-20) ---------- */
+  .moblog-card{margin-top:16px;border:1.5px solid var(--blue);background:linear-gradient(180deg,var(--blue-pale) 0%,#fff 100%)}
+  .moblog-card .moblog-hd{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .moblog-card .moblog-ico{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:18px;line-height:1}
+  .moblog-card .moblog-hd h2{font-size:18.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.25}
+  .moblog-card .moblog-hd h2 small{font-size:14px;font-weight:700;color:var(--blue-deep);letter-spacing:-0.02em}
+  .moblog-card .moblog-desc{font-size:13.5px;color:var(--sub);margin:0 0 14px;padding-left:44px;line-height:1.55}
+  .moblog-card .btn{height:56px;font-size:16px}
+  .moblog-card .btn .sq{width:7px;height:7px;background:var(--yellow);flex:none}
+  .moblog-card .moblog-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-left:44px}
+  .moblog-card .moblog-tags span{font-size:11.5px;font-weight:700;color:var(--blue-deep);background:#fff;border:1px solid #CFE0F5;padding:4px 8px;line-height:1.4}
+  @media(max-width:799px){
+    .moblog-card .moblog-desc{padding-left:0}
+    .moblog-card .moblog-tags{padding-left:0}
+  }
+
   /* detail sheet */
   .dim{position:fixed;inset:0;background:rgba(10,14,22,.45);z-index:60;display:none}
   .dim.show{display:block}
@@ -791,6 +807,14 @@
       <h1 style="font-size:clamp(23px,4.4vw,30px)">간병일지 양식 · 작성예시</h1>
       <p>보험사에 내실 근무일지 양식입니다. PDF로 내려받아 인쇄해 작성하시면 됩니다.</p>
     </div>
+
+    <!-- 모바일 간병일지 (전자서명 · A4 저장) — 2026-12-20 -->
+    <section class="card moblog-card" id="carelogMobile">
+      <div class="moblog-hd"><span class="moblog-ico">✍️</span><h2>✍️ 모바일로 바로 작성하기 <small>(전자서명)</small></h2></div>
+      <p class="moblog-desc">종이 양식 대신 폰에서 입력하고 손가락으로 서명하면 A4 1장 간병일지가 JPG·PDF로 바로 만들어집니다.</p>
+      <a class="btn" href="/carelog/" target="_top"><span class="sq"></span>✍️ 모바일로 바로 작성하기 (전자서명)</a>
+      <div class="moblog-tags"><span>손가락 전자서명</span><span>A4 1장 자동 완성</span><span>JPG 저장 · PDF 인쇄</span></div>
+    </section>
 
     <section class="card log-card" style="margin-top:16px">
       <div class="sec-head"><span class="sec-no">1</span><h2>간병일지 양식</h2></div>
