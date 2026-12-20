@@ -234,7 +234,7 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/" target="_top"><i class="dot"></i><b>효효간병</b><span class="badge">모바일 간병일지</span></a>
-    <a class="top-link" href="/apply/#carelog" target="_top">← 간병일지 탭</a>
+    <a class="top-link" id="topBack" href="/apply/#carelog" target="_top">← 뒤로가기</a>
   </div>
 </header>
 
@@ -450,6 +450,22 @@
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- 상단 뒤로가기 (2026-12-20) ----------
+     같은 사이트(/apply/ 등)에서 넘어온 기록이 있으면 history.back(),
+     아니면 링크 기본값인 /apply/#carelog 로 이동 */
+  (function(){
+    var back = $('topBack');
+    if(!back) return;
+    back.addEventListener('click', function(e){
+      var same = false;
+      try{ same = !!document.referrer && new URL(document.referrer).origin === location.origin; }catch(err){ same = false; }
+      if(same && history.length > 1){
+        e.preventDefault();
+        history.back();
+      }
+    });
+  })();
 
   /* ---------- A4 캔버스 상수 ---------- */
   var W = 1654, H = 2339, M = 104, TW = W - 2*M;   /* A4 200dpi 비율 */
