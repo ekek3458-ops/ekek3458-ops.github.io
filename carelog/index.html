@@ -148,6 +148,36 @@
   .sig-clear:active{background:#F2F5F9}
   .field.err .sigmask{border-color:#E0574A;background:#FFF8F7}
 
+  /* ---------- 작성 방식 탭 (2026-12-20) ---------- */
+  .modebar{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1.5px solid var(--blue);background:#fff;box-shadow:var(--shadow)}
+  .modebar button{height:54px;border:0;background:#fff;font-size:clamp(14px,3.9vw,15.5px);font-weight:800;color:var(--blue-deep);letter-spacing:-0.035em;padding:0 6px;line-height:1.2;white-space:nowrap}
+  .modebar button + button{border-left:1.5px solid var(--blue)}
+  .modebar button.on{background:var(--blue);color:#fff}
+  .modebar button:focus-visible{outline:3px solid rgba(45,123,223,.35);outline-offset:2px}
+  .range2.single{grid-template-columns:minmax(0,1fr)}
+  .prof-note{margin-top:14px;padding-top:12px;border-top:1px dashed #DDE3EB;font-size:12.5px;color:#7C8592;line-height:1.6;font-weight:600}
+  .prof-reset{margin-left:6px;border:1px solid #D7DCE3;background:#fff;color:#3B4453;font-size:12px;font-weight:800;padding:5px 9px;vertical-align:1px}
+  .prof-reset:active{background:#F2F5F9}
+
+  /* 매일 쌓아서 합치기 — 저장된 날짜 목록 */
+  .daily{margin-top:18px;border-top:1px dashed #DDE3EB;padding-top:14px}
+  .daily-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .daily-hd b{font-size:14.5px;font-weight:800;letter-spacing:-0.02em}
+  .daily-hd b span{font-size:12.5px;font-weight:800;color:var(--blue-deep);margin-left:5px}
+  .daily-clear{flex:none;border:1px solid #F0B7B0;background:#FFF4F2;color:#B33228;font-size:12px;font-weight:800;padding:7px 10px}
+  .daily-clear:disabled{opacity:.45;border-color:#D7DCE3;background:#fff;color:#98A1AE}
+  .daily-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .drow{display:flex;align-items:stretch;border:1px solid #D7DCE3;background:#fff}
+  .drow .dmain{flex:1;min-width:0;display:grid;gap:1px;text-align:left;border:0;background:#fff;padding:10px 12px;font-family:inherit}
+  .drow .dmain:active{background:var(--blue-pale)}
+  .drow .ddate{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em}
+  .drow .dmeta{font-size:12.5px;font-weight:700;color:var(--blue-deep);word-break:break-word}
+  .drow .dtask{font-size:12px;font-weight:600;color:var(--sub);word-break:break-word}
+  .drow .ddel{flex:none;width:58px;border:0;border-left:1px solid #E4E7EC;background:#FBFCFE;color:#B33228;font-size:12.5px;font-weight:800}
+  .drow .ddel:active{background:#FFF4F2}
+  .daily-empty{margin:0;padding:16px 12px;border:1.5px dashed #C5D2E2;background:#FBFCFE;text-align:center;font-size:13px;color:#7C8592;line-height:1.6;font-weight:600}
+  .daily-tip{margin:9px 0 0;font-size:12px;color:#8A93A0;line-height:1.55;font-weight:600}
+
   /* ---------- make button ---------- */
   .make-wrap{margin-top:18px}
   .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:60px;border:0;background:var(--blue);color:#fff;font-size:18px;font-weight:800;letter-spacing:-0.02em}
@@ -155,6 +185,8 @@
   .btn:active{background:var(--blue-deep)}
   .btn.ghost{background:#fff;border:1px solid #D7DCE3;color:var(--ink);font-weight:800}
   .btn.ghost:hover{background:var(--blue-pale)}
+  .btn.a4{margin-top:8px;background:#fff;border:2px solid var(--blue);color:var(--blue-deep)}
+  .btn.a4:hover{background:var(--blue-pale)}
   .btn .arrow{font-size:19px;line-height:1}
   .privacy-note{margin-top:10px;font-size:12px;color:#8A93A0;text-align:center;line-height:1.55}
   .form-msg{display:none;margin-top:12px;padding:11px 13px;border:1px solid #F0B7B0;background:#FFF4F2;color:#B33228;font-size:13.5px;font-weight:700;line-height:1.5}
@@ -202,7 +234,7 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/" target="_top"><i class="dot"></i><b>효효간병</b><span class="badge">모바일 간병일지</span></a>
-    <a class="top-link" href="/apply/" target="_top">← 간병일지 탭</a>
+    <a class="top-link" href="/apply/#carelog" target="_top">← 간병일지 탭</a>
   </div>
 </header>
 
@@ -219,6 +251,12 @@
   </div>
 
   <form id="logForm" novalidate autocomplete="off">
+
+    <!-- ============ 작성 방식 선택 (2026-12-20) ============ -->
+    <div class="modebar" role="tablist" aria-label="간병일지 작성 방식">
+      <button type="button" role="tab" data-mode="range" class="on" aria-selected="true">기간 한 번에 만들기</button>
+      <button type="button" role="tab" data-mode="daily" aria-selected="false">매일 쌓아서 합치기</button>
+    </div>
 
     <!-- ============ 1. 환자 인적사항 ============ -->
     <section class="card">
@@ -280,6 +318,7 @@
           <p class="errmsg">연락처를 입력해 주세요. (예: 010-1234-5678)</p>
         </div>
       </div>
+      <p class="prof-note">환자·간병인 인적사항은 이 기기에 자동 저장되어 다음에 들어와도 그대로 채워집니다. <button type="button" class="prof-reset" id="profileReset">인적사항 지우기</button></p>
     </section>
 
     <!-- ============ 3. 간병 일시 · 업무 ============ -->
@@ -288,10 +327,10 @@
       <p class="sec-desc">실제로 간병한 기간과 시간, 수행한 업무를 적어 주세요.</p>
 
       <div class="field" data-f="dStart" style="margin-bottom:14px">
-        <label class="fl">간병 기간<span class="req">*</span><span class="opt">시작일 ~ 종료일 (최대 31일)</span></label>
-        <div class="range2">
+        <label class="fl" for="dStart"><span id="dLabel">간병 기간</span><span class="req">*</span><span class="opt" id="dOpt">시작일 ~ 종료일 (최대 31일)</span></label>
+        <div class="range2" id="dateRow">
           <input type="date" id="dStart" name="dStart" aria-label="간병 시작일">
-          <span class="sep">~</span>
+          <span class="sep" id="dSep">~</span>
           <input type="date" id="dEnd" name="dEnd" aria-label="간병 종료일">
         </div>
         <p class="errmsg" id="dStartErr" style="margin-top:6px">간병 시작일과 종료일을 선택해 주세요.</p>
@@ -321,7 +360,7 @@
       </div>
 
       <div class="calc" aria-live="polite">
-        <div class="calc-row"><span class="k">간병 기간</span><span class="v muted" id="sumDays">시작일과 종료일을 선택해 주세요</span></div>
+        <div class="calc-row"><span class="k" id="sumDaysK">간병 기간</span><span class="v muted" id="sumDays">시작일과 종료일을 선택해 주세요</span></div>
         <div class="calc-row"><span class="k">하루 합계</span><span class="v muted" id="sumHours">시작·종료 시각을 적어 주세요</span></div>
       </div>
 
@@ -336,6 +375,17 @@
           <label class="task"><input type="checkbox" name="task" value="위생보조"><span>위생보조</span></label>
           <label class="task"><input type="checkbox" name="task" value="기타"><span>기타</span></label>
         </div>
+      </div>
+
+      <!-- 매일 쌓아서 합치기 — 저장된 날짜별 기록 (2026-12-20) -->
+      <div class="daily" id="dailyBox" hidden>
+        <div class="daily-hd">
+          <b>저장된 날짜별 기록 <span id="dailyCount">0일</span></b>
+          <button type="button" class="daily-clear" id="dailyClear">전체 비우기</button>
+        </div>
+        <ul class="daily-list" id="dailyList"></ul>
+        <p class="daily-empty" id="dailyEmpty">아직 저장한 기록이 없습니다.<br>날짜와 시간·업무를 넣고 아래 <b>오늘 기록 저장</b>을 눌러 주세요. (최대 31일)</p>
+        <p class="daily-tip">※ 저장된 날짜를 누르면 그 내용을 입력칸으로 불러옵니다. <b>모아둔 기록으로 A4 만들기</b>는 이 목록에 저장된 기록만 가지고 만듭니다.</p>
       </div>
     </section>
 
@@ -366,7 +416,8 @@
     </section>
 
     <div class="make-wrap">
-      <button type="submit" class="btn" id="makeBtn"><span>간병일지 만들기</span><span class="arrow">→</span></button>
+      <button type="submit" class="btn" id="makeBtn"><span id="makeBtnLabel">간병일지 만들기</span><span class="arrow">→</span></button>
+      <button type="button" class="btn a4" id="makeDailyBtn" hidden><span>모아둔 기록으로 A4 만들기</span><span class="arrow">→</span></button>
       <p class="privacy-note">입력하신 내용은 이 기기(브라우저) 안에서만 처리되며 서버로 전송되지 않습니다.</p>
       <p class="form-msg" id="formMsg" role="alert"></p>
     </div>
@@ -417,6 +468,16 @@
   var sealImg = new Image(), sealReady = false;
   sealImg.onload = function(){ sealReady = true; };
   sealImg.src = 'seal.png';
+
+  /* ---------- 이 기기에만 저장하는 값 (2026-12-20) ---------- */
+  var LS_DAILY = 'hyohyo_carelog_daily_v1', LS_PROFILE = 'hyohyo_carelog_profile_v1';
+  var MAX_DAILY = 31, WD = ['일','월','화','수','목','금','토'];
+  var TASK_MAP = { '식사보조':'meal', '활동보조':'activity', '배변보조':'toilet', '위생보조':'hygiene', '기타':'etc' };
+  var mode = 'range';      /* 'range' 기간 한 번에 만들기 / 'daily' 매일 쌓아서 합치기 */
+  var daily = [];          /* 날짜별로 저장한 기록 (날짜순) */
+  function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
   /* ---------- 공통 유틸 ---------- */
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
@@ -572,6 +633,141 @@
     return { ok:true, list:list, days:n, start:sd, end:ed };
   }
   function dotDate(d){ return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+  function isoOfDate(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function dLabelLong(iso){ var d = parseISO(iso); return dotDate(d) + ' (' + WD[d.getDay()] + ')'; }
+  function dLabelShort(iso){ var d = parseISO(iso); return pad2(d.getFullYear() % 100) + '/' + pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()); }
+
+  /* ---------- 매일 쌓아서 합치기 — 날짜별 기록 저장/표시 ---------- */
+  function normDailyItem(it){
+    if(!it || !/^\d{4}-\d{2}-\d{2}$/.test(it.date || '')) return null;
+    var ts = normTime(it.ts, false), te = normTime(it.te, true);
+    if(!ts || !te) return null;
+    var sm = toMin(ts), em = toMin(te);
+    if(em <= sm) return null;
+    var dur = em - sm, bmin = 0, bLabel = '없음';
+    var braw = String(it.brk || '').trim();
+    if(braw && braw !== '없음' && braw !== '0'){
+      var pb = parseBreak(braw);
+      if(pb === null || pb >= dur) return null;
+      bmin = pb; bLabel = braw.replace(/\s+/g, ' ');
+    }
+    var t = it.tasks || {};
+    return {
+      date: it.date, ts: ts, te: te, brk: bmin > 0 ? bLabel : '',
+      timeRange: ts + '~' + te, breakLabel: bLabel, dailyText: fmtMin(dur - bmin),
+      tasks: { meal:!!t.meal, activity:!!t.activity, toilet:!!t.toilet, hygiene:!!t.hygiene, etc:!!t.etc }
+    };
+  }
+  function sortDaily(){
+    daily.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  }
+  function loadDaily(){
+    var raw = lsGet(LS_DAILY), arr = [];
+    if(Object.prototype.toString.call(raw) === '[object Array]'){
+      raw.forEach(function(it){
+        var n = normDailyItem(it);
+        if(!n) return;
+        var dup = false;
+        for(var i = 0; i < arr.length; i++){ if(arr[i].date === n.date){ dup = true; break; } }
+        if(!dup) arr.push(n);
+      });
+    }
+    arr.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    if(arr.length > MAX_DAILY) arr = arr.slice(arr.length - MAX_DAILY);
+    daily = arr;
+  }
+  function saveDaily(){
+    return lsSet(LS_DAILY, daily.map(function(d){
+      return { date:d.date, ts:d.ts, te:d.te, brk:d.brk, tasks:d.tasks };
+    }));
+  }
+  function taskSummary(t){
+    var names = [];
+    TASKS.forEach(function(x){ if(t && t[x[0]]) names.push(x[1]); });
+    return names.length ? names.join(' · ') : '업무 선택 없음';
+  }
+  function readTasks(){
+    var tasks = { meal:false, activity:false, toilet:false, hygiene:false, etc:false };
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="task"]:checked'), function(cb){ tasks[TASK_MAP[cb.value]] = true; });
+    return tasks;
+  }
+  function renderDaily(){
+    var listEl = $('dailyList');
+    listEl.innerHTML = '';
+    $('dailyEmpty').hidden = daily.length > 0;
+    $('dailyCount').textContent = daily.length + '일 / 최대 ' + MAX_DAILY + '일';
+    $('dailyClear').disabled = daily.length === 0;
+    daily.forEach(function(d){
+      var li = document.createElement('li'); li.className = 'drow';
+      var main = document.createElement('button'); main.type = 'button'; main.className = 'dmain';
+      main.title = '눌러서 이 기록을 입력칸으로 불러옵니다';
+      main.addEventListener('click', function(){ loadDailyToForm(d); });
+      var l1 = document.createElement('span'); l1.className = 'ddate'; l1.textContent = dLabelLong(d.date);
+      var l2 = document.createElement('span'); l2.className = 'dmeta'; l2.textContent = d.timeRange + ' · 비운 ' + d.breakLabel + ' · 하루 ' + d.dailyText;
+      var l3 = document.createElement('span'); l3.className = 'dtask'; l3.textContent = taskSummary(d.tasks);
+      main.appendChild(l1); main.appendChild(l2); main.appendChild(l3);
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'ddel'; del.textContent = '삭제';
+      del.setAttribute('aria-label', dLabelLong(d.date) + ' 기록 삭제');
+      del.addEventListener('click', function(){ deleteDaily(d.date); });
+      li.appendChild(main); li.appendChild(del);
+      listEl.appendChild(li);
+    });
+  }
+  function loadDailyToForm(d){
+    if(mode !== 'daily') return;
+    $('dStart').value = d.date;
+    $('tStart').value = d.ts;
+    $('tEnd').value = d.te;
+    $('tBreak').value = (d.breakLabel && d.breakLabel !== '없음') ? d.breakLabel : '';
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="task"]'), function(cb){
+      cb.checked = !!d.tasks[TASK_MAP[cb.value]];
+    });
+    clearErr('dStart'); clearErr('tStart'); clearErr('tBreak');
+    updateSummary(); markStale();
+    toast(dLabelLong(d.date) + ' 기록을 불러왔습니다.');
+    var card = $('dateRow');
+    try{ card.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+  }
+  function deleteDaily(iso){
+    daily = daily.filter(function(x){ return x.date !== iso; });
+    saveDaily(); renderDaily(); updateSummary(); markStale();
+    toast(dLabelLong(iso) + ' 기록을 삭제했습니다.');
+  }
+  function saveToday(){
+    clearAllErr();
+    var fm = $('formMsg'), bad = [];
+    var iso = $('dStart').value;
+    if(!iso){ setErr('dStart', '기록할 날짜를 선택해 주세요.'); bad.push('dStart'); }
+    var ti = timeInfo();
+    if(!ti.ok){ setErr(ti.field, ti.msg); bad.push(ti.field); }
+    if(bad.length){
+      fm.textContent = '날짜와 간병 시각을 다시 확인해 주세요.';
+      fm.classList.add('show');
+      var first = fieldDiv(bad[0]);
+      if(first){ try{ first.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){ first.scrollIntoView(); } }
+      return;
+    }
+    var rec = normDailyItem({ date: iso, ts: ti.start, te: ti.end, brk: ti.breakMin > 0 ? ti.breakLabel : '', tasks: readTasks() });
+    if(!rec){ fm.textContent = '저장할 수 없는 시간대입니다. 시작·종료 시각과 비운 시간을 다시 확인해 주세요.'; fm.classList.add('show'); return; }
+    var exist = false;
+    for(var i = 0; i < daily.length; i++){ if(daily[i].date === iso){ exist = true; break; } }
+    if(!exist && daily.length >= MAX_DAILY){
+      fm.textContent = '저장할 수 있는 날짜는 최대 ' + MAX_DAILY + '일입니다. 오래된 기록을 삭제한 뒤 다시 저장해 주세요.';
+      fm.classList.add('show');
+      toast('저장은 최대 ' + MAX_DAILY + '일까지입니다.');
+      return;
+    }
+    if(exist){
+      daily = daily.map(function(x){ return x.date === iso ? rec : x; });
+    } else {
+      daily.push(rec);
+    }
+    sortDaily();
+    var ok = saveDaily();
+    renderDaily(); updateSummary(); markStale();
+    if(!ok){ fm.textContent = '이 브라우저에서는 저장할 수 없습니다. (시크릿 모드 등)'; fm.classList.add('show'); return; }
+    toast(dLabelLong(iso) + (exist ? ' 기록을 새 내용으로 덮어썼습니다.' : ' 기록을 저장했습니다. (총 ' + daily.length + '일)'));
+  }
 
   function syncEndRange(){
     var sv = $('dStart').value, ev = $('dEnd').value;
@@ -591,7 +787,18 @@
   function updateSummary(){
     var dl = dateList();
     var sdEl = $('sumDays');
-    if(dl.ok){
+    if(mode === 'daily'){
+      var dv = $('dStart').value;
+      if(dv){
+        var saved = false;
+        for(var qi = 0; qi < daily.length; qi++){ if(daily[qi].date === dv){ saved = true; break; } }
+        sdEl.textContent = dLabelLong(dv) + (saved ? ' · 저장됨 (다시 저장하면 덮어쓰기)' : ' · 아직 저장 전');
+        sdEl.className = saved ? 'v' : 'v muted';
+      } else {
+        sdEl.textContent = '기록할 날짜를 선택해 주세요';
+        sdEl.className = 'v muted';
+      }
+    } else if(dl.ok){
       sdEl.textContent = '총 ' + dl.days + '일 (' + dotDate(dl.start) + ' ~ ' + dotDate(dl.end) + ')';
       sdEl.className = 'v';
     } else if($('dStart').value && $('dEnd').value){
@@ -686,42 +893,54 @@
     var cPhoneD = digits($('cPhone').value);
     if(cPhoneD.length < 9 || cPhoneD.length > 11) fail('cPhone', '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)');
 
-    var dl = dateList();
-    if(!dl.ok) fail('dStart', dl.msg);
-    if($('dEnd').value && dl.ok && dl.days > 31) fail('dStart', '간병 기간은 최대 31일까지 작성할 수 있습니다.');
-
-    var ti = timeInfo();
-    if(!ti.ok) fail(ti.field, ti.msg);
+    var dl = null, ti = null, noDaily = false;
+    if(mode === 'daily'){
+      if(!daily.length) noDaily = true;
+    } else {
+      dl = dateList();
+      if(!dl.ok) fail('dStart', dl.msg);
+      if($('dEnd').value && dl.ok && dl.days > 31) fail('dStart', '간병 기간은 최대 31일까지 작성할 수 있습니다.');
+      ti = timeInfo();
+      if(!ti.ok) fail(ti.field, ti.msg);
+    }
 
     var consent = $('consent').checked;
     if(!consent) fail('consent', '사실 확인 문구에 체크해 주세요.');
 
     if(!sigHasInk || !sigBounds()) fail('sig', '작성자(간병인) 전자서명을 해 주세요.');
 
-    if(bad.length){
-      var first = fieldDiv(bad[0]);
+    if(bad.length || noDaily){
+      var first = bad.length ? fieldDiv(bad[0]) : $('dailyBox');
       if(first){
         try{ first.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){ first.scrollIntoView(); }
       }
-      var fm = $('formMsg');
-      fm.textContent = '입력하지 않았거나 다시 확인할 항목이 ' + bad.length + '개 있습니다. 빨간 표시를 확인해 주세요.';
+      var fm = $('formMsg'), msgs = [];
+      if(noDaily) msgs.push('저장된 날짜별 기록이 없습니다. 날짜와 시간을 넣고 [' + (mode === 'daily' ? '오늘 기록 저장' : '간병일지 만들기') + ']으로 먼저 기록을 저장해 주세요.');
+      if(bad.length) msgs.push('입력하지 않았거나 다시 확인할 항목이 ' + bad.length + '개 있습니다. 빨간 표시를 확인해 주세요.');
+      fm.textContent = msgs.join(' ');
       fm.classList.add('show');
       return null;
     }
 
-    var tasks = { meal:false, activity:false, toilet:false, hygiene:false, etc:false };
-    var map = { '식사보조':'meal', '활동보조':'activity', '배변보조':'toilet', '위생보조':'hygiene', '기타':'etc' };
-    form.querySelectorAll('input[name="task"]:checked').forEach(function(cb){ tasks[map[cb.value]] = true; });
-
     var now = new Date();
-    return {
+    var st = {
       pName: pName, pGender: pG.value, pBirth: pB, pHosp: pHosp,
       cName: cName, cGender: cG.value, cBirth: cB, cPhone: fmtPhone(cPhoneD),
-      dates: dl.list, days: dl.days,
-      timeRange: ti.timeRange, breakLabel: ti.breakLabel, dailyText: ti.dailyText,
-      tasks: tasks,
       todayStr: now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일'
     };
+    if(mode === 'daily'){
+      /* 저장된 날짜별 기록을 그대로 31행 표에 그린다 (날짜마다 시간·비운 시간·업무가 다름) */
+      st.dates = daily.map(function(d){
+        return { date: parseISO(d.date), label: dLabelShort(d.date), timeRange: d.timeRange, breakLabel: d.breakLabel, dailyText: d.dailyText, tasks: d.tasks };
+      });
+      st.days = st.dates.length;
+      st.timeRange = ''; st.breakLabel = ''; st.dailyText = ''; st.tasks = {};
+    } else {
+      st.dates = dl.list; st.days = dl.days;
+      st.timeRange = ti.timeRange; st.breakLabel = ti.breakLabel; st.dailyText = ti.dailyText;
+      st.tasks = readTasks();
+    }
+    return st;
   }
 
   /* ---------- A4 캔버스 그리기 ---------- */
@@ -821,12 +1040,17 @@
       var y = top + headH + r * rowH;
       if(st.dates[r]){
         var d = st.dates[r];
+        /* 매일 쌓아서 합치기: 날짜별 값 우선, 기간 한 번에: 공통 값 */
+        var tr = (d.timeRange != null) ? d.timeRange : st.timeRange;
+        var bl = (d.breakLabel != null) ? d.breakLabel : st.breakLabel;
+        var dtxt = (d.dailyText != null) ? d.dailyText : st.dailyText;
+        var dtk = d.tasks || st.tasks;
         x = M;
         txt(c, d.label, x + cols[0] / 2, vCenter(y, rowH, 24), { weight:600, size:24, align:'center' }); x += cols[0];
-        txt(c, st.timeRange, x + cols[1] / 2, vCenter(y, rowH, 23), { weight:400, size:23, align:'center', maxWidth:cols[1] - 8 }); x += cols[1];
-        txt(c, st.breakLabel, x + cols[2] / 2, vCenter(y, rowH, 23), { weight:400, size:23, align:'center', maxWidth:cols[2] - 8 }); x += cols[2];
-        txt(c, st.dailyText, x + cols[3] / 2, vCenter(y, rowH, 23), { weight:600, size:23, align:'center', maxWidth:cols[3] - 8 }); x += cols[3];
-        drawTaskBoxes(c, x, y, cols[4], rowH, st.tasks);
+        txt(c, tr, x + cols[1] / 2, vCenter(y, rowH, 23), { weight:400, size:23, align:'center', maxWidth:cols[1] - 8 }); x += cols[1];
+        txt(c, bl, x + cols[2] / 2, vCenter(y, rowH, 23), { weight:400, size:23, align:'center', maxWidth:cols[2] - 8 }); x += cols[2];
+        txt(c, dtxt, x + cols[3] / 2, vCenter(y, rowH, 23), { weight:600, size:23, align:'center', maxWidth:cols[3] - 8 }); x += cols[3];
+        drawTaskBoxes(c, x, y, cols[4], rowH, dtk);
       }
     }
     var bottom = top + headH + NROWS * rowH;
@@ -941,8 +1165,13 @@
     var t = String(s || '').replace(/[\\\/:*?"<>|]/g, '').replace(/\s+/g, '');
     return t || '환자';
   }
+  function staleText(){
+    staleMsg.innerHTML = (mode === 'daily')
+      ? '내용이 바뀌었습니다. 서명을 확인한 뒤 다시 <b>모아둔 기록으로 A4 만들기</b>를 눌러 최신 내용으로 만들어 주세요.'
+      : '입력 내용이 바뀌었습니다. 다시 <b>간병일지 만들기</b>를 눌러 최신 내용으로 만들어 주세요.';
+  }
   function markStale(){
-    if(generated) staleMsg.hidden = false;
+    if(generated){ staleText(); staleMsg.hidden = false; }
   }
   function showResult(st){
     lastFilename = '효효간병_간병일지_' + safeName(st.pName) + '.jpg';
@@ -962,8 +1191,8 @@
     var st = validate();
     if(!st) return;
     making = true;
-    var btn = $('makeBtn');
-    btn.disabled = true;
+    var btn = $('makeBtn'), btnA4 = $('makeDailyBtn');
+    btn.disabled = true; btnA4.disabled = true;
     var fonts = [];
     if(document.fonts && document.fonts.load){
       fonts.push(document.fonts.load('400 24px Pretendard'));
@@ -987,10 +1216,15 @@
         fm.classList.add('show');
       }
       btn.disabled = false;
+      btnA4.disabled = false;
       making = false;
     });
   }
-  form.addEventListener('submit', function(e){ e.preventDefault(); make(); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(mode === 'daily'){ saveToday(); } else { make(); }
+  });
+  $('makeDailyBtn').addEventListener('click', function(){ make(); });
 
   /* ---------- JPG 저장 / PDF 인쇄 ---------- */
   $('btnJpg').addEventListener('click', function(){
@@ -1086,12 +1320,101 @@
   });
   $('consent').addEventListener('change', function(){ clearErr('consent'); markStale(); });
 
+  /* ---------- 작성 방식 전환 (기간 한 번에 만들기 / 매일 쌓아서 합치기) ---------- */
+  function setMode(m){
+    mode = (m === 'daily') ? 'daily' : 'range';
+    var dailyOn = (mode === 'daily');
+    Array.prototype.forEach.call(document.querySelectorAll('.modebar button'), function(b){
+      var on = b.getAttribute('data-mode') === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('dLabel').textContent = dailyOn ? '기록할 날짜' : '간병 기간';
+    $('dOpt').textContent = dailyOn ? '하루 1일 선택' : '시작일 ~ 종료일 (최대 31일)';
+    $('dSep').hidden = dailyOn;
+    $('dEnd').hidden = dailyOn;
+    $('dateRow').classList.toggle('single', dailyOn);
+    $('sumDaysK').textContent = dailyOn ? '기록 날짜' : '간병 기간';
+    $('dailyBox').hidden = !dailyOn;
+    $('makeDailyBtn').hidden = !dailyOn;
+    $('makeBtnLabel').textContent = dailyOn ? '＋ 오늘 기록 저장' : '간병일지 만들기';
+    $('dStart').setAttribute('aria-label', dailyOn ? '기록할 날짜' : '간병 시작일');
+    $('dStartErr').textContent = dailyOn ? '기록할 날짜를 선택해 주세요.' : '간병 시작일과 종료일을 선택해 주세요.';
+    clearAllErr();
+    if(!dailyOn) syncEndRange();
+    renderDaily();
+    updateSummary();
+    if(generated){ staleText(); staleMsg.hidden = false; }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.modebar button'), function(b){
+    b.addEventListener('click', function(){
+      var m = b.getAttribute('data-mode');
+      if(m !== mode) setMode(m);
+    });
+  });
+  $('dailyClear').addEventListener('click', function(){
+    if(!daily.length) return;
+    if(!confirm('저장된 날짜별 기록 ' + daily.length + '일을 모두 비울까요?')) return;
+    daily = [];
+    saveDaily(); renderDaily(); updateSummary(); markStale();
+    toast('저장된 기록을 모두 비웠습니다.');
+  });
+
+  /* ---------- 인적사항 자동 저장 (이 기기에만) ---------- */
+  function saveProfile(){
+    var pg = form.querySelector('input[name="pGender"]:checked'), cg = form.querySelector('input[name="cGender"]:checked');
+    lsSet(LS_PROFILE, {
+      pName: $('pName').value, pGender: pg ? pg.value : '', pBirth: $('pBirth').value, pHosp: $('pHosp').value,
+      cName: $('cName').value, cGender: cg ? cg.value : '', cBirth: $('cBirth').value, cPhone: $('cPhone').value
+    });
+  }
+  function applyProfile(o){
+    if(!o || typeof o !== 'object') return;
+    function setv(id, max){ if(typeof o[id] === 'string' && o[id]) $(id).value = o[id].slice(0, max); }
+    setv('pName', 20); setv('pBirth', 6); setv('pHosp', 30);
+    setv('cName', 20); setv('cBirth', 6); setv('cPhone', 13);
+    ['pGender', 'cGender'].forEach(function(nm){
+      if(o[nm] !== '남' && o[nm] !== '여') return;
+      var r = form.querySelector('input[name="' + nm + '"][value="' + o[nm] + '"]');
+      if(r) r.checked = true;
+    });
+  }
+  ['pName', 'pBirth', 'pHosp', 'cName', 'cBirth', 'cPhone'].forEach(function(id){
+    $(id).addEventListener('input', saveProfile);
+  });
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="pGender"], input[name="cGender"]'), function(r){
+    r.addEventListener('change', saveProfile);
+  });
+  $('profileReset').addEventListener('click', function(){
+    if(!confirm('이 기기에 저장된 환자·간병인 인적사항을 지울까요?')) return;
+    lsDel(LS_PROFILE);
+    ['pName', 'pBirth', 'pHosp', 'cName', 'cBirth', 'cPhone'].forEach(function(id){ $(id).value = ''; });
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="pGender"], input[name="cGender"]'), function(r){ r.checked = false; });
+    ['pName', 'pGender', 'pBirth', 'pHosp', 'cName', 'cGender', 'cBirth', 'cPhone'].forEach(clearErr);
+    markStale();
+    toast('저장된 인적사항을 지웠습니다.');
+  });
+
   /* ---------- 초기화 ---------- */
   (function init(){
     sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    loadDaily();
+    applyProfile(lsGet(LS_PROFILE));
+    /* 주소의 ?patient=&caregiver=&hospital= 값이 있으면 저장값보다 우선한다 (2026-12-20) */
+    var qs = null;
+    try{ qs = new URLSearchParams(location.search); }catch(e){ qs = null; }
+    if(qs){
+      var qp = String(qs.get('patient') || '').trim();
+      var qc = String(qs.get('caregiver') || '').trim();
+      var qh = String(qs.get('hospital') || '').trim();
+      if(qp) $('pName').value = qp.slice(0, 20);
+      if(qc) $('cName').value = qc.slice(0, 20);
+      if(qh) $('pHosp').value = qh.slice(0, 30);
+      if(qp || qc || qh) saveProfile();
+    }
     var today = new Date();
-    var iso = today.getFullYear() + '-' + pad2(today.getMonth() + 1) + '-' + pad2(today.getDate());
-    $('dStart').value = iso;
+    $('dStart').value = isoOfDate(today);
+    setMode('range');
     syncEndRange();
     updateSummary();
   })();

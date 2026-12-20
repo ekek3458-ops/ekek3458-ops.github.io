@@ -247,6 +247,9 @@
   .eb-row input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,123,223,.12)}
   .eb-row .btn{width:82px;flex:none;height:52px;font-size:15px;padding:0}
   .eb .hint{font-size:12.5px;color:#8A93A0;margin-top:7px;line-height:1.5}
+  /* 접수 확인 — 모바일 간병일지 바로가기 (2026-12-20) */
+  .eb-log .carelog-go{height:54px;font-size:15.5px;letter-spacing:-0.03em;gap:7px}
+  .eb-log .carelog-go:active{background:var(--blue-deep)}
   .files{display:grid;gap:8px}
   .filerow{position:relative;display:flex;align-items:center;gap:10px;border:1px solid #D7DCE3;background:#fff;padding:11px 12px;cursor:pointer}
   .filerow.on{border-color:var(--blue);background:var(--blue-pale)}
@@ -1537,6 +1540,8 @@ function fmtCreated(v, no){
 function recCard(r){
   var no = esc(r.no);
   var hosp = [r.hospital||'', r.room||''].filter(function(x){ return !!x; }).join(' ');
+  /* 모바일 간병일지 — 환자·간병인·병원명을 주소로 넘겨 자동 채움 (2026-12-20) */
+  var clHref = '/carelog/?patient=' + encodeURIComponent(r.patient || '') + '&caregiver=' + encodeURIComponent(r.caregiver || '') + '&hospital=' + encodeURIComponent(hosp);
   var up = '';
   if (r.admitUrl || r.transferUrl){
     up += '<div class="uplist">';
@@ -1558,6 +1563,11 @@ function recCard(r){
     +   '<div class="eb-row"><input type="text" id="hosp-'+no+'" value="'+esc(hosp)+'" placeholder="아직 모르시면 비워 두세요" autocomplete="off">'
     +     '<button class="btn sm" type="button" onclick="saveHospital(\''+no+'\',this)">저장</button></div>'
     +   '<p class="hint">입원·퇴원 후 알게 되면 여기서 적고 저장하시면 됩니다.</p>'
+    + '</div>'
+    + '<div class="eb eb-log">'
+    +   '<div class="eb-hd">모바일 간병일지<span class="opt-badge">서명 · A4 저장</span></div>'
+    +   '<a class="btn carelog-go" href="'+clHref+'"><span>✍️</span>모바일 간병일지 작성 (서명 · A4 저장)</a>'
+    +   '<p class="hint">환자·간병인·병원명이 자동으로 채워집니다. 매일 기록을 저장해 두고 퇴원할 때 A4 1장으로 합치세요.</p>'
     + '</div>'
     + '<div class="eb">'
     +   '<div class="eb-hd">퇴원 후 서류 올리기<span class="opt-badge">사진·PDF</span></div>'
