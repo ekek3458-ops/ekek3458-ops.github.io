@@ -325,7 +325,7 @@
       <p class="sec-desc">실제로 간병한 기간과 시간, 수행한 업무를 적어 주세요.</p>
 
       <div class="field" data-f="dStart" style="margin-bottom:14px">
-        <label class="fl" for="dStart"><span id="dLabel">간병 기간</span><span class="req">*</span><span class="opt" id="dOpt">시작일 ~ 종료일 (최대 31일)</span></label>
+        <label class="fl" for="dStart"><span id="dLabel">간병 기간</span><span class="req">*</span><span class="opt" id="dOpt">시작일 ~ 종료일 · 한 달씩 작성 가능</span></label>
         <div class="range2" id="dateRow">
           <input type="date" id="dStart" name="dStart" aria-label="간병 시작일">
           <span class="sep" id="dSep">~</span>
@@ -1344,7 +1344,7 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     $('dLabel').textContent = dailyOn ? '기록할 날짜' : '간병 기간';
-    $('dOpt').textContent = dailyOn ? '하루 1일 선택' : '시작일 ~ 종료일 (최대 31일)';
+    $('dOpt').textContent = dailyOn ? '하루 1일 선택' : '시작일 ~ 종료일 · 한 달씩 작성 가능';
     $('dSep').hidden = dailyOn;
     $('dEnd').hidden = dailyOn;
     $('dateRow').classList.toggle('single', dailyOn);
