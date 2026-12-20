@@ -388,10 +388,12 @@
   .moblog-card .moblog-ico{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:18px;line-height:1}
   .moblog-card .moblog-hd h2{font-size:18.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.25}
   .moblog-card .moblog-hd h2 small{font-size:14px;font-weight:700;color:var(--blue-deep);letter-spacing:-0.02em}
-  .moblog-card .moblog-desc{font-size:13.5px;color:var(--sub);margin:0 0 14px;padding-left:44px;line-height:1.55}
-  .moblog-card .btn{height:56px;font-size:16px}
+  .moblog-card .moblog-desc{font-size:13.5px;color:var(--sub);margin:0 0 14px;padding-left:37px;line-height:1.55}
+  .moblog-card .btn{height:62px;font-size:16px}
   .moblog-card .btn .sq{width:7px;height:7px;background:var(--yellow);flex:none}
-  .moblog-card .moblog-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-left:44px}
+  .moblog-card .btn .lbl{display:flex;flex-direction:column;align-items:center;line-height:1.3;letter-spacing:-0.02em}
+  .moblog-card .btn .lbl small{font-size:13px;font-weight:700;opacity:.94}
+  .moblog-card .moblog-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-left:37px}
   .moblog-card .moblog-tags span{font-size:11.5px;font-weight:700;color:var(--blue-deep);background:#fff;border:1px solid #CFE0F5;padding:4px 8px;line-height:1.4}
   @media(max-width:799px){
     .moblog-card .moblog-desc{padding-left:0}
@@ -771,7 +773,7 @@
     <div class="hero">
       <div class="eyebrow"><i></i><i></i>접수 확인</div>
       <h1>내 접수, 여기서<br>이어서 하세요.</h1>
-      <p>접수하실 때 적은 환자 성함과 연락처를 넣으면 접수 내역을 확인하고, 병원·호실을 적거나 수정하실 수 있습니다.</p>
+      <p>접수하실 때 적은 환자 성함과 연락처(환자·간병인·보호자 본인 번호)를 넣으면 접수 내역을 확인하고, 병원·호실을 적거나 수정하실 수 있습니다.</p>
       <div class="readmit">※ 퇴원 후 다시 입원(재입원)하실 때는 이전 기록을 수정하지 마시고 <b>'간병인 등록'</b>으로 새로 등록해 주세요.</div>
     </div>
 
@@ -783,8 +785,9 @@
           <span class="errmsg">환자 성명을 적어 주세요.</span>
         </div>
         <div class="field" data-f="c-tel">
-          <label class="fl" for="c-tel">안내문자 받은 번호<span class="req">*</span></label>
-          <input type="tel" id="c-tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off">
+          <label class="fl" for="c-tel">연락처 (환자·간병인·보호자 본인 번호)<span class="req">*</span></label>
+          <input type="tel" id="c-tel" inputmode="tel" maxlength="13" placeholder="예: 010-1234-5678" autocomplete="off">
+          <span class="hint">환자·간병인·보호자 본인 번호 중 하나를 적어 주세요.</span>
           <span class="errmsg">연락처를 정확히 적어 주세요.</span>
         </div>
       </div>
@@ -807,20 +810,20 @@
   <div class="wrap">
     <div class="hero" style="padding-bottom:0">
       <div class="eyebrow"><i></i><i></i>간병일지</div>
-      <h1 style="font-size:clamp(23px,4.4vw,30px)">간병일지 양식 · 작성예시</h1>
-      <p>보험사에 내실 근무일지 양식입니다. PDF로 내려받아 인쇄해 작성하시면 됩니다.</p>
+      <h1 style="font-size:clamp(23px,4.4vw,30px)">간병일지 작성 방법 선택</h1>
+      <p>모바일로 바로 쓰시거나, 종이 양식을 내려받아 수기로 작성해 주세요.</p>
     </div>
 
-    <!-- 모바일 간병일지 (전자서명 · A4 저장) — 2026-12-20 -->
+    <!-- 1. 모바일 간병일지 (전자서명 · A4 저장) — 2026-12-20 -->
     <section class="card moblog-card" id="carelogMobile">
-      <div class="moblog-hd"><span class="moblog-ico">✍️</span><h2>✍️ 모바일로 바로 작성하기 <small>(전자서명)</small></h2></div>
-      <p class="moblog-desc">종이 양식 대신 폰에서 입력하고 손가락으로 서명하면 A4 1장 간병일지가 JPG·PDF로 바로 만들어집니다.</p>
-      <a class="btn" href="/carelog/" target="_top"><span class="sq"></span>✍️ 모바일로 바로 작성하기 (전자서명)</a>
-      <div class="moblog-tags"><span>손가락 전자서명</span><span>A4 1장 자동 완성</span><span>JPG 저장 · PDF 인쇄</span></div>
+      <div class="moblog-hd"><span class="sec-no">1</span><h2>모바일 간병일지</h2></div>
+      <p class="moblog-desc">폰에서 매일 한 줄씩 적고 손가락으로 서명하면, 퇴원할 때 A4 1장 간병일지로 합쳐 JPG·PDF로 바로 만들어집니다.</p>
+      <a class="btn moblog-go" href="/carelog/" target="_top"><span class="sq"></span><span class="lbl">✍️ 모바일로 바로 작성하기<small>(전자서명 · 매일 기록 합치기)</small></span></a>
+      <div class="moblog-tags"><span>손가락 전자서명</span><span>매일 기록 합치기</span><span>A4 1장 자동 완성</span><span>JPG 저장 · PDF 인쇄</span></div>
     </section>
 
     <section class="card log-card" style="margin-top:16px">
-      <div class="sec-head"><span class="sec-no">1</span><h2>간병일지 양식</h2></div>
+      <div class="sec-head"><span class="sec-no">2</span><h2>수기 간병일지 양식 · 작성예시</h2></div>
       <p class="sec-desc">환자·간병인 정보와 날짜별 근무 시간을 적는 기본 양식입니다.</p>
       <img class="logshot" src="/files/일지_미리보기_양식.jpg"
         alt="간병일지 양식 미리보기" loading="lazy">
@@ -831,7 +834,7 @@
     </section>
 
     <section class="card log-card" style="margin-top:12px">
-      <div class="sec-head"><span class="sec-no">2</span><h2>간병일지 작성예시</h2></div>
+      <div class="sec-head"><h2>간병일지 작성예시</h2></div>
       <p class="sec-desc">칸마다 어떻게 적는지 예시로 확인해 보세요.</p>
       <img class="logshot" src="/files/일지_미리보기_작성예시.jpg"
         alt="간병일지 작성예시 미리보기" loading="lazy">
@@ -1516,7 +1519,7 @@ function doCheck(){
     var box = $('checkResult');
     if (!res || !res.ok){ box.innerHTML = '<div class="empty"><b>확인하지 못했습니다</b>'+(esc(res&&res.message||'잠시 뒤 다시 시도해 주세요.'))+'</div>'; return; }
     if (!res.list || !res.list.length){
-      box.innerHTML = '<div class="empty"><b>접수 내역이 없습니다</b>환자 성명과 안내문자 받은 번호를 다시 확인해 주세요.<br>막 접수하셨다면 1~2분 뒤 다시 시도해 주세요.</div>';
+      box.innerHTML = '<div class="empty"><b>접수 내역이 없습니다</b>환자 성명과 연락처(신청자·간병인·보호자 번호)를 다시 확인해 주세요.<br>막 접수하셨다면 1~2분 뒤 다시 시도해 주세요.</div>';
       return;
     }
     state.checkRows = res.list;
