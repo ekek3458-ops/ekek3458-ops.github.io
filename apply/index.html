@@ -773,22 +773,22 @@
     <div class="hero">
       <div class="eyebrow"><i></i><i></i>접수 확인</div>
       <h1>내 접수, 여기서<br>이어서 하세요.</h1>
-      <p>접수하실 때 적은 환자 성함과 연락처(환자·간병인·보호자 본인 번호)를 넣으면 접수 내역을 확인하고, 병원·호실을 적거나 수정하실 수 있습니다.</p>
+      <p>접수하실 때 적은 성함(환자 또는 간병인)과 연락처 뒤 4자리(환자·간병인·보호자 본인 번호)를 넣으면 접수 내역을 확인하고, 병원·호실을 적거나 수정하실 수 있습니다.</p>
       <div class="readmit">※ 퇴원 후 다시 입원(재입원)하실 때는 이전 기록을 수정하지 마시고 <b>'간병인 등록'</b>으로 새로 등록해 주세요.</div>
     </div>
 
     <section class="card">
       <div class="grid two">
         <div class="field" data-f="c-name">
-          <label class="fl" for="c-name">환자 성명<span class="req">*</span></label>
-          <input type="text" id="c-name" placeholder="예: 김순자" autocomplete="off">
-          <span class="errmsg">환자 성명을 적어 주세요.</span>
+          <label class="fl" for="c-name">성함 (환자 또는 간병인)<span class="req">*</span></label>
+          <input type="text" id="c-name" placeholder="환자 또는 간병인 이름" autocomplete="off">
+          <span class="errmsg">성함을 적어 주세요.</span>
         </div>
         <div class="field" data-f="c-tel">
-          <label class="fl" for="c-tel">연락처 (환자·간병인·보호자 본인 번호)<span class="req">*</span></label>
-          <input type="tel" id="c-tel" inputmode="tel" maxlength="13" placeholder="예: 010-1234-5678" autocomplete="off">
-          <span class="hint">환자·간병인·보호자 본인 번호 중 하나를 적어 주세요.</span>
-          <span class="errmsg">연락처를 정확히 적어 주세요.</span>
+          <label class="fl" for="c-tel">연락처 뒤 4자리<span class="req">*</span></label>
+          <input type="tel" id="c-tel" inputmode="numeric" maxlength="13" placeholder="예: 5678 (전체 번호도 가능)" autocomplete="off">
+          <span class="hint">환자·간병인·보호자 본인 번호의 뒤 4자리만 넣으셔도 됩니다.</span>
+          <span class="errmsg">연락처 뒤 4자리 이상 적어 주세요.</span>
         </div>
       </div>
       <div class="submitbar" style="margin-bottom:0">
@@ -1274,6 +1274,11 @@ $('agreeAll').addEventListener('change', function(){
 ['f-patientBirth','f-careBirth'].forEach(function(id){
   $(id).addEventListener('input', function(){ this.value = digits(this.value).slice(0,6); });
 });
+/* 접수 확인 연락처 (2026-12-20) — 뒤 4자리만 넣을 때는 하이픈 없이 숫자만, 5자리 이상(전체 번호)만 휴대폰 형식으로 */
+$('c-tel').addEventListener('input', function(){
+  var d = digits(this.value).slice(0,11);
+  this.value = d.length >= 5 ? fmtPhone(d) : d;
+});
 
 /* ------------------------------------------------------------------
    교대 간병인 추가 (2026-12-05)
@@ -1510,8 +1515,8 @@ function statusClass(st){
 }
 function doCheck(){
   var name = $('c-name').value.trim(), tel = $('c-tel').value;
-  markErr('c-name', !name); markErr('c-tel', digits(tel).length<9);
-  if (!name || digits(tel).length<9) return;
+  markErr('c-name', !name); markErr('c-tel', digits(tel).length<4);
+  if (!name || digits(tel).length<4) return;
   state.checkName = name; state.checkTel = tel;
   var btn = $('checkBtn'); btn.disabled = true; btn.textContent='확인 중...';
   appCheck(name, tel, function(res){
@@ -1519,7 +1524,7 @@ function doCheck(){
     var box = $('checkResult');
     if (!res || !res.ok){ box.innerHTML = '<div class="empty"><b>확인하지 못했습니다</b>'+(esc(res&&res.message||'잠시 뒤 다시 시도해 주세요.'))+'</div>'; return; }
     if (!res.list || !res.list.length){
-      box.innerHTML = '<div class="empty"><b>접수 내역이 없습니다</b>환자 성명과 연락처(신청자·간병인·보호자 번호)를 다시 확인해 주세요.<br>막 접수하셨다면 1~2분 뒤 다시 시도해 주세요.</div>';
+      box.innerHTML = '<div class="empty"><b>접수 내역이 없습니다</b>성함과 연락처 뒤 4자리(신청자·간병인·보호자 번호)를 다시 확인해 주세요.<br>막 접수하셨다면 1~2분 뒤 다시 시도해 주세요.</div>';
       return;
     }
     state.checkRows = res.list;
