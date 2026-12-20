@@ -114,6 +114,13 @@
   .choice input{position:absolute;opacity:0;width:1px;height:1px}
   .choice span{display:inline-flex;align-items:center;height:46px;padding:0 15px;border:1px solid #D7DCE3;background:#fff;font-size:14.5px;font-weight:600;color:var(--sub)}
   .choice input:checked+span{border-color:var(--blue);background:var(--blue-pale);color:var(--blue-deep);font-weight:800;box-shadow:inset 0 0 0 1px var(--blue)}
+  /* 안내문자 함께 받을 분 (2026-12-20) — 환자·간병인·보호자 복수 선택 */
+  .notice-to{margin-top:11px}
+  .notice-to .nt-lbl{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:7px}
+  .notice-to .nt-lbl small{font-size:11.5px;font-weight:600;color:#98A1AE;letter-spacing:0}
+  .notice-to .choice-row{gap:7px}
+  .notice-to .choice span{height:44px;padding:0 14px;font-size:14px;cursor:pointer}
+  .notice-to .choice input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
   .method-note{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:12px 14px;background:var(--blue-pale);border:1px solid #D5E4F7;font-size:13.5px;font-weight:600;color:#2A4A78;line-height:1.6;transition:background .15s,border-color .15s}
   .method-note .ico{font-size:16px;line-height:1.25;flex:none}
   .method-note b{font-weight:800;color:#123C77}
@@ -498,6 +505,14 @@
           <div class="field" data-f="tel">
             <label class="fl" for="f-tel">안내문자 받을 번호<span class="req">*</span></label>
             <input type="tel" id="f-tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off">
+            <div class="notice-to" id="noticeTo">
+              <span class="nt-lbl">함께 안내받을 분 <small>복수 선택 · 선택</small></span>
+              <div class="choice-row" role="group" aria-label="안내문자 함께 받을 분">
+                <label class="choice"><input type="checkbox" name="noticeTo" value="환자"><span>환자</span></label>
+                <label class="choice"><input type="checkbox" name="noticeTo" value="간병인"><span>간병인</span></label>
+                <label class="choice"><input type="checkbox" name="noticeTo" value="보호자"><span>보호자</span></label>
+              </div>
+            </div>
             <span class="hint">간병일지·서류 안내는 카카오톡 채널로, 그 밖의 안내는 이 번호로 연락드립니다.</span>
             <span class="errmsg">연락처를 정확히 적어 주세요.</span>
           </div>
@@ -1128,9 +1143,18 @@ function markErr(key, on){
   if (!f) return;
   f.classList.toggle('err', !!on);
 }
+/* 안내문자 함께 받을 분 (2026-12-20) — 환자·간병인·보호자 복수 선택 */
+function noticeRecipients(){
+  return Array.prototype.slice.call(document.querySelectorAll('#noticeTo input[name="noticeTo"]:checked'))
+    .map(function(el){ return el.value; });
+}
 function collect(){
   var gmode = guardianMode();
   var careTel = fmtPhone($('f-careTel').value);
+  // 체크된 항목은 서버 '특이사항' 열(payload.memo → 응답 note)에 합쳐 보냅니다. 아무것도 체크하지 않으면 빈 값 그대로.
+  var noticeTo = noticeRecipients();
+  var noteBase = '';
+  var noteText = noticeTo.length ? ((noteBase ? noteBase + ' ' : '') + '[안내 동시 수신: ' + noticeTo.join(', ') + ']') : noteBase;
   // 보호자(신청인) 3버튼 (2026-12-05)
   //   caregiver — 첫 번째 간병인 성명·연락처
   //   self      — 환자 성명 + 안내문자 받을 번호
@@ -1168,7 +1192,8 @@ function collect(){
     method: (document.querySelector('input[name="method"]:checked')||{}).value || '',
     fax: $('f-fax').value.trim(),
     email: $('f-email').value.trim(),
-    memo: '',
+    memo: noteText,
+    note: noteText,
     agreePrivacy: $('agreePrivacy').checked,
     agreeContract: $('agreeContract').checked,
     signature: $('f-signature').value.trim()
@@ -1348,8 +1373,9 @@ var DRAFT_FIELDS = ['f-patient','f-patientBirth','f-tel','f-caregiver','f-careBi
 var draftTimer = null;
 function draftSave(){
   try{
-    var d = { v:3, at:(new Date()).getTime(), gmode:guardianMode(),
+    var d = { v:4, at:(new Date()).getTime(), gmode:guardianMode(),
               method:(document.querySelector('input[name="method"]:checked')||{}).value || '', f:{},
+              notice: noticeRecipients(),
               cares: collectCaregivers() };
     for (var i=0;i<DRAFT_FIELDS.length;i++){
       var el = $(DRAFT_FIELDS[i]);
@@ -1371,6 +1397,12 @@ function draftRestore(){
       var id = DRAFT_FIELDS[i], el = $(id);
       if (el && typeof d.f[id] === 'string'){ el.value = d.f[id]; if (d.f[id]) filled = true; }
     }
+    // 안내문자 함께 받을 분 체크 상태 복원 (2026-12-20)
+    var nt = (d.notice && d.notice.length) ? d.notice : [];
+    Array.prototype.forEach.call(document.querySelectorAll('#noticeTo input[name="noticeTo"]'), function(el){
+      el.checked = nt.indexOf(el.value) >= 0;
+      if (el.checked) filled = true;
+    });
     if (d.gmode && GMODE_NOTE[d.gmode]) setGuardianMode(d.gmode);
     else if (typeof d.same === 'boolean') setGuardianMode(d.same ? 'caregiver' : 'other');
     if (d.cares && d.cares.length){
@@ -1423,6 +1455,7 @@ $('applyForm').addEventListener('submit', function(ev){
 function resetApply(){
   draftClear();
   $('applyForm').reset();
+  Array.prototype.forEach.call(document.querySelectorAll('#noticeTo input[name="noticeTo"]'), function(el){ el.checked = false; });
   $('careList').innerHTML = '';
   $('applyForm').style.display = '';
   $('successBox').classList.remove('show');
