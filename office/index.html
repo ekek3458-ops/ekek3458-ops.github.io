@@ -127,6 +127,8 @@ a{color:var(--blue-d)}
 .btn.lg{padding:12px 16px;font-size:14.5px;border-radius:12px}
 .btn[disabled]{opacity:.55}
 .btn.ok{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+.btn.danger{background:#fff;border-color:#f3c9c9;color:var(--red)}
+.btn.danger:hover{background:var(--red-soft)}
 .chips{display:flex;gap:7px;flex-wrap:wrap}
 .chips button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font-size:13px;font-weight:800;color:#46586e;line-height:1.2;white-space:nowrap}
 .chips button:hover{background:#f5f8fc}
@@ -158,6 +160,8 @@ a{color:var(--blue-d)}
 .b-done{background:var(--green-soft);color:#0c7d47}
 .b-cancel{background:var(--red-soft);color:var(--red)}
 .b-form{background:#f1ecfd;color:#6a46c8}
+.b-live{background:#e3f6f4;color:#0b7a70}
+.b-tag{background:#ffe9c9;color:#9a4f00;box-shadow:inset 0 0 0 1px #f0c98a}
 .b-cat{background:#f1f4f9;color:#51637a}
 
 /* ---------- home ---------- */
@@ -216,6 +220,8 @@ a{color:var(--blue-d)}
 .statpill b{color:var(--navy);margin-left:4px;font-size:13.5px}
 .item{background:#fff;border:1px solid #eaeef4;border-radius:var(--r);padding:15px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
 .item .it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.item .it-top .it-lead{display:flex;align-items:flex-start;gap:7px;min-width:0;flex:1 1 auto}
+.item .famChk{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue);cursor:pointer}
 .item .it-name{font-size:16px;font-weight:800;letter-spacing:-.3px;color:var(--ink);margin-right:3px}
 .item .it-no{font-size:11.5px;font-weight:800;color:#8d9aac;letter-spacing:.1px;white-space:nowrap}
 .item .it-sub{font-size:12px;color:var(--muted);font-weight:700;margin-top:3px}
@@ -233,6 +239,14 @@ a{color:var(--blue-d)}
 .item .it-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .item .it-links a{font-size:12px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border-radius:8px;padding:6px 9px;text-decoration:none}
 .item .it-links a.dl{background:#eef7f2;color:#0c7d47}
+.item .it-act{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2)}
+.item .it-act .btn.sm{padding:8px 12px;font-size:12.5px}
+.item .it-act-note{font-size:11.5px;font-weight:700;color:#93a1b3}
+.selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.selbar.on{background:var(--blue-softer);border-color:#c4daf6}
+.selbar .seln{flex:1 1 auto;font-size:12.5px;font-weight:800;color:var(--blue-d)}
+.selbar .selhint{flex:1 1 auto;font-size:11.5px;font-weight:700;color:var(--muted)}
+.selbar .btn.sm{padding:8px 12px;font-size:12.5px}
 .assigned{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #d7e4f7;background:#f5f9ff;border-radius:12px;padding:9px 11px;margin-top:10px;font-size:13px;font-weight:800;color:#27405f}
 .assigned small{font-weight:700;color:var(--muted)}
 .ctrl{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line2);display:flex;flex-direction:column;gap:8px}
@@ -240,6 +254,9 @@ a{color:var(--blue-d)}
 .ctrl-row .cl{flex:0 0 34px;font-size:11.5px;font-weight:800;color:#8492a4}
 .ctrl-row select{flex:1;min-width:130px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;background:#fbfcfe;color:#2b3c51}
 .ctrl-row select:focus{outline:none;border-color:var(--blue)}
+.ctrl-row .famMemoIn{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;background:#fbfcfe;color:#2b3c51}
+.ctrl-row .famMemoIn:focus{outline:none;border-color:var(--blue);background:#fff}
+.ctrl-row .famMemoIn::placeholder{color:#9aa8ba;font-weight:600}
 .subtabs{display:inline-flex;background:#eaeef4;border-radius:13px;padding:4px;gap:3px;margin-bottom:12px}
 .subtabs button{border:0;background:transparent;border-radius:10px;padding:9px 16px;font-size:13.5px;font-weight:800;color:#5d6e83}
 .subtabs button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(20,40,80,.1)}
@@ -482,6 +499,6 @@ table.tb td.netc{font-weight:800;color:var(--navy)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 
-<script src="/office/app.js?v=1"></script>
+<script src="/office/app.js?v=2"></script>
 </body>
 </html>

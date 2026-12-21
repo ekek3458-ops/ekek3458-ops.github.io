@@ -1,7 +1,7 @@
 /* ============================================================
    효효 업무 (hyohyo.co.kr/office/) — 효효간병 통합 업무 프로그램
    · 병원동행(돌봄·동행) 관리자 API + PIN/토큰(care_admin_token_v1) 재사용
-   · 가족간병 관리자 API(AKfycbzun73…)는 같은 PIN으로 로그인해 읽기 전용 조회
+   · 가족간병 관리자 API(AKfycbzun73…)는 같은 PIN으로 로그인해 조회·상태 변경(휴지통 삭제·복구)
    · 기존 /apply/ · /settle/ · /care/ · /care-admin/ · 시트는 건드리지 않음
    ============================================================ */
 (function () {
@@ -41,7 +41,7 @@
     parents: [], teachers: [], careTime: '', careLoaded: false, careLoading: false, careErr: '',
     famRows: [], famSettle: [], famState: 'idle', famMsg: '', famTime: '',
     careTab: 1, careFilter: 'all', careQ: '',
-    famFilter: 'all', famQ: '',
+    famFilter: 'all', famQ: '', famMemoDraft: {}, famSel: {}, famBusy: false,
     salesPeriod: 'month',
     calc: { admit: '', disch: '', days: '', rate: '5000' },
     docsCat: 'all', docsQ: '',
@@ -171,7 +171,7 @@
   }
   function resetData() {
     S.parents = []; S.teachers = []; S.careTime = ''; S.careLoaded = false; S.careErr = '';
-    S.famRows = []; S.famSettle = []; S.famState = 'idle'; S.famMsg = ''; S.famTime = '';
+    S.famRows = []; S.famSettle = []; S.famState = 'idle'; S.famMsg = ''; S.famTime = ''; S.famMemoDraft = {}; S.famSel = {};
   }
   function loadCare(cb) {
     if (!S.token) { if (cb) cb(); return; }
@@ -197,7 +197,7 @@
         else { S.famState = 'err'; S.famMsg = (r && r.message) || '불러오지 못했습니다.'; }
         render(); if (cb) cb(); return;
       }
-      S.famRows = r.rows || []; S.famFormCount = r.formCount || 0;
+      S.famRows = r.rows || []; S.famFormCount = r.formCount || 0; S.famMemoDraft = {}; S.famSel = {};
       famCall('appAdminSettleList', [S.famToken], function (r2) {
         if (r2 && r2.ok) S.famSettle = r2.rows || [];
         S.famState = 'ok'; S.famTime = hmOf(new Date().getHours() + ':' + new Date().getMinutes());
@@ -214,6 +214,78 @@
       try { localStorage.setItem(FAM_KEY, r.token); } catch (e) {}
       S.famMsg = '';
       loadFamily();
+    });
+  }
+  /* 가족간병 접수건 상태 변경 — 휴지통으로 옮기기('삭제') / 되돌리기('접수완료') */
+  function famSetStatus(no, status, btn, okMsg) {
+    if (!S.famToken) { toast('가족간병 관리자 연결이 필요합니다.'); return; }
+    if (S.famBusy) return;
+    var target = null;
+    (S.famRows || []).forEach(function (r) { if (String(r.no) === String(no)) target = r; });
+    if (!target) { toast('접수건을 찾지 못했습니다.'); return; }
+    var had = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; }
+    famCall('appAdminSetStatus', [S.famToken, no, status, null], function (r) {
+      if (btn) { btn.disabled = false; if (btn.isConnected && had) btn.textContent = had; }
+      if (!r || !r.ok) {
+        if (r && /로그인/.test(r.message || '')) { S.famState = 'auth'; S.famMsg = '다시 연결이 필요합니다.'; render(); return; }
+        toast((r && r.message) || '상태를 바꾸지 못했습니다.');
+        return;
+      }
+      target.status = status; delete S.famSel[String(no)];
+      render();
+      toast(okMsg);
+    });
+  }
+  /* 여러 건을 한 번에 처리 — appAdminSetStatus를 순서대로 호출 */
+  function famBulkStatus(list, status, okMsg) {
+    if (!S.famToken) { toast('가족간병 관리자 연결이 필요합니다.'); return; }
+    if (S.famBusy) return;
+    if (!list.length) return;
+    S.famBusy = true;
+    var total = list.length, done = 0, fail = 0, lastMsg = '';
+    function finish() {
+      S.famBusy = false; S.famSel = {};
+      render();
+      if (fail) toast('처리 ' + done + '건 · ' + fail + '건 실패' + (lastMsg ? ' (' + lastMsg + ')' : ''));
+      else toast(okMsg);
+    }
+    function next(i) {
+      if (i >= total) { finish(); return; }
+      famCall('appAdminSetStatus', [S.famToken, list[i].no, status, null], function (r) {
+        if (!r || !r.ok) {
+          if (r && /로그인/.test(r.message || '')) { S.famBusy = false; S.famState = 'auth'; S.famMsg = '다시 연결이 필요합니다.'; render(); return; }
+          fail++; if (r && r.message) lastMsg = r.message;
+        } else {
+          list[i].status = status; done++;
+        }
+        next(i + 1);
+      });
+    }
+    next(0);
+  }
+  /* 가족간병 관리 메모 저장 — appAdminSetStatus(token, no, 현재 상태, 새 메모) */
+  function famSaveMemo(no, memo, btn, okMsg) {
+    if (!S.famToken) { toast('가족간병 관리자 연결이 필요합니다.'); return; }
+    if (S.famBusy) return;
+    var target = null;
+    (S.famRows || []).forEach(function (r) { if (String(r.no) === String(no)) target = r; });
+    if (!target) { toast('접수건을 찾지 못했습니다.'); return; }
+    var status = famStatus(target);   /* 예전 이름(서류제출·서류발급)은 확정 이름으로 바꿔 저장 */
+    memo = String(memo === undefined || memo === null ? '' : memo).trim().slice(0, 500);
+    var had = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; }
+    famCall('appAdminSetStatus', [S.famToken, no, status, memo], function (r) {
+      if (btn) { btn.disabled = false; if (btn.isConnected && had) btn.textContent = had; }
+      if (!r || !r.ok) {
+        if (r && /로그인/.test(r.message || '')) { S.famState = 'auth'; S.famMsg = '다시 연결이 필요합니다.'; render(); return; }
+        toast((r && r.message) || '메모를 저장하지 못했습니다.');
+        return;
+      }
+      target.status = status; target.memo = memo;
+      try { delete S.famMemoDraft[no]; } catch (e) {}
+      render();
+      toast(okMsg || '관리 메모를 저장했습니다.');
     });
   }
 
@@ -240,7 +312,7 @@
       try { localStorage.setItem(TOK_KEY, r.token); } catch (e) {}
       b.disabled = false; b.textContent = '들어가기';
       enterApp();
-      /* 가족간병 관리자도 같은 PIN으로 연결 (읽기 전용 목록 조회) */
+      /* 가족간병 관리자도 같은 PIN으로 연결 (목록 조회 · 휴지통 삭제/복구) */
       famCall('appAdminLogin', [pin], function (fr) {
         if (fr && fr.ok && fr.token) {
           S.famToken = fr.token;
@@ -292,7 +364,7 @@
   function renderNav() {
     var nav = $('nav'), qt = $('qtabs');
     if (!nav) return;
-    var nf = (S.famState === 'ok') ? String((S.famRows || []).length) : '·';
+    var nf = (S.famState === 'ok') ? String(famActiveRows().length) : '·';
     var nc = S.careLoaded ? String((S.parents || []).length) : '·';
     nav.innerHTML = MENUS.map(function (m) {
       var badge = '';
@@ -343,8 +415,9 @@
     }).join('') + '</div>';
   }
   function sb(st) {
-    var m = { '대기': 'b-wait', '매칭중': 'b-match', '확정': 'b-fix', '완료': 'b-done', '취소': 'b-cancel',
-      '접수완료': 'b-done', '서류제출': 'b-fix', '서류발급': 'b-done', '보류': 'b-match', '검수대기': 'b-fix' };
+    var m = { '대기': 'b-wait', '매칭중': 'b-match', '확정': 'b-fix', '완료': 'b-done', '취소': 'b-cancel', '삭제': 'b-cancel',
+      '접수완료': 'b-done', '안내완료': 'b-fix', '간병중': 'b-live', '서류제출': 'b-fix', '서류발급': 'b-done',
+      '서류제출완료': 'b-fix', '수수료입금완료': 'b-done', '서류발급완료': 'b-done', '보류': 'b-match', '검수대기': 'b-fix' };
     if (!st) return '';
     return '<span class="badge ' + (m[st] || 'b-wait') + '">' + esc(st) + '</span>';
   }
@@ -386,7 +459,7 @@
     var now = new Date();
     var care = (S.parents || []).filter(function (p) { var d = parseCareTs(p.ts); return d && d >= from && d <= now; });
     var fam = (S.famRows || []).filter(function (r) {
-      if (r.src === 'form') return false;
+      if (r.src === 'form' || famIsDeleted(r)) return false;
       var d = parseFamTs(r.ts); return d && d >= from && d <= now;
     });
     return {
@@ -399,6 +472,7 @@
   function famSettles() {
     var seen = {}, out = [];
     (S.famSettle || []).forEach(function (r) {
+      if ((r.status || '') === '삭제') return;   /* 휴지통(삭제) 정산 건은 매출·정산 집계에서 제외 */
       var k = [r.patient, r.admit, r.discharge].join('|');
       if (!seen[k] || String(r.ts || '') > String(seen[k].ts || '')) seen[k] = r;
     });
@@ -439,15 +513,19 @@
 
     var famBox;
     if (S.famState === 'ok') {
-      var rows = S.famRows || [];
-      var own = rows.filter(function (r) { return r.src !== 'form'; });
-      var forms = rows.filter(function (r) { return r.src === 'form'; });
-      var c = { '접수완료': 0, '서류제출': 0, '서류발급': 0, '보류': 0, '취소': 0 };
-      own.forEach(function (r) { var st = r.status || '접수완료'; if (c[st] === undefined) c[st] = 0; c[st]++; });
+      var rows = famActiveRows();   /* 휴지통(삭제) 건은 홈 요약에서 제외 */
+      var own = rows.filter(function (r) { return !famIsForm(r); });
+      var forms = rows.filter(famIsForm);
+      var c = { '접수완료': 0, '안내완료': 0, '간병중': 0, '서류제출완료': 0, '수수료입금완료': 0, '서류발급완료': 0, '보류': 0, '취소': 0 };
+      own.forEach(function (r) { var st = famStatus(r); if (c[st] === undefined) c[st] = 0; c[st]++; });
       var stt = famSettles();
       var feeSum = 0; stt.forEach(function (r) { feeSum += Number(digits(r.fee)) || 0; });
+      var stLine = '접수완료 ' + (c['접수완료'] || 0);
+      if (c['안내완료']) stLine += ' · 안내완료 ' + c['안내완료'];
+      if (c['간병중']) stLine += ' · 간병중 ' + c['간병중'];
+      stLine += ' · 보류 ' + (c['보류'] || 0);
       famBox = '<div class="card"><h2>가족간병 현황 <span class="badge b-done">실시간</span></h2><p class="csub">접수 ' + rows.length + '건 · 자체 접수 기준</p>'
-        + '<div class="sumline"><span class="sl-k">자체 접수</span><span class="sl-v">' + own.length + '건<em>접수완료 ' + (c['접수완료'] || 0) + ' · 보류 ' + (c['보류'] || 0) + '</em></span></div>'
+        + '<div class="sumline"><span class="sl-k">자체 접수</span><span class="sl-v">' + own.length + '건<em>' + stLine + '</em></span></div>'
         + '<div class="sumline"><span class="sl-k">1차 구글폼</span><span class="sl-v">' + forms.length + '건</span></div>'
         + '<div class="sumline"><span class="sl-k">퇴원 정산</span><span class="sl-v">' + stt.length + '건<em>수수료 ' + won(feeSum) + '</em></span></div>'
         + '<div style="margin-top:10px"><button type="button" class="btn soft sm" data-act="menu" data-menu="family">가족간병 관리 열기 →</button></div></div>';
@@ -479,13 +557,13 @@
     h += '<div class="card"><h2>최근 가족간병 접수</h2><p class="csub">가족간병 관리자에서 실시간으로 불러온 최근 접수입니다.</p>';
     if (S.famState !== 'ok') h += '<div class="muted" style="font-size:13px">' + (S.famState === 'loading' ? '불러오는 중…' : '가족간병 관리 연결 후 표시됩니다.') + '</div>';
     else {
-      var fr = (S.famRows || []).slice(0, 3);
+      var fr = famActiveRows().slice(0, 3);
       if (!fr.length) h += '<div class="empty">가족간병 접수가 없습니다.</div>';
       else {
         h += '<div class="mini-list">' + fr.map(function (r) {
           var isForm = r.src === 'form' || String(r.no || '').indexOf('폼') === 0;
           return '<div class="mini"><div class="mi"><b>' + esc(r.patient || '(환자명 없음)') + ' · ' + esc(r.insurer || '보험사 미정') + '</b><small>' + esc(r.hospital || '병원 미정') + (r.caregiver ? ' · 간병인 ' + esc(r.caregiver) : '') + (r.ts ? ' · ' + esc(String(r.ts).slice(0, 16)) : '') + '</small></div>'
-            + '<div class="mb">' + (isForm ? '<span class="badge b-form">1차 구글폼</span>' : sb(r.status || '접수완료')) + '</div></div>';
+            + '<div class="mb">' + (isForm ? '<span class="badge b-form">1차 구글폼</span>' : sb(famStatus(r))) + '</div></div>';
         }).join('') + '</div><div style="margin-top:10px"><button type="button" class="btn soft sm" data-act="menu" data-menu="family">가족간병 관리 열기 →</button></div>';
       }
     }
@@ -496,13 +574,33 @@
   /* ============================================================
      2. 가족간병 관리
      ============================================================ */
+  function famIsForm(r) { return r.src === 'form' || String(r.no || '').indexOf('폼') === 0; }
+  function famIsDeleted(r) { return (r.status || '') === '삭제'; }
+  var FAM_STS = ['안내완료', '간병중', '서류제출완료', '수수료입금완료', '서류발급완료', '보류', '취소'];   /* 필터 칩·카드 상태 변경용(접수완료 제외) */
+  /* 예전 이름으로 시트에 저장된 행도 확정 상태명과 같이 묶어 보이게 */
+  var FAM_STS_ALIAS = { '서류제출': '서류제출완료', '서류발급': '서류발급완료' };
+  function famStatus(r) { var st = (r && r.status) || '접수완료'; return FAM_STS_ALIAS[st] || st; }
+  /* 원터치 태그 — 관리 메모에 [태그] 토글로 넣고 뺍니다 */
+  var FAM_TAGS = [['설계사 소개', '🏷️ 설계사 소개'], ['입원 후 접수', '🏥 입원 후 접수']];
+  function famTagOn(memo, tag) { return String(memo || '').indexOf('[' + tag + ']') >= 0; }
+  function famToggleTag(memo, tag) {
+    var m = String(memo || ''), tok = '[' + tag + ']';
+    if (m.indexOf(tok) >= 0) return m.split(tok).join(' ').replace(/\s{2,}/g, ' ').trim();
+    m = m.trim();
+    return m ? m + ' ' + tok : tok;
+  }
+  function famActiveRows() { return (S.famRows || []).filter(function (r) { return !famIsDeleted(r); }); }
   function famFiltered() {
     var rows = S.famRows || [];
     var f = S.famFilter || 'all', q = String(S.famQ || '').trim().toLowerCase();
     return rows.filter(function (r) {
-      var isForm = r.src === 'form' || String(r.no || '').indexOf('폼') === 0;
-      if (f === 'form') { if (!isForm) return false; }
-      else if (f !== 'all') { if (isForm || (r.status || '접수완료') !== f) return false; }
+      var isForm = famIsForm(r), del = famIsDeleted(r);
+      if (f === 'trash') { if (!del) return false; }
+      else {
+        if (del) return false;   /* 기본 목록(전체·상태별·1차 구글폼)에서는 휴지통 건 제외 */
+        if (f === 'form') { if (!isForm) return false; }
+        else if (f !== 'all') { if (isForm || famStatus(r) !== f) return false; }
+      }
       if (q) {
         var hay = [r.no, r.patient, r.guardian, r.guardianTel, r.caregiver, r.careTel, r.hospital, r.room, r.insurer, r.route, r.memo, r.note].join(' ').toLowerCase();
         if (hay.indexOf(q) < 0) return false;
@@ -512,15 +610,40 @@
   }
   function famListHtml() {
     var rows = famFiltered();
-    if (!rows.length) return '<div class="empty">조건에 맞는 가족간병 접수가 없습니다.</div>';
-    return rows.map(famCard).join('');
+    /* 필터 칩 클릭은 목록만 다시 그리므로(refreshList) 휴지통 안내도 여기에 둡니다 */
+    var hint = S.famFilter === 'trash' ? '<p class="note" style="margin:0 0 10px">삭제한 접수건이 모이는 휴지통입니다. 카드의 <b>↩️ 복구</b>를 누르면 접수완료 상태로 되돌아갑니다.</p>' : '';
+    if (!rows.length) return hint + '<div class="empty">' + (S.famFilter === 'trash' ? '휴지통이 비어 있습니다.' : '조건에 맞는 가족간병 접수가 없습니다.') + '</div>';
+    return hint + famSelBarHtml(rows) + rows.map(famCard).join('');
+  }
+  /* 체크 선택 + 일괄 처리 막대 */
+  function famSelBarHtml(rows) {
+    var sel = rows.filter(function (r) { return S.famSel[String(r.no)]; });
+    var selectable = rows.filter(function (r) { return !famIsForm(r); });
+    var n = sel.length, isTrash = S.famFilter === 'trash';
+    var allOn = selectable.length > 0 && n === selectable.length;
+    var h = '<div class="selbar' + (n ? ' on' : '') + '">';
+    h += '<button type="button" class="btn line sm" data-act="fam-sel-all"' + (S.famBusy ? ' disabled' : '') + '>' + (allOn ? '전체 해제' : '전체 선택') + '</button>';
+    if (n) {
+      h += '<span class="seln">' + n + '건 선택됨</span>';
+      h += isTrash
+        ? '<button type="button" class="btn g sm" data-act="fam-sel-restore"' + (S.famBusy ? ' disabled' : '') + '>선택한 ' + n + '건 복구</button>'
+        : '<button type="button" class="btn danger sm" data-act="fam-sel-trash"' + (S.famBusy ? ' disabled' : '') + '>선택한 ' + n + '건 휴지통 이동</button>';
+    } else {
+      h += '<span class="selhint">카드를 체크하면 한 번에 처리할 수 있습니다.</span>';
+    }
+    h += '</div>';
+    return h;
   }
   function famCard(r) {
-    var isForm = r.src === 'form' || String(r.no || '').indexOf('폼') === 0;
+    var isForm = famIsForm(r);
+    var stShow = famIsDeleted(r) ? '삭제' : (isForm ? '' : famStatus(r));
+    var tagBadges = '';
+    if (!isForm) FAM_TAGS.forEach(function (tg) { if (famTagOn(r.memo, tg[0])) tagBadges += ' <span class="badge b-tag">' + tg[1] + '</span>'; });
     var h = '<div class="item">';
-    h += '<div class="it-top"><div><span class="it-name">' + esc(r.patient || '(환자명 없음)') + '</span> '
-      + (r.status ? sb(r.status) : '') + (isForm ? ' <span class="badge b-form">1차 구글폼</span>' : '')
-      + (r.insurer ? ' <span class="badge b-cat">' + esc(r.insurer) + '</span>' : '') + '</div>'
+    var chk = isForm ? '' : '<input type="checkbox" class="famChk" data-no="' + esc(r.no) + '"' + (S.famSel[String(r.no)] ? ' checked' : '') + ' aria-label="' + esc((r.patient || '접수건') + ' 선택') + '">';
+    h += '<div class="it-top"><div class="it-lead">' + chk + '<div><span class="it-name">' + esc(r.patient || '(환자명 없음)') + '</span> '
+      + (stShow ? sb(stShow) : '') + (isForm ? ' <span class="badge b-form">1차 구글폼</span>' : '')
+      + (r.insurer ? ' <span class="badge b-cat">' + esc(r.insurer) + '</span>' : '') + tagBadges + '</div></div>'
       + '<span class="it-no">' + esc(r.no || '') + '</span></div>';
     h += '<div class="it-sub">' + esc(r.ts || '') + (r.route ? ' · ' + esc(r.route) : '') + '</div>';
     h += '<div class="it-grid">';
@@ -545,6 +668,25 @@
     if (r.admitUrl) links.push('<a class="dl" href="' + esc(r.admitUrl) + '" target="_blank" rel="noopener">입퇴원확인서</a>');
     if (r.transferUrl) links.push('<a class="dl" href="' + esc(r.transferUrl) + '" target="_blank" rel="noopener">계좌이체증</a>');
     if (links.length) h += '<div class="it-links">' + links.join('') + '</div>';
+    /* 상태 변경 · 휴지통 삭제 · 복구 */
+    if (famIsDeleted(r)) {
+      h += '<div class="ctrl"><div class="ctrl-row"><span class="cl">관리</span><button type="button" class="btn g sm" data-act="fam-restore" data-no="' + esc(r.no) + '">↩️ 복구</button></div></div>';
+    } else if (!isForm) {
+      h += '<div class="ctrl">';
+      h += '<div class="ctrl-row"><span class="cl">상태</span><div class="chips sm">' + FAM_STS.map(function (st) {
+        return '<button type="button" data-act="fam-status" data-no="' + esc(r.no) + '" data-st="' + esc(st) + '" class="' + (famStatus(r) === st ? 'on' : '') + '">' + esc(st) + '</button>';
+      }).join('') + '</div></div>';
+      h += '<div class="ctrl-row"><span class="cl">태그</span><div class="chips sm">' + FAM_TAGS.map(function (tg) {
+        var on = famTagOn(r.memo, tg[0]);
+        return '<button type="button" data-act="fam-tag" data-no="' + esc(r.no) + '" data-tag="' + esc(tg[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '" class="' + (on ? 'on' : '') + '">' + tg[1] + '</button>';
+      }).join('') + '</div></div>';
+      var memoVal = (S.famMemoDraft && S.famMemoDraft[r.no] !== undefined) ? S.famMemoDraft[r.no] : (r.memo || '');
+      h += '<div class="ctrl-row memo-row"><span class="cl">메모</span><input type="text" class="famMemoIn" data-no="' + esc(r.no) + '" maxlength="500" placeholder="관리 메모 입력 (예: 12/22 입원 예정)" value="' + esc(memoVal) + '" aria-label="관리 메모"><button type="button" class="btn soft sm" data-act="fam-memo-save" data-no="' + esc(r.no) + '">저장</button></div>';
+      h += '<div class="ctrl-row"><span class="cl">관리</span><button type="button" class="btn danger sm" data-act="fam-delete" data-no="' + esc(r.no) + '">🗑️ 삭제</button></div>';
+      h += '</div>';
+    } else {
+      h += '<div class="it-act"><span class="it-act-note">1차 구글폼 응답은 상태 변경·삭제를 할 수 없습니다.</span></div>';
+    }
     h += '</div>';
     return h;
   }
@@ -564,7 +706,7 @@
       if (r.contractUrl) links.push('<a href="' + esc(r.contractUrl) + '" target="_blank" rel="noopener">계약서</a>');
       if (r.admitUrl) links.push('<a class="dl" href="' + esc(r.admitUrl) + '" target="_blank" rel="noopener">입퇴원확인서</a>');
       if (r.transferUrl) links.push('<a class="dl" href="' + esc(r.transferUrl) + '" target="_blank" rel="noopener">계좌이체증</a>');
-      h += '<div class="srow"><span class="sn">' + esc(r.patient || '-') + '</span>' + (r.status ? sb(r.status) : '')
+      h += '<div class="srow"><span class="sn">' + esc(r.patient || '-') + '</span>' + (r.status ? sb(FAM_STS_ALIAS[r.status] || r.status) : '')
         + '<span class="sd">' + esc(r.admit || '') + ' ~ ' + esc(r.discharge || '') + ' · ' + esc(r.days || '-') + '일'
         + (r.hospital ? ' · ' + esc(r.hospital) + (r.room ? ' ' + esc(r.room) : '') : '') + '</span>'
         + '<span class="sf">' + won(Number(digits(r.fee)) || 0) + '</span>'
@@ -597,19 +739,22 @@
       return h + '<div class="loading"><span class="sp"></span>가족간병 목록을 불러오는 중입니다…</div>';
     }
     var rows = S.famRows || [];
-    var own = rows.filter(function (r) { return r.src !== 'form'; });
-    var forms = rows.filter(function (r) { return r.src === 'form'; });
-    var sts = ['접수완료', '서류제출', '서류발급', '보류', '취소'];
-    var counts = { all: rows.length, form: forms.length };
-    own.forEach(function (r) { var st = r.status || '접수완료'; counts[st] = (counts[st] || 0) + 1; });
-    var items = [['all', '전체', counts.all], ['접수완료', '접수완료', counts['접수완료'] || 0], ['서류제출', '서류제출', counts['서류제출'] || 0],
-      ['서류발급', '서류발급', counts['서류발급'] || 0], ['보류', '보류', counts['보류'] || 0], ['취소', '취소', counts['취소'] || 0], ['form', '1차 구글폼', counts.form]];
+    var active = rows.filter(function (r) { return !famIsDeleted(r); });
+    var trash = rows.filter(famIsDeleted);
+    var own = active.filter(function (r) { return !famIsForm(r); });
+    var forms = active.filter(famIsForm);
+    var sts = FAM_STS;
+    var counts = { all: active.length, form: forms.length, trash: trash.length };
+    own.forEach(function (r) { var st = famStatus(r); counts[st] = (counts[st] || 0) + 1; });
+    var items = [['all', '전체', counts.all]]
+      .concat(FAM_STS.map(function (st) { return [st, st, counts[st] || 0]; }))
+      .concat([['form', '1차 구글폼', counts.form], ['trash', '🗑️ 휴지통', counts.trash]]);
     items.forEach(function (it) { it[3] = (S.famFilter === it[0]); });
     h += '<div class="filterbar">' + chipsHtml('fam', items) + '</div>';
     h += '<div class="toolrow"><div class="search">' + searchIcon() + '<input id="famQ" type="search" placeholder="환자 · 보호자 · 간병인 · 병원 · 접수번호 검색" value="' + esc(S.famQ) + '"></div></div>';
     h += '<div id="famList">' + famListHtml() + '</div>';
     h += settleSectionHtml();
-    h += '<p class="note">목록은 가족간병 관리자 화면과 같은 데이터를 읽기 전용으로 보여 줍니다. 상태 변경·서류 발급은 <a href="' + FAM_API + '?mode=admin" target="_blank" rel="noopener">기존 관리자</a>에서 하실 수 있습니다.</p>';
+    h += '<p class="note">목록 카드의 <b>🗑️ 삭제</b>로 접수건을 휴지통에 옮기고, <b>🗑️ 휴지통</b> 칩에서 <b>↩️ 복구</b>(접수완료)할 수 있습니다. 그 밖의 상태 변경·서류 발급은 <a href="' + FAM_API + '?mode=admin" target="_blank" rel="noopener">기존 관리자</a>에서 하실 수 있습니다.</p>';
     return h;
   }
 
@@ -908,7 +1053,7 @@
     } else {
       var feeAll = 0; stt.forEach(function (r) { feeAll += Number(digits(r.fee)) || 0; });
       h += '<div class="settle-list">' + stt.map(function (r) {
-        return '<div class="srow"><span class="sn">' + esc(r.patient || '-') + '</span>' + (r.status ? sb(r.status) : '')
+        return '<div class="srow"><span class="sn">' + esc(r.patient || '-') + '</span>' + (r.status ? sb(FAM_STS_ALIAS[r.status] || r.status) : '')
           + '<span class="sd">' + esc(r.admit || '') + ' ~ ' + esc(r.discharge || '') + ' · ' + esc(r.days || '-') + '일' + (r.careTotal && Number(digits(r.careTotal)) ? ' · 간병비 ' + won(Number(digits(r.careTotal))) : '') + '</span>'
           + '<span class="sf">' + won(Number(digits(r.fee)) || 0) + '</span></div>';
       }).join('') + '</div>'
@@ -1329,7 +1474,7 @@
       e.preventDefault(); setMenu(el.getAttribute('data-menu'));
     } else if (act === 'filter') {
       var grp = el.getAttribute('data-group'), val = el.getAttribute('data-val');
-      if (grp === 'fam') S.famFilter = val;
+      if (grp === 'fam') { S.famFilter = val; S.famSel = {}; }
       else if (grp === 'care') S.careFilter = val;
       else if (grp === 'docs') S.docsCat = val;
       else if (grp === 'ph') S.phCat = val;
@@ -1343,6 +1488,45 @@
       var v = $('view'); if (v) { try { window.scrollTo(0, 0); } catch (er) {} }
     } else if (act === 'fam-connect') {
       famConnect($('famPin') ? $('famPin').value : '');
+    } else if (act === 'fam-sel-all') {
+      var vis = famFiltered().filter(function (r) { return !famIsForm(r); });
+      var allOn = vis.length > 0 && vis.every(function (r) { return S.famSel[String(r.no)]; });
+      if (allOn) S.famSel = {};
+      else { var nm = {}; vis.forEach(function (r) { nm[String(r.no)] = true; }); S.famSel = nm; }
+      refreshList();
+    } else if (act === 'fam-sel-trash') {
+      var btar = famFiltered().filter(function (r) { return !famIsForm(r) && S.famSel[String(r.no)]; });
+      if (!btar.length) return;
+      if (!window.confirm('선택한 ' + btar.length + '건을 휴지통으로 옮길까요?')) return;
+      famBulkStatus(btar, '삭제', '선택한 ' + btar.length + '건을 휴지통으로 옮겼습니다.');
+    } else if (act === 'fam-sel-restore') {
+      var btar2 = famFiltered().filter(function (r) { return !famIsForm(r) && S.famSel[String(r.no)]; });
+      if (!btar2.length) return;
+      if (!window.confirm('선택한 ' + btar2.length + '건을 접수완료로 복구할까요?')) return;
+      famBulkStatus(btar2, '접수완료', '선택한 ' + btar2.length + '건을 접수완료로 복구했습니다.');
+    } else if (act === 'fam-memo-save') {
+      var mno = el.getAttribute('data-no'), minp = null, mins = document.querySelectorAll('.famMemoIn');
+      for (var mi = 0; mi < mins.length; mi++) if (String(mins[mi].getAttribute('data-no')) === String(mno)) minp = mins[mi];
+      famSaveMemo(mno, minp ? minp.value : ((S.famMemoDraft && S.famMemoDraft[mno]) || ''), el, '관리 메모를 저장했습니다.');
+    } else if (act === 'fam-tag') {
+      var tno = el.getAttribute('data-no'), ttag = el.getAttribute('data-tag') || '';
+      var tcur = null, tins = document.querySelectorAll('.famMemoIn');
+      for (var ti = 0; ti < tins.length; ti++) if (String(tins[ti].getAttribute('data-no')) === String(tno)) tcur = tins[ti].value;
+      if (tcur === null) tcur = (S.famMemoDraft && S.famMemoDraft[tno] !== undefined) ? S.famMemoDraft[tno] : '';
+      var tnew = famToggleTag(tcur, ttag);
+      famSaveMemo(tno, tnew, el, famTagOn(tnew, ttag) ? ('「' + ttag + '」 태그를 붙였습니다.') : ('「' + ttag + '」 태그를 뗐습니다.'));
+    } else if (act === 'fam-status') {
+      var sno = el.getAttribute('data-no'), sst = el.getAttribute('data-st');
+      for (var fi = 0; fi < S.famRows.length; fi++) {
+        if (String(S.famRows[fi].no) === String(sno) && famStatus(S.famRows[fi]) === sst) return;   /* 이미 같은 상태 */
+      }
+      famSetStatus(sno, sst, el, '상태를 ' + sst + (((sst.charCodeAt(sst.length - 1) - 0xAC00) % 28) ? '으로' : '로') + ' 바꿨습니다.');
+    } else if (act === 'fam-delete') {
+      var dno = el.getAttribute('data-no');
+      if (!window.confirm('이 접수건을 휴지통으로 옮길까요?')) return;
+      famSetStatus(dno, '삭제', el, '휴지통으로 옮겼습니다.');
+    } else if (act === 'fam-restore') {
+      famSetStatus(el.getAttribute('data-no'), '접수완료', el, '접수완료로 복구했습니다.');
     } else if (act === 'reload-family') {
       loadFamily();
     } else if (act === 'reload-care') {
@@ -1419,6 +1603,7 @@
   document.addEventListener('input', function (e) {
     var t = e.target; if (!t) return;
     if (t.id === 'famQ') { S.famQ = t.value; refreshList(); }
+    else if (t.classList && t.classList.contains('famMemoIn')) { if (!S.famMemoDraft) S.famMemoDraft = {}; S.famMemoDraft[String(t.getAttribute('data-no'))] = t.value; }
     else if (t.id === 'careQ') { S.careQ = t.value; refreshList(); }
     else if (t.id === 'docsQ') { S.docsQ = t.value; refreshList(); }
     else if (t.id === 'phQ') { S.phQ = t.value; refreshList(); }
@@ -1434,6 +1619,13 @@
 
   document.addEventListener('change', function (e) {
     var t = e.target;
+    if (t && t.classList && t.classList.contains('famChk')) {
+      var cno = String(t.getAttribute('data-no'));
+      if (!S.famSel) S.famSel = {};
+      if (t.checked) S.famSel[cno] = true; else delete S.famSel[cno];
+      refreshList();
+      return;
+    }
     if (t && t.classList && t.classList.contains('snsChk')) {
       var sid = t.getAttribute('data-id');
       if (!S.sns) return;
@@ -1453,6 +1645,11 @@
     }
     if (e.key === 'Enter' && e.target && e.target.id === 'pin') { e.preventDefault(); doLogin(); }
     if (e.key === 'Enter' && e.target && e.target.id === 'snsNew') { e.preventDefault(); var b = document.querySelector('[data-act="sns-add"]'); if (b) b.click(); }
+    if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('famMemoIn')) {
+      e.preventDefault();
+      var eno = String(e.target.getAttribute('data-no')), mbs = document.querySelectorAll('[data-act="fam-memo-save"]');
+      for (var mbi = 0; mbi < mbs.length; mbi++) if (String(mbs[mbi].getAttribute('data-no')) === eno) { mbs[mbi].click(); break; }
+    }
   });
 
   window.addEventListener('hashchange', function () {
