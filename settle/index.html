@@ -247,6 +247,13 @@
       font-variant-numeric:tabular-nums;white-space:nowrap;user-select:all;-webkit-user-select:all}
     .done-acc-holder{font-size:11px;font-weight:600;color:#9b8574}
     .done-note{margin:16px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7;text-align:left}
+    /* 2026-12-23 — 접수 완료 화면 뒤로가기 · 홈으로 버튼 */
+    .done-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .done-nav .submit{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:0;height:54px;
+      font-size:15.5px;line-height:1;text-decoration:none;white-space:nowrap}
+    @media (max-width:360px){
+      .done-nav .submit{font-size:14px;height:52px}
+    }
 
     /* ── 로딩 / 토스트 ── */
     .overlay{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(27,27,27,.55);display:flex;align-items:center;
@@ -515,6 +522,10 @@
     </div>
     <p class="done-note" id="done-note">입금이 확인되면 <b>효효간병이 발급하는 서류 일체</b>를 <b>이메일(또는 처음 신청할 때 체크하신 카톡)</b>으로 보내드립니다.</p>
     <button type="button" class="submit ghost" id="againBtn">새로 접수하기</button>
+    <div class="done-nav">
+      <button type="button" class="submit ghost" id="backBtn">← 뒤로가기</button>
+      <a class="submit ghost" id="homeBtn" href="/" target="_top">효효간병 홈으로</a>
+    </div>
   </div>
 </div>
 
@@ -1258,6 +1269,23 @@
   }
 
   /* ── 새로 접수 ── */
+  /* 2026-12-23 — 완료 화면 뒤로가기: 같은 사이트에서 온 경우에만 history.back(), 아니면 접수앱(/apply/)으로 */
+  function goBackSafe() {
+    var ref = '';
+    try { ref = document.referrer || ''; } catch (e) {}
+    var safe = false;
+    if (ref) {
+      try {
+        var u = new URL(ref, location.href);
+        safe = (u.origin === location.origin) || (/(^|\.)hyohyo\.co\.kr$/i.test(u.hostname));
+      } catch (e) { safe = false; }
+    }
+    if (safe && history.length > 1) {
+      try { history.back(); return; } catch (e) {}
+    }
+    location.href = '/apply/';
+  }
+
   function resetAll() {
     $('patient').value = '';
     $('tel').value = '';
@@ -1334,6 +1362,7 @@
     });
     $('appForm').addEventListener('submit', onSubmit);
     $('againBtn').addEventListener('click', resetAll);
+    $('backBtn').addEventListener('click', goBackSafe);
 
     if (hasServer() || IS_REMOTE) {
       serverRun('getWebAppConfig', [], applyConfig, function () {});
