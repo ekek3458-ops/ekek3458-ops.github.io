@@ -892,6 +892,7 @@
           <button data-st="서류발급" onclick="setFilter(this,'서류발급')">서류발급</button>
           <button data-st="보류" onclick="setFilter(this,'보류')">보류</button>
           <button data-st="취소" onclick="setFilter(this,'취소')">취소</button>
+          <button data-st="삭제" onclick="setFilter(this,'삭제')">🗑️ 휴지통</button>
         </div>
         <div class="filters kinds" id="admKinds">
           <button data-k="" class="on" onclick="setKind(this,'')">전체</button>
@@ -1504,13 +1505,15 @@ function resetApply(){
 /* ---------- check ---------- */
 function statusBadge(r){
   if (r && r.src === 'form') return '<span class="st form">기존 구글폼</span>';
-  return '<span class="st ' + statusClass(r ? r.status : '') + '">' + esc((r && r.status) || '접수완료') + '</span>';
+  var st = String((r && r.status) || '').trim() || '접수완료';
+  return '<span class="st ' + statusClass(st) + '">' + esc(st) + '</span>';
 }
 function statusClass(st){
+  st = String(st || '').trim();
   if (st === '서류발급') return 'done';
   if (st === '서류제출') return 'sub';
   if (st === '보류') return 'hold';
-  if (st === '취소') return 'cancel';
+  if (st === '취소' || st === '삭제') return 'cancel';
   return 'new';
 }
 function doCheck(){
@@ -1701,6 +1704,8 @@ function setKind(btn, k){
   renderAdmin();
 }
 function isSettleRow(r){ return r && r.src === 'settle'; }
+/* 휴지통(삭제) 건은 '삭제' 필터에서만 보입니다 (2026-12-23) */
+function isDeletedRow(r){ return String((r && r.status) || '').trim() === '삭제'; }
 function allAdminRows(){
   return (state.settleRows || []).concat(state.rows || []);
 }
@@ -1709,6 +1714,7 @@ function statCalc(){
   var month = today.slice(0,7);
   var t=0,m=0,d=0;
   allAdminRows().forEach(function(r){
+    if (isDeletedRow(r)) return;
     var day = String(r.ts||'').slice(0,10);
     if (day===today) t++;
     if (day.slice(0,7)===month) m++;
@@ -1722,17 +1728,29 @@ function statCalc(){
 function renderAdmin(){
   statCalc();
   var q = ($('admQ').value||'').trim().toLowerCase();
+  var isTrash = state.filter === '삭제';
   var list = allAdminRows().filter(function(r){
-    var isSettle = isSettleRow(r);
-    if (state.kfilter === 'settle' && !isSettle) return false;
-    if (state.kfilter === 'apply' && isSettle) return false;
-    if (state.filter && r.status !== state.filter) return false;
+    var isDel = isDeletedRow(r);
+    if (isTrash){
+      if (!isDel) return false;   /* 휴지통에서는 삭제 건만 */
+    } else {
+      if (isDel) return false;    /* 그 밖의 화면에서는 삭제 건을 완전히 숨김 */
+      var isSettle = isSettleRow(r);
+      if (state.kfilter === 'settle' && !isSettle) return false;
+      if (state.kfilter === 'apply' && isSettle) return false;
+      if (state.filter && String(r.status||'').trim() !== state.filter) return false;
+    }
     if (!q) return true;
     return [r.no,r.patient,r.caregiver,r.hospital,r.room,r.tel,r.depositor].join(' ').toLowerCase().indexOf(q)>=0;
   });
   list.sort(function(a,b){ return String(b.ts||'').localeCompare(String(a.ts||'')); });
   var el = $('admList');
   if (!list.length){
+    if (isTrash){
+      el.innerHTML = '<div class="empty"><b>휴지통이 비어 있습니다</b>'
+        + (q ? '검색어를 지우거나 다른 검색어로 찾아보세요.' : '삭제한 접수는 이 휴지통에서만 보입니다.') + '</div>';
+      return;
+    }
     el.innerHTML = '<div class="empty"><b>해당하는 접수가 없습니다</b>검색어나 필터를 바꿔 보세요.'
       + (state.kfilter === 'settle' && !state.settleLoaded ? '<br>퇴원 접수 목록을 불러오는 중입니다.' : '') + '</div>';
     return;
