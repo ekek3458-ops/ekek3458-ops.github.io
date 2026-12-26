@@ -467,7 +467,8 @@
 
   /* ---------- A4 캔버스 상수 ---------- */
   var W = 1654, H = 2339, M = 104, TW = W - 2*M;   /* A4 200dpi 비율 */
-  var INK = '#111827', LINE = '#2F3744', FILL = '#EEF3FA', BLUEINK = '#1A5CB8';
+  var INK = '#0A0A0B', LINE = '#111111', FILL = '#F3F4F6', BLUEINK = '#1A5CB8';
+  var GRID = 2.5, OUTER = 3.4, HEADBG = '#111111';   /* 2026-12-26 고대비 진한 스타일 */
   var FF = 'Pretendard, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif';
   var TASKS = [['meal','식사보조'],['activity','활동보조'],['toilet','배변보조'],['hygiene','위생보조'],['etc','기타']];
 
@@ -516,13 +517,13 @@
     sigDrawing = true;
     sigLast = sigPos(e);
     try{ sigCanvas.setPointerCapture(e.pointerId); }catch(err){}
-    sigCtx.strokeStyle = '#16202c';
-    sigCtx.fillStyle = '#16202c';
-    sigCtx.lineWidth = 4.2;
+    sigCtx.strokeStyle = '#0A0A0B';
+    sigCtx.fillStyle = '#0A0A0B';
+    sigCtx.lineWidth = 4.8;
     sigCtx.lineCap = 'round';
     sigCtx.lineJoin = 'round';
     sigCtx.beginPath();
-    sigCtx.arc(sigLast.x, sigLast.y, 2.0, 0, Math.PI * 2);
+    sigCtx.arc(sigLast.x, sigLast.y, 2.2, 0, Math.PI * 2);
     sigCtx.fill();
     sigHasInk = true;
   }
@@ -986,28 +987,34 @@
         var w = widths[ci];
         if(ci % 2 === 0){
           c.fillStyle = FILL; c.fillRect(x, y, w, rowH);
-          txt(c, r[ci], x + 22, vCenter(y, rowH, 25), { weight:600, size:25, maxWidth:w - 34 });
+          txt(c, r[ci], x + 22, vCenter(y, rowH, 25), { weight:800, size:25, maxWidth:w - 34 });
         } else {
-          txt(c, r[ci], x + 22, vCenter(y, rowH, 27), { weight:600, size:27, maxWidth:w - 40 });
+          txt(c, r[ci], x + 22, vCenter(y, rowH, 27), { weight:700, size:27, maxWidth:w - 40 });
         }
         x += w;
       }
     });
     var Ht = rows.length * rowH;
-    c.strokeStyle = LINE; c.lineWidth = 2.2;
-    for(var ri = 0; ri <= rows.length; ri++){
+    c.strokeStyle = LINE; c.lineCap = 'butt';
+    /* 내부 격자선 */
+    c.lineWidth = GRID;
+    for(var ri = 1; ri < rows.length; ri++){
       c.beginPath(); c.moveTo(M, top + ri * rowH); c.lineTo(M + totalW, top + ri * rowH); c.stroke();
     }
     var xl = M;
-    for(var ci = 0; ci <= widths.length; ci++){
+    for(var ci = 1; ci < widths.length; ci++){
+      xl += widths[ci - 1];
       c.beginPath(); c.moveTo(xl, top); c.lineTo(xl, top + Ht); c.stroke();
-      if(ci < widths.length) xl += widths[ci];
     }
+    /* 표 외곽선 */
+    c.lineWidth = OUTER;
+    c.strokeRect(M, top, totalW, Ht);
     return top + Ht;
   }
   function drawTaskBoxes(c, x, y, w, h, tasks){
     var fs = 23, box = 21, gap = 6, sepPad = 8;
-    c.font = '400 ' + fs + 'px ' + FF;
+    var fontTask = '600 ' + fs + 'px ' + FF;
+    c.font = fontTask;
     var total = 0, i;
     for(i = 0; i < TASKS.length; i++){
       total += box + gap + c.measureText(TASKS[i][1]).width;
@@ -1020,16 +1027,16 @@
       var key = TASKS[i][0], label = TASKS[i][1];
       var bx = cx, by = midY - box / 2;
       var on = !!tasks[key];
-      c.lineWidth = 2.2;
-      c.strokeStyle = on ? BLUEINK : '#1F2937';
+      c.lineWidth = on ? 2.8 : 2.4;
+      c.strokeStyle = on ? BLUEINK : LINE;
       c.strokeRect(bx, by, box, box);
       if(on){
-        c.strokeStyle = BLUEINK; c.lineWidth = 3.6; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.strokeStyle = BLUEINK; c.lineWidth = 4.0; c.lineCap = 'round'; c.lineJoin = 'round';
         c.beginPath();
         c.moveTo(bx + 4.5, by + 11.5); c.lineTo(bx + 9, by + 16.2); c.lineTo(bx + 17, by + 5.5);
         c.stroke();
       }
-      c.fillStyle = INK; c.font = '400 ' + fs + 'px ' + FF;
+      c.fillStyle = INK; c.font = fontTask;
       c.fillText(label, bx + box + gap, midY + 1);
       cx += box + gap + c.measureText(label).width;
       if(i < TASKS.length - 1){
@@ -1043,12 +1050,20 @@
     var cols = [150, 230, 160, 150, 756];
     var totalW = cols.reduce(function(a,b){ return a + b; }, 0);
     var headH = 64, rowH = 39, NROWS = 31;
-    c.fillStyle = FILL; c.fillRect(M, top, totalW, headH);
+    /* 표 머리: 진한 검정 바탕 + 흰 굵은 글씨 */
+    c.fillStyle = HEADBG; c.fillRect(M, top, totalW, headH);
     var heads = ['간병일자', '시작~종료 시간', '비운 시간', '하루 합계', '간병 업무'];
     var x = M, i;
     for(i = 0; i < heads.length; i++){
-      txt(c, heads[i], x + cols[i] / 2, vCenter(top, headH, 25), { weight:800, size:25, align:'center', maxWidth:cols[i] - 12 });
+      txt(c, heads[i], x + cols[i] / 2, vCenter(top, headH, 25), { weight:800, size:25, align:'center', color:'#FFFFFF', maxWidth:cols[i] - 12 });
       x += cols[i];
+    }
+    /* 머리 칸 구분선(흰색) */
+    c.strokeStyle = '#FFFFFF'; c.lineWidth = GRID; c.lineCap = 'butt';
+    x = M;
+    for(i = 1; i < cols.length; i++){
+      x += cols[i - 1];
+      c.beginPath(); c.moveTo(x, top); c.lineTo(x, top + headH); c.stroke();
     }
     for(var r = 0; r < NROWS; r++){
       var y = top + headH + r * rowH;
@@ -1060,26 +1075,28 @@
         var dtxt = (d.dailyText != null) ? d.dailyText : st.dailyText;
         var dtk = d.tasks || st.tasks;
         x = M;
-        txt(c, d.label, x + cols[0] / 2, vCenter(y, rowH, 24), { weight:600, size:24, align:'center' }); x += cols[0];
-        txt(c, tr, x + cols[1] / 2, vCenter(y, rowH, 23), { weight:400, size:23, align:'center', maxWidth:cols[1] - 8 }); x += cols[1];
-        txt(c, bl, x + cols[2] / 2, vCenter(y, rowH, 23), { weight:400, size:23, align:'center', maxWidth:cols[2] - 8 }); x += cols[2];
-        txt(c, dtxt, x + cols[3] / 2, vCenter(y, rowH, 23), { weight:600, size:23, align:'center', maxWidth:cols[3] - 8 }); x += cols[3];
+        txt(c, d.label, x + cols[0] / 2, vCenter(y, rowH, 24), { weight:700, size:24, align:'center' }); x += cols[0];
+        txt(c, tr, x + cols[1] / 2, vCenter(y, rowH, 23), { weight:600, size:23, align:'center', maxWidth:cols[1] - 8 }); x += cols[1];
+        txt(c, bl, x + cols[2] / 2, vCenter(y, rowH, 23), { weight:600, size:23, align:'center', maxWidth:cols[2] - 8 }); x += cols[2];
+        txt(c, dtxt, x + cols[3] / 2, vCenter(y, rowH, 23), { weight:700, size:23, align:'center', maxWidth:cols[3] - 8 }); x += cols[3];
         drawTaskBoxes(c, x, y, cols[4], rowH, dtk);
       }
     }
     var bottom = top + headH + NROWS * rowH;
-    c.strokeStyle = LINE; c.lineWidth = 2.2;
-    c.beginPath(); c.moveTo(M, top); c.lineTo(M + totalW, top); c.stroke();
-    c.beginPath(); c.moveTo(M, top + headH); c.lineTo(M + totalW, top + headH); c.stroke();
+    /* 내부 격자선 */
+    c.strokeStyle = LINE; c.lineWidth = GRID; c.lineCap = 'butt';
     for(var rr = 0; rr <= NROWS; rr++){
       var ly = top + headH + rr * rowH;
       c.beginPath(); c.moveTo(M, ly); c.lineTo(M + totalW, ly); c.stroke();
     }
     x = M;
-    for(i = 0; i <= cols.length; i++){
-      c.beginPath(); c.moveTo(x, top); c.lineTo(x, bottom); c.stroke();
-      if(i < cols.length) x += cols[i];
+    for(i = 1; i < cols.length; i++){
+      x += cols[i - 1];
+      c.beginPath(); c.moveTo(x, top + headH); c.lineTo(x, bottom); c.stroke();
     }
+    /* 표 외곽선 */
+    c.lineWidth = OUTER;
+    c.strokeRect(M, top, totalW, bottom - top);
     return bottom;
   }
   function sigBounds(){
@@ -1107,7 +1124,7 @@
     var dw = b.w * sc, dh = b.h * sc;
     c.drawImage(sigCanvas, b.x, b.y, b.w, b.h, x, bottom - dh, dw, dh);
     /* 서명 밑줄 */
-    c.strokeStyle = '#9CA3AF'; c.lineWidth = 2;
+    c.strokeStyle = '#374151'; c.lineWidth = 2.4;
     c.beginPath(); c.moveTo(x, bottom + 8); c.lineTo(x + maxW, bottom + 8); c.stroke();
   }
   function drawSealFallback(c, x, y, s){
@@ -1123,8 +1140,12 @@
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
 
-    /* 제목 */
-    txt(c, '간 병 일 지', W / 2, 158, { weight:800, size:60, align:'center' });
+    /* 제목: 파란 포인트 바 + 진한 검정 굵은 제목 */
+    c.fillStyle = BLUEINK;
+    c.fillRect(M, 104, 12, 60);
+    txt(c, '간 병 일 지', M + 32, 158, { weight:800, size:60 });
+    c.strokeStyle = LINE; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(M, 186); c.lineTo(W - M, 186); c.stroke();
 
     /* 1. 환자 인적사항 */
     sectionLabel(c, '1. 환자 인적사항', 246);
@@ -1144,9 +1165,11 @@
     sectionLabel(c, '3. 간병 업무 내역', 694);
     drawLogTable(c, 714, st);
 
-    /* 하단 사실확인 문구 */
-    txt(c, '본 간병일지는 작성자(간병인) 본인 작성 및 확인에 따른 것이며,', W / 2, 2052, { weight:600, size:25, align:'center' });
-    txt(c, '사실과 다를 경우 그 책임은 작성자에게 있습니다.', W / 2, 2086, { weight:600, size:25, align:'center' });
+    /* 하단 사실확인 문구: 파란 포인트 바 + 왼쪽 정렬 */
+    c.fillStyle = BLUEINK;
+    c.fillRect(M, 2022, 10, 78);
+    txt(c, '본 간병일지는 작성자(간병인) 본인 작성 및 확인에 따른 것이며,', M + 28, 2052, { weight:600, size:25 });
+    txt(c, '사실과 다를 경우 그 책임은 작성자에게 있습니다.', M + 28, 2086, { weight:600, size:25 });
 
     /* 작성일자 · 작성자 + 서명 */
     var x0 = 330;
@@ -1154,7 +1177,7 @@
     var authText = '작성자(간병인) : ' + st.cName;
     var aw = txt(c, authText, x0, 2200, { weight:600, size:28, maxWidth:460 });
     var sigX = x0 + aw + 26;
-    drawSignature(c, sigX, 2208, 290, 82);
+    drawSignature(c, sigX, 2210, 300, 60);   /* 서명이 위 작성일자 줄과 겹치지 않게 높이 60px */
 
     /* 효효간병 + 직인 */
     c.font = '800 38px ' + FF;
