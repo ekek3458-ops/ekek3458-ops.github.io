@@ -680,6 +680,7 @@
   .contact-btn.kakao:hover{background:#F7DE00}
   .contact-btn.tel{background:var(--ink);color:#fff}
   .contact-btn.tel:hover{background:var(--blue);border-color:var(--blue)}
+  .p-req{margin-top:12px;font-size:13.5px;color:#3B414B;line-height:1.6}
   .nw{white-space:nowrap}
 
   /* ---------- worklog (간병일지) ---------- */
@@ -705,46 +706,6 @@
     border-left:2px solid var(--yellow);padding-left:14px;
   }
   .log-note b{font-weight:700;color:var(--ink)}
-
-  /* ---------- 홍보지 6종 (접이식 details) ---------- */
-  .flyer{background:var(--blue-pale);border-top:1px solid var(--line);padding:clamp(16px,2.2vw,26px) 0}
-  .flyer-card{background:#fff;border:1px solid var(--line);padding:4px 20px;max-width:980px;margin:0 auto}
-  .flyer-details summary{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:16px 0;cursor:pointer;list-style:none;
-  }
-  .flyer-details summary::-webkit-details-marker{display:none}
-  .flyer-sum-txt b{display:block;font-size:17.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.35}
-  .flyer-sum-txt small{display:block;margin-top:3px;font-size:13px;color:var(--sub);line-height:1.5}
-  .flyer-sum-tog{flex:none;position:relative;width:30px;height:30px;border:1.5px solid var(--ink)}
-  .flyer-sum-tog::before,.flyer-sum-tog::after{content:"";position:absolute;top:50%;left:50%;background:var(--ink)}
-  .flyer-sum-tog::before{width:12px;height:1.5px;transform:translate(-50%,-50%)}
-  .flyer-sum-tog::after{width:1.5px;height:12px;transform:translate(-50%,-50%)}
-  .flyer-details[open] .flyer-sum-tog{background:var(--blue);border-color:var(--blue)}
-  .flyer-details[open] .flyer-sum-tog::before{background:#fff}
-  .flyer-details[open] .flyer-sum-tog::after{display:none}
-  .flyer-details[open] summary{padding-bottom:12px;border-bottom:1px solid var(--line)}
-  .fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
-  .fc-item{
-    display:flex;flex-direction:column;
-    background:#fff;border:1px solid var(--line);
-    transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
-  }
-  .fc-item:hover{border-color:var(--blue);box-shadow:0 8px 22px rgba(12,24,44,.10);transform:translateY(-2px)}
-  .fc-item:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-  .fc-thumb{
-    display:flex;align-items:center;justify-content:center;
-    height:300px;padding:14px;background:#F5F6F8;border-bottom:1px solid var(--line);
-  }
-  .fc-thumb img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 2px 8px rgba(12,24,44,.10)}
-  .fc-body{display:flex;flex-direction:column;flex:1 1 auto;padding:10px 12px 11px}
-  .fc-name{display:block;font-size:15px;font-weight:800;letter-spacing:-0.03em;line-height:1.3}
-  .fc-desc{display:block;margin-top:3px;font-size:12px;color:var(--sub);line-height:1.4;letter-spacing:0}
-  .fc-more{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:9px;font-size:12px;font-weight:800;color:var(--blue);letter-spacing:0}
-  .fc-more::after{content:"→"}
-  .flyer-card .fc-note{margin:14px 0 16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);letter-spacing:0;line-height:1.6}
-  .flyer-card .fc-note b{font-weight:800;color:var(--ink)}
-  .flyer-card .fc-note a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 
   /* ---------- bottom band ---------- */
   .band{background:var(--blue);color:#fff;padding:clamp(26px,3.2vw,40px) 0}
@@ -876,17 +837,6 @@
     .faq-note{margin-top:18px;font-size:13px}
     .log .file-acts.two{grid-template-columns:1fr;gap:8px}
     .log .file-acts.two .fbtn{padding:13px 14px;font-size:15px}
-    .flyer-card{padding:2px 14px}
-    .flyer-details summary{padding:14px 0}
-    .flyer-sum-txt b{font-size:16px}
-    .flyer-sum-txt small{font-size:12px}
-    .fc-grid{grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
-    .fc-thumb{height:146px;padding:8px}
-    .fc-body{padding:9px 9px 10px}
-    .fc-name{font-size:12.5px;line-height:1.32}
-    .fc-desc{margin-top:2px;font-size:11px;line-height:1.38}
-    .fc-more{padding-top:8px;font-size:11px}
-    .flyer-card .fc-note{margin:12px 0 14px;padding-top:10px;font-size:11.5px;line-height:1.55}
     .band-in{flex-direction:column;align-items:flex-start}
     .band .right{gap:12px;width:100%;align-items:flex-start}
     .band .tel small{text-align:left}
@@ -1585,6 +1535,7 @@
         <a class="contact-btn kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>카카오톡 제휴 상담</span></a>
         <a class="contact-btn tel" href="tel:01084772264"><i aria-hidden="true"></i><span>전화 제휴 상담 <span class="nw">010-8477-2264</span></span></a>
       </div>
+      <p class="p-req">홍보지가 필요하시면 카카오톡 채널이나 문자(010-8477-2264)로 요청해 주세요.</p>
     </div>
   </section>
 
@@ -1617,84 +1568,6 @@
         <b>프린터가 없으시면 카톡·문자(010-8477-2264)로 병원 팩스 번호를 알려 주세요. 팩스로 보내드립니다.</b>
       </p>
 
-    </div>
-  </section>
-
-  <!-- 홍보지 6종 (접이식) -->
-  <section class="flyer" id="flyer">
-    <div class="wrap">
-      <div class="flyer-card">
-        <details class="flyer-details" id="flyer-details">
-          <summary>
-            <span class="flyer-sum-txt"><b>홍보지 6종</b><small>보호자·고객님께 바로 전달하거나 인쇄해서 쓰실 수 있는 안내지입니다. 눌러서 펼치기</small></span>
-            <i class="flyer-sum-tog" aria-hidden="true"></i>
-          </summary>
-
-<div class="fc-grid">
-
-        <a class="fc-item" href="/flyer-preview.html?img=/files/%ED%9A%A8%ED%9A%A8%EA%B0%84%EB%B3%91_%ED%99%8D%EB%B3%B4%EC%A7%80_A4_%EC%BB%AC%EB%9F%AC.jpg&amp;title=A4%20%EC%BB%AC%EB%9F%AC">
-          <span class="fc-thumb"><img src="/files/thumbs/t-a4-color.jpg" alt="A4 컬러 홍보지" loading="lazy" decoding="async"></span>
-          <span class="fc-body">
-            <b class="fc-name">A4 · 컬러</b>
-            <span class="fc-desc">210×297mm · 인쇄용</span>
-            <span class="fc-more">크게 보기</span>
-          </span>
-        </a>
-
-        <a class="fc-item" href="/flyer-preview.html?img=/files/%ED%9A%A8%ED%9A%A8%EA%B0%84%EB%B3%91_%ED%99%8D%EB%B3%B4%EC%A7%80_A4_%EC%BB%AC%EB%9F%AC_2%EB%B6%84%ED%95%A0.jpg&amp;title=A4%20%EC%BB%AC%EB%9F%AC%202%EB%B6%84%ED%95%A0">
-          <span class="fc-thumb"><img src="/files/thumbs/t-a4-color-split.jpg" alt="A4 컬러 2분할 홍보지" loading="lazy" decoding="async"></span>
-          <span class="fc-body">
-            <b class="fc-name">A4 · 컬러 2분할</b>
-            <span class="fc-desc">한 장에 2장 · 반 잘라 사용</span>
-            <span class="fc-more">크게 보기</span>
-          </span>
-        </a>
-
-        <a class="fc-item" href="/flyer-preview.html?img=/files/%ED%9A%A8%ED%9A%A8%EA%B0%84%EB%B3%91_%ED%99%8D%EB%B3%B4%EC%A7%80_A4_%ED%9D%91%EB%B0%B1.jpg&amp;title=A4%20%ED%9D%91%EB%B0%B1">
-          <span class="fc-thumb"><img src="/files/thumbs/t-a4-bw.jpg" alt="A4 흑백 홍보지" loading="lazy" decoding="async"></span>
-          <span class="fc-body">
-            <b class="fc-name">A4 · 흑백</b>
-            <span class="fc-desc">복사기·레이저 인쇄 절약용</span>
-            <span class="fc-more">크게 보기</span>
-          </span>
-        </a>
-
-        <a class="fc-item" href="/flyer-preview.html?img=/files/%ED%9A%A8%ED%9A%A8%EA%B0%84%EB%B3%91_%ED%99%8D%EB%B3%B4%EC%A7%80_A4_%ED%9D%91%EB%B0%B1_2%EB%B6%84%ED%95%A0.jpg&amp;title=A4%20%ED%9D%91%EB%B0%B1%202%EB%B6%84%ED%95%A0">
-          <span class="fc-thumb"><img src="/files/thumbs/t-a4-bw-split.jpg" alt="A4 흑백 2분할 홍보지" loading="lazy" decoding="async"></span>
-          <span class="fc-body">
-            <b class="fc-name">A4 · 흑백 2분할</b>
-            <span class="fc-desc">한 장에 2장 · 흑백 인쇄용</span>
-            <span class="fc-more">크게 보기</span>
-          </span>
-        </a>
-
-        <a class="fc-item" href="/flyer-preview.html?img=/files/%ED%9A%A8%ED%9A%A8%EA%B0%84%EB%B3%91_%ED%99%8D%EB%B3%B4%EC%A7%80_%EA%B0%80%EC%A1%B1%EA%B0%84%EB%B3%91%EC%95%88%EB%82%B4%EA%B0%84%ED%8E%B8_B5_%EC%BB%AC%EB%9F%AC.png&amp;title=%EA%B0%80%EC%A1%B1%EA%B0%84%EB%B3%91%EC%95%88%EB%82%B4%20%EA%B0%84%ED%8E%B8%20%C2%B7%20%EC%BB%AC%EB%9F%AC">
-          <span class="fc-thumb"><img src="/files/thumbs/t-designer-color.jpg" alt="가족간병안내 간편 컬러 홍보지 (B5)" loading="lazy" decoding="async"></span>
-          <span class="fc-body">
-            <b class="fc-name">가족간병안내 간편 · 컬러</b>
-            <span class="fc-desc">182×257mm (B5) · 인쇄용</span>
-            <span class="fc-more">크게 보기</span>
-          </span>
-        </a>
-
-        <a class="fc-item" href="/flyer-preview.html?img=/files/%ED%9A%A8%ED%9A%A8%EA%B0%84%EB%B3%91_%ED%99%8D%EB%B3%B4%EC%A7%80_%EA%B0%80%EC%A1%B1%EA%B0%84%EB%B3%91%EC%95%88%EB%82%B4%EA%B0%84%ED%8E%B8_B5_%ED%9D%91%EB%B0%B1.png&amp;title=%EA%B0%80%EC%A1%B1%EA%B0%84%EB%B3%91%EC%95%88%EB%82%B4%20%EA%B0%84%ED%8E%B8%20%C2%B7%20%ED%9D%91%EB%B0%B1">
-          <span class="fc-thumb"><img src="/files/thumbs/t-designer-bw.jpg" alt="가족간병안내 간편 흑백 홍보지 (B5)" loading="lazy" decoding="async"></span>
-          <span class="fc-body">
-            <b class="fc-name">가족간병안내 간편 · 흑백</b>
-            <span class="fc-desc">182×257mm (B5) · 흑백 인쇄용</span>
-            <span class="fc-more">크게 보기</span>
-          </span>
-        </a>
-
-        </div>
-
-          <p class="fc-note">
-          카드를 누르면 사방 여백이 있는 미리보기로 열립니다. 폰으로 캡처해 바로 보내실 수 있어요.<br>
-          인쇄하실 때는 용지 크기를 카드에 적힌 규격대로(A4 또는 B5), 배율 ‘실제 크기 100%’로 설정해 주세요. 2분할은 반으로 잘라 쓰시면 됩니다.<br>
-          <b>고화질 원본 파일이 필요하시면 <a href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널</a> 또는 <a href="tel:01084772264">전화(010-8477-2264)</a>로 요청해 주세요.</b>
-        </p>
-        </details>
-      </div>
     </div>
   </section>
 
@@ -1740,7 +1613,6 @@
           <a href="#faq">자주 묻는 질문</a>
           <a href="#partner">제휴 문의</a>
           <a href="#worklog">간병일지</a>
-          <a href="#flyer">홍보지</a>
         </nav>
         <div class="ft-links">
           <a href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널</a>
@@ -1817,14 +1689,6 @@
       }
       moreBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
-  }
-
-  // 홍보지 접이식: #flyer 주소로 들어오면 펼치기
-  var flyerDetails = document.getElementById('flyer-details');
-  if(flyerDetails){
-    var openFlyer = function(){ if(location.hash === '#flyer') flyerDetails.open = true; };
-    window.addEventListener('hashchange', openFlyer);
-    openFlyer();
   }
 
 })();
