@@ -249,7 +249,7 @@
     -webkit-font-smoothing:antialiased;
     scroll-behavior:smooth;
   }
-  section[id],div[id]{scroll-margin-top:88px}
+  section[id],div[id]{scroll-margin-top:84px}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
   h1,h2,h3,p{margin:0}
@@ -264,48 +264,38 @@
     backdrop-filter:saturate(180%) blur(8px);
   }
   .hd-in{
-    display:flex;align-items:center;justify-content:space-between;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
     height:70px;
   }
-  .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
-  .brand b{font-size:21px;font-weight:800;letter-spacing:-0.03em}
+  .brand{display:flex;align-items:baseline;gap:10px;min-width:0;flex:none}
+  .brand b{font-size:21px;font-weight:800;letter-spacing:-0.03em;white-space:nowrap}
   .brand span{
-    font-size:12.5px;color:var(--sub);letter-spacing:.02em;
-    padding-left:12px;border-left:1px solid var(--line);
+    font-size:12.5px;color:var(--sub);letter-spacing:.01em;
+    padding-left:12px;border-left:1px solid var(--line);white-space:nowrap;
   }
-  .brand span.brand-tag{color:var(--ink);font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
-  .brand span.brand-tag i{font-style:normal;color:var(--blue);padding:0 3px}
-  .hd-nav{display:flex;align-items:center;gap:16px}
-  .hd-nav a.nav-link{font-size:14.5px;color:var(--sub);font-weight:600;white-space:nowrap}
+  .hd-nav{display:flex;align-items:center;gap:20px;flex:none}
+  .hd-nav a.nav-link{font-size:14.5px;color:var(--sub);font-weight:700;white-space:nowrap}
   .hd-nav a.nav-link:hover{color:var(--ink)}
-  /* 2026-12-18 — 대표 탭 2개(가족간병서류발급 · 병원동행) 나란히 강조 */
-  .hd-nav a.nav-link.nav-new{background:var(--blue);color:#fff;padding:8px 13px;letter-spacing:-0.02em;font-weight:700}
-  .hd-nav a.nav-link.nav-new:hover{background:var(--blue-deep);color:#fff}
-  .hd-nav a.nav-link.nav-care{background:var(--ink);color:#fff;padding:8px 13px;letter-spacing:-0.02em;font-weight:700}
-  .hd-nav a.nav-link.nav-care:hover{background:#000;color:var(--yellow)}
-  .btn-kakao{
-    display:inline-flex;align-items:center;gap:9px;
+  .btn-apply{
+    display:inline-flex;align-items:center;gap:8px;
     background:var(--blue);color:#fff;
-    font-size:14.5px;font-weight:700;letter-spacing:-0.01em;
-    padding:11px 19px;white-space:nowrap;
+    font-size:14.5px;font-weight:800;letter-spacing:-0.01em;
+    padding:10px 18px;white-space:nowrap;
   }
-  .btn-kakao::before{
-    content:"";width:6px;height:6px;background:var(--yellow);flex:none;
-  }
-  .btn-kakao:hover{background:var(--blue-deep)}
+  .btn-apply::after{content:"→";font-weight:400}
+  .btn-apply:hover{background:var(--blue-deep)}
 
-  /* 2026-12-18 — 모바일 가로 스크롤 메뉴 */
+  /* 모바일 가로 스크롤 메뉴 */
   .m-nav-wrap{display:none}
   .m-nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .m-nav::-webkit-scrollbar{display:none}
   .m-nav a{
-    flex:none;padding:8px 12px;border:1px solid var(--line);
+    flex:none;padding:7px 11px;border:1px solid var(--line);
     background:var(--blue-pale);color:var(--blue-deep);
     font-size:13px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;
   }
   .m-nav a.m-hot{background:var(--ink);border-color:var(--ink);color:var(--yellow)}
   .m-nav a.m-new{background:var(--blue);border-color:var(--blue);color:#fff}
-  .m-nav a.m-care{background:var(--ink);border-color:var(--ink);color:#fff}
 
   /* ---------- shared bits ---------- */
   .tick{display:inline-flex;gap:3px;align-items:center}
@@ -314,136 +304,55 @@
   .tick i:nth-child(2){width:11px;background:var(--yellow)}
   .tick i:nth-child(3){width:7px;background:var(--orange)}
 
-  .sec{padding:clamp(56px,7vw,100px) 0;border-top:1px solid var(--line)}
+  .sec{padding:clamp(42px,5vw,72px) 0;border-top:1px solid var(--line)}
   .sec-head{
-    display:grid;grid-template-columns:1.1fr .9fr;gap:36px;
-    align-items:end;margin-bottom:clamp(30px,4vw,54px);
+    display:grid;grid-template-columns:1.1fr .9fr;gap:28px;
+    align-items:end;margin-bottom:clamp(22px,2.8vw,36px);
   }
   .eyebrow{
     display:flex;align-items:center;gap:12px;
-    font-size:13px;font-weight:800;letter-spacing:.16em;
+    font-size:12.5px;font-weight:800;letter-spacing:.16em;
     color:var(--blue);text-transform:uppercase;
   }
   .eyebrow em{font-style:normal;color:var(--ink)}
   h2{
-    font-size:clamp(30px,3.6vw,46px);
-    font-weight:800;line-height:1.15;letter-spacing:-0.035em;
-    margin-top:14px;
+    font-size:clamp(28px,3.2vw,42px);
+    font-weight:800;line-height:1.16;letter-spacing:-0.035em;
+    margin-top:10px;
   }
-  .sec-sub{font-size:17.5px;color:var(--sub);line-height:1.68;max-width:40ch}
+  .sec-sub{font-size:16.5px;color:var(--sub);line-height:1.62;max-width:44ch}
   .sec-sub b{color:var(--ink);font-weight:600}
 
-  /* ---------- top band ---------- */
-  .topband{background:var(--ink);color:#fff;border-bottom:3px solid var(--yellow)}
-  .tb-in{
-    display:flex;align-items:center;gap:clamp(10px,1.4vw,16px);flex-wrap:wrap;
-    padding-top:clamp(11px,1.2vw,14px);padding-bottom:clamp(11px,1.2vw,14px);
-  }
-  .tb-k{
-    display:inline-flex;align-items:center;gap:10px;
-    font-size:clamp(17px,1.9vw,21px);font-weight:800;
-    letter-spacing:-0.02em;color:var(--yellow);white-space:nowrap;
-  }
-  .tb-k i{width:8px;height:8px;background:var(--yellow);display:block;flex:none}
-  .tb-k em{font-style:normal;color:#fff;opacity:.55;font-weight:600}
-  .tb-t{font-size:clamp(13px,1.35vw,16px);font-weight:600;color:#E6EAF0;letter-spacing:-0.01em}
-
   /* ---------- hero ---------- */
-  .hero{padding:clamp(36px,5vw,68px) 0 clamp(48px,6vw,80px)}
-  .hero-top{
-    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
-    gap:12px 18px;font-size:13.5px;letter-spacing:.02em;color:var(--sub);
-    padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,32px);
+  .hero{padding:clamp(28px,3.8vw,54px) 0 clamp(34px,4.2vw,58px)}
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+    gap:clamp(26px,4vw,56px);align-items:center;
   }
-  .hero-top .ht-label{font-size:13.5px;letter-spacing:.04em;flex:none}
-  .badge{
-    display:inline-flex;align-items:flex-start;gap:10px;max-width:100%;
-    background:#FEE500;color:#111;
-    font-size:18px;font-weight:800;letter-spacing:-0.01em;line-height:1.3;
-    padding:12px 20px;
+  .hero-main{min-width:0}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--blue-pale);border:1px solid #C9DBF2;color:var(--blue-deep);
+    font-size:13.5px;font-weight:800;letter-spacing:-0.01em;
+    padding:7px 12px;line-height:1.4;
   }
-  .badge i{width:9px;height:9px;background:#111;display:block;flex:none;margin-top:8px}
-  .badge .bx{display:block}
-  .badge .bx em{font-style:normal;font-weight:600;font-size:15.5px;letter-spacing:-0.01em;margin-left:7px;color:#111}
+  .hero-eyebrow i{width:7px;height:7px;background:var(--blue);display:block;flex:none}
   h1{
-    margin-top:0;margin-bottom:16px;
-    font-size:clamp(36px,5vw,68px);
-    line-height:1.07;letter-spacing:-0.045em;font-weight:800;
+    margin-top:16px;margin-bottom:14px;
+    font-size:clamp(34px,4.6vw,60px);
+    line-height:1.08;letter-spacing:-0.045em;font-weight:800;
     word-break:keep-all;
   }
   h1 .dot{color:var(--blue)}
   .hero-sub{
-    font-size:clamp(16.5px,1.65vw,20px);
-    line-height:1.68;color:#3B414B;max-width:52ch;letter-spacing:-0.015em;
+    font-size:clamp(16.5px,1.5vw,19px);
+    line-height:1.62;color:#3B414B;max-width:46ch;letter-spacing:-0.015em;
   }
   .hero-sub b{font-weight:700;color:var(--ink)}
-
-  /* 2026-12-18 — 핵심 포인트 4가지 (접수 CTA 아래 배치) */
-  .points{
-    display:grid;grid-template-columns:1.32fr 1fr 1fr 1fr;gap:10px;
-    margin-top:clamp(30px,3.4vw,44px);
-  }
-  .point{
-    display:flex;flex-direction:column;gap:6px;min-width:0;
-    padding:18px 18px 16px;border:1px solid var(--line);background:#fff;
-  }
-  .point .p-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:22px}
-  .point .p-no{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:22px;height:22px;background:var(--blue-pale);color:var(--blue-deep);
-    font-size:11.5px;font-weight:800;letter-spacing:0;flex:none;
-  }
-  .point .p-tag{
-    font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;
-    background:var(--yellow);color:#1A1200;padding:3px 7px;line-height:1.2;
-  }
-  .point b{font-size:clamp(16px,1.35vw,18.5px);font-weight:800;letter-spacing:-0.03em;line-height:1.32;word-break:keep-all}
-  .point small{font-size:13.5px;color:var(--sub);line-height:1.55;letter-spacing:-0.01em;word-break:keep-all}
-  .point.main{background:var(--ink);border-color:var(--ink);color:#fff}
-  .point.main .p-no{background:var(--yellow);color:#1A1200}
-  .point.main small{color:#C7CED8}
-
-  .keynote{
-    margin-top:clamp(30px,3.6vw,46px);
-    background:var(--ink);color:#fff;
-    padding:clamp(22px,2.6vw,30px) clamp(22px,2.8vw,34px);
-    display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.4vw,34px);
-    align-items:start;
-  }
-  .kn-lab{
-    display:inline-flex;align-items:center;gap:10px;
-    font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--yellow);
-    white-space:nowrap;padding-top:6px;
-  }
-  .kn-lab i{width:7px;height:7px;background:var(--yellow);display:block;flex:none}
-  .kn-txt{
-    font-size:clamp(16.5px,1.55vw,19.5px);
-    line-height:1.58;letter-spacing:-0.02em;color:#EDF0F4;
-  }
-  .kn-txt b{color:#fff;font-weight:800}
-  .kn-txt em{font-style:normal;color:var(--yellow);font-weight:800}
-  .kn-sub{display:block;margin-top:4px;color:#AEB6C1;font-weight:400}
-  .kn-sub .kn-easy{color:var(--yellow);font-weight:800}
-  .kn-sub .kn-tel{color:#fff;font-weight:800}
-  .kn-ex{
-    display:inline-flex;align-items:center;gap:8px;margin-top:12px;
-    background:var(--yellow);color:#1A1200;
-    font-size:15px;font-weight:800;letter-spacing:-0.02em;
-    padding:11px 17px;
-  }
-  .kn-ex:hover{background:#fff}
-  .kn-txt .kn-kakao{
-    display:inline-block;white-space:nowrap;
-    background:#FEE500;color:#191919;font-weight:800;
-    padding:1px 7px 2px;margin:0 2px;
-  }
-  .nw{white-space:nowrap}
-
-  .cta-row{display:grid;grid-template-columns:minmax(0,640px);gap:12px;margin-top:clamp(26px,3vw,34px)}
-  .cta-row .btn{min-width:0}
+  .cta-row{margin-top:clamp(20px,2.4vw,28px);max-width:560px}
   .btn{
     display:flex;flex-direction:column;justify-content:center;gap:4px;
-    padding:18px 24px;min-width:250px;
+    padding:18px 24px;
     font-size:17px;font-weight:800;letter-spacing:-0.02em;
     border:1.5px solid var(--ink);background:#fff;color:var(--ink);
     transition:background .15s,color .15s,border-color .15s;
@@ -452,104 +361,80 @@
   .btn span{display:flex;align-items:center;gap:10px}
   .btn span::after{content:"→";font-weight:400;font-size:15px;margin-left:auto}
   .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-  .btn.primary small{opacity:.8}
+  .btn.primary small{opacity:.85}
   .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
   .btn.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
-  .cta-more{
-    display:inline-flex;align-items:center;gap:9px;
-    font-size:15px;font-weight:800;color:var(--blue-deep);
-    justify-self:start;margin-top:6px;
-    border-bottom:1.5px solid var(--blue);padding-bottom:3px;
-    white-space:nowrap;
-  }
-  .cta-more::after{content:"↓";font-weight:400}
-  .cta-more:hover{color:var(--ink);border-color:var(--ink)}
-  .btn.sub{
-    min-width:0;padding:14px 20px;font-size:15.5px;
-    background:var(--blue-pale);border-color:#C9DBF2;color:var(--blue-deep);
-  }
-  .btn.sub small{font-size:12.5px;opacity:1;color:#5C7FA8}
-  .btn.sub span::after{font-size:14px}
-  .btn.sub:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-  .btn.sub:hover small{color:rgba(255,255,255,.85)}
-
-  /* 2026-12-11 — 히어로 버튼 가운데 정렬 · 화살표 확대 · 버튼 크기 업 */
   .btn-hero{
-    padding:28px 30px;gap:10px;
+    padding:24px 28px;gap:8px;
     text-align:center;align-items:center;justify-content:center;
     box-shadow:0 10px 24px rgba(45,123,223,.22);
   }
   .btn-hero span{
     width:100%;display:inline-flex;align-items:center;justify-content:center;
-    gap:12px;font-size:27px;letter-spacing:-0.03em;
+    gap:12px;font-size:clamp(22px,2.2vw,27px);letter-spacing:-0.03em;
   }
-  .btn-hero span::after{
-    content:"→";margin-left:8px;
-    font-size:32px;font-weight:800;line-height:1;
-  }
+  .btn-hero span::after{content:"→";margin-left:6px;font-size:1.15em;font-weight:800;line-height:1}
   .btn.primary.btn-hero small{
     width:100%;text-align:center;
-    font-size:20px;font-weight:800;color:#fff;opacity:1;letter-spacing:-0.02em;line-height:1.4;white-space:nowrap;word-break:keep-all;
+    font-size:17px;font-weight:800;color:#fff;opacity:1;letter-spacing:-0.02em;line-height:1.4;
   }
-  .btn.primary.btn-hero small b{font-weight:800;white-space:nowrap}
 
-  /* 2026-12-13 — 재방문 고객용 보조 버튼 2개(2칸) */
-  .cta-sub{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
-  .btn.aux{
-    min-width:0;padding:15px 14px;
-    align-items:center;justify-content:center;text-align:center;
-    background:#fff;border:1.5px solid var(--ink);color:var(--ink);
-    font-size:16px;letter-spacing:-0.03em;
+  /* 히어로 보조 링크 (한 가지 색으로 통일) */
+  .hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;max-width:560px}
+  .hero-links a{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:9px 13px;border:1.5px solid var(--line);background:#fff;
+    font-size:14.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);white-space:nowrap;
+    transition:border-color .15s,background .15s,color .15s;
   }
-  .btn.aux span{
-    justify-content:center;gap:0;
-    width:100%;font-size:inherit;line-height:1.32;text-align:center;
-  }
-  .btn.aux span::after{content:none;display:none}
-  .btn.aux:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .hero-links a:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+  .hero-links a i{width:7px;height:7px;display:block;flex:none;background:var(--blue)}
+  .hero-links a.kakao i{background:#FEE500;border:1px solid #191919}
 
-  /* 2026-12-18 — 카카오톡·전화 상담 동선 */
-  .contact-row{
-    display:grid;grid-template-columns:1fr 1fr;gap:10px;
-    max-width:640px;margin-top:12px;
-  }
-  .contact-btn{
-    display:flex;align-items:center;justify-content:center;gap:9px;
-    min-width:0;padding:15px 14px;border:1.5px solid var(--ink);
-    background:#fff;color:var(--ink);
-    font-size:15.5px;font-weight:800;letter-spacing:-0.02em;
-    transition:background .15s,color .15s,border-color .15s;
-  }
-  .contact-btn i{width:8px;height:8px;background:currentColor;display:block;flex:none}
-  .contact-btn span{line-height:1.3;text-align:center;word-break:keep-all}
-  .contact-btn.kakao{background:#FEE500;border-color:#191919;color:#191919}
-  .contact-btn.kakao:hover{background:#F7DE00}
-  .contact-btn.tel{background:var(--ink);color:#fff}
-  .contact-btn.tel:hover{background:var(--blue);border-color:var(--blue)}
-
-  /* 2026-12-11 — 간병비 안내문 + 카카오톡 1:1 상담 */
-  .micro-row{
-    display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap;
-    margin-top:22px;
-  }
-  .micro{
-    flex:1 1 360px;margin-top:0;font-size:15px;color:var(--sub);line-height:1.7;
-    max-width:64ch;
-  }
+  .micro-row{margin-top:16px;max-width:560px}
+  .micro{font-size:14.5px;color:var(--sub);line-height:1.65}
   .micro b{color:var(--ink);font-weight:600}
   .micro .hl{
     font-style:normal;font-weight:800;color:var(--ink);
     box-shadow:inset 0 -0.55em 0 rgba(252,226,135,.55);
   }
+  .easy-note{
+    margin-top:12px;border:1px solid #E9E2CE;background:var(--cream);
+    padding:11px 14px;font-size:14px;color:#3B414B;line-height:1.6;max-width:560px;
+  }
+  .easy-note b{color:var(--ink);font-weight:800}
+  .easy-note a{color:var(--blue-deep);font-weight:800;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+
+  .hero-panel{
+    border:1px solid var(--line);border-top:4px solid var(--ink);
+    background:#fff;padding:clamp(18px,2.2vw,26px);min-width:0;
+  }
+  .hp-label{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
+  .hp-label i{width:7px;height:7px;background:var(--yellow);display:block;flex:none}
+  .hp-list{list-style:none;margin:6px 0 0;padding:0}
+  .hp-list li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+  .hp-list li:last-child{border-bottom:0;padding-bottom:4px}
+  .hp-no{
+    flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--ink);color:var(--yellow);font-size:12px;font-weight:800;letter-spacing:.02em;
+  }
+  .hp-t{min-width:0}
+  .hp-t b{display:block;font-size:clamp(16.5px,1.45vw,19px);font-weight:800;letter-spacing:-0.03em;line-height:1.35}
+  .hp-t small{display:block;margin-top:2px;font-size:13.5px;color:var(--sub);line-height:1.55}
+  .hp-foot{
+    margin-top:8px;background:var(--blue-pale);border-left:3px solid var(--blue);
+    padding:10px 12px;font-size:13px;color:#3B414B;line-height:1.55;
+  }
+  .hp-foot b{color:var(--ink)}
 
   /* ---------- 01 이용 절차 5단계 ---------- */
   .steps{
     list-style:none;margin:0;padding:0;
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;
   }
   .step{
-    display:flex;flex-direction:column;gap:10px;min-width:0;
-    padding:22px 18px 20px;border:1px solid var(--line);border-top:3px solid var(--blue);
+    display:flex;flex-direction:column;gap:8px;min-width:0;
+    padding:18px 15px 16px;border:1px solid var(--line);border-top:3px solid var(--blue);
     background:#fff;
   }
   .step.first{background:var(--blue-pale);border-top-color:var(--ink)}
@@ -557,339 +442,136 @@
     display:flex;align-items:center;flex-wrap:wrap;gap:5px;
     font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--blue-deep);
   }
-  .step .s-no b{font-size:32px;line-height:1;font-weight:800;letter-spacing:-0.04em;color:var(--blue)}
+  .step .s-no b{font-size:26px;line-height:1;font-weight:800;letter-spacing:-0.04em;color:var(--blue)}
   .step.first .s-no b{color:var(--ink)}
   .step .s-tag{
     font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;
     background:var(--yellow);color:#1A1200;padding:2px 6px;margin-left:2px;
   }
-  .step h3{font-size:17px;font-weight:800;letter-spacing:-0.03em;line-height:1.35;word-break:keep-all}
+  .step h3{font-size:16px;font-weight:800;letter-spacing:-0.03em;line-height:1.35;word-break:keep-all}
   .step .s-need{
-    font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--sub);
-    padding-top:9px;border-top:1px solid var(--line);
+    font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--sub);
+    padding-top:8px;border-top:1px solid var(--line);
   }
   .step.first .s-need{border-top-color:#C9DBF2}
-  .step ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .step li{position:relative;padding-left:12px;font-size:14px;line-height:1.55;color:#3B414B;word-break:keep-all}
+  .step ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .step li{position:relative;padding-left:11px;font-size:13.5px;line-height:1.52;color:#3B414B;word-break:keep-all}
   .step li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;background:var(--blue)}
 
   /* ---------- 02 이용 수수료 ---------- */
-  .fee-top{display:grid;grid-template-columns:.92fr 1.08fr;gap:14px;align-items:stretch}
+  .fee-top{display:grid;grid-template-columns:.92fr 1.08fr;gap:12px;align-items:stretch}
   .fee-formula{
-    background:var(--ink);color:#fff;padding:clamp(22px,2.4vw,28px);
+    background:var(--ink);color:#fff;padding:clamp(18px,2vw,24px);
     display:flex;flex-direction:column;justify-content:center;
   }
-  .fee-formula .ff-lab{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--yellow)}
+  .fee-formula .ff-lab{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--yellow)}
   .fee-formula .ff-eq{
-    margin-top:12px;font-size:clamp(18px,1.85vw,23px);font-weight:800;
+    margin-top:10px;font-size:clamp(17px,1.7vw,21px);font-weight:800;
     letter-spacing:-0.03em;line-height:1.45;
   }
   .fee-formula .ff-eq b{
-    display:block;margin-top:8px;font-size:clamp(26px,3vw,38px);line-height:1.15;
+    display:block;margin-top:6px;font-size:clamp(24px,2.6vw,32px);line-height:1.15;
     color:var(--yellow);letter-spacing:-0.04em;
   }
-  .fee-formula .ff-note{margin-top:12px;font-size:14px;line-height:1.65;color:#C7CED8}
+  .fee-formula .ff-note{margin-top:10px;font-size:13.5px;line-height:1.6;color:#C7CED8}
   .fee-examples{
-    border:1px solid var(--line);background:#fff;padding:18px 16px;
+    border:1px solid var(--line);background:#fff;padding:14px 14px;
     display:flex;flex-direction:column;
   }
-  .fee-examples .fe-lab{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--blue-deep)}
-  .fee-table{width:100%;max-width:520px;border-collapse:collapse;margin-top:10px;font-size:15px;line-height:1.45}
+  .fee-examples .fe-lab{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--blue-deep)}
+  .fee-table{width:100%;max-width:520px;border-collapse:collapse;margin-top:8px;font-size:14.5px;line-height:1.45}
   .fee-table th{
     background:var(--blue-pale);color:var(--blue-deep);
-    font-size:12.5px;font-weight:800;letter-spacing:.05em;
-    text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);
+    font-size:12px;font-weight:800;letter-spacing:.05em;
+    text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);
   }
   .fee-table th:last-child{text-align:right}
-  .fee-table td{padding:9px 12px;border-bottom:1px solid var(--line);color:#3B414B}
+  .fee-table td{padding:6px 12px;border-bottom:1px solid var(--line);color:#3B414B}
   .fee-table td:first-child{font-weight:700;color:var(--ink)}
   .fee-table td:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+  .fee-table tr:last-child td{border-bottom:0}
+  .fee-case{
+    margin-top:12px;background:var(--blue-pale);border-left:3px solid var(--blue);
+    padding:12px 16px;font-size:15px;color:#3B414B;line-height:1.55;
+  }
+  .fee-case b{color:var(--ink);font-weight:800}
   .fee-note{
-    margin-top:16px;border:1px solid #E9E2CE;background:var(--cream);
-    padding:18px 20px;
+    margin-top:12px;border:1px solid #E9E2CE;background:var(--cream);
+    padding:14px 16px;
   }
   .fee-note h3{
-    font-size:15.5px;font-weight:800;letter-spacing:-0.02em;
+    font-size:15px;font-weight:800;letter-spacing:-0.02em;
     display:flex;gap:8px;align-items:center;
   }
   .fee-note h3 i{width:6px;height:6px;background:var(--orange);display:block;flex:none}
-  .fee-note ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
-  .fee-note li{position:relative;padding-left:12px;font-size:14px;line-height:1.62;color:#3B414B}
+  .fee-note ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+  .fee-note li{position:relative;padding-left:11px;font-size:13.5px;line-height:1.58;color:#3B414B}
   .fee-note li::before{content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;background:var(--sub)}
   .fee-note li b{color:var(--ink);font-weight:700}
 
-  /* ---------- documents ---------- */
-  /* 2026-12-07 — 계좌 박스 삭제로 1열 풀폭 (안쪽 목록은 읽기 좋게 폭 제한) */
+  /* ---------- 03 서류 안내 ---------- */
   .docs{display:grid;grid-template-columns:1fr}
-  .doc-block+.doc-block{margin-top:30px;padding-top:30px;border-top:1px solid var(--line)}
-  .doc-block .doc-note{max-width:82ch}
+  .doc-block+.doc-block{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
   .doc-block h3{
     display:flex;align-items:center;gap:10px;
-    font-size:17.5px;font-weight:800;letter-spacing:-0.02em;
+    font-size:16.5px;font-weight:800;letter-spacing:-0.02em;
   }
   .doc-block h3 i{width:6px;height:6px;background:var(--blue);display:block;flex:none}
   .doc-block.customer h3 i{background:var(--orange)}
   .doc-block.insurer h3 i{background:var(--sub)}
-  .doc-list{list-style:none;margin:14px 0 0;padding:0}
+  .doc-list{list-style:none;margin:8px 0 0;padding:0}
   .doc-list li{
     display:flex;gap:14px;align-items:baseline;
-    font-size:16.5px;padding:11px 0;border-bottom:1px solid var(--line);
+    font-size:15.5px;padding:7px 0;border-bottom:1px solid var(--line);line-height:1.5;
   }
-  .doc-list li span{flex:none;font-size:13px;font-weight:800;color:var(--sub);letter-spacing:.04em;min-width:36px}
-  .doc-list li em{font-style:normal;color:var(--sub);font-size:14.5px;margin-left:auto;text-align:right}
-  .doc-note{margin-top:16px;font-size:14.5px;color:var(--sub);line-height:1.65}
+  .doc-list li span{flex:none;font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:.04em;min-width:30px}
+  .doc-list li em{font-style:normal;color:var(--sub);font-size:13.5px;margin-left:auto;text-align:right}
+  .doc-note{margin-top:8px;font-size:13.5px;color:var(--sub);line-height:1.58}
   .doc-note b{color:var(--ink);font-weight:600}
 
-  /* 2026-12-11 — 01 서류 안내: 줄·항목 행·단계 블록 간격 축소 */
-  #docs .doc-block+.doc-block{margin-top:20px;padding-top:20px}
-  #docs .doc-block h3{font-size:17px}
-  #docs .doc-list{margin-top:8px}
-  #docs .doc-list li{padding:7px 0;line-height:1.5}
-  #docs .doc-note{margin-top:10px;line-height:1.55}
-
-  /* ---------- 04 실제 이용 사례 ---------- */
-  .case-card{
-    border:1px solid var(--line);border-top:3px solid var(--blue);
-    background:#fff;padding:clamp(20px,2.6vw,30px);
-  }
-  .case-top{
-    display:flex;justify-content:space-between;align-items:baseline;gap:10px 18px;flex-wrap:wrap;
-    padding-bottom:14px;border-bottom:1px solid var(--line);
-  }
-  .case-top h3{font-size:clamp(18px,2vw,22px);font-weight:800;letter-spacing:-0.03em;line-height:1.35}
-  .case-top .case-fee{
-    font-size:13.5px;font-weight:800;color:var(--blue-deep);
-    background:var(--blue-pale);border:1px solid #C9DBF2;padding:5px 10px;
-  }
-  .case-flow{
-    list-style:none;margin:16px 0 0;padding:0;
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
-  }
-  .case-flow li{
-    display:flex;gap:12px;align-items:flex-start;min-width:0;
-    padding:16px 14px;background:var(--cream);border:1px solid #EFE8D4;
-  }
-  .case-flow .c-no{
-    flex:none;width:28px;height:28px;
-    display:inline-flex;align-items:center;justify-content:center;
-    background:var(--blue);color:#fff;font-size:14px;font-weight:800;
-  }
-  .case-flow b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.4}
-  .case-flow p{margin-top:4px;font-size:14px;color:#3B414B;line-height:1.55}
-  .case-note{
-    margin-top:16px;font-size:14px;color:var(--sub);line-height:1.65;
-    padding-left:14px;border-left:2px solid var(--yellow);
-  }
-
-  /* FAQ 답변 안의 참고 링크 */
-  .qa .tx a{color:var(--blue-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-
-  /* ---------- 06 제휴 문의 ---------- */
-  .sec.partner{background:var(--blue-pale)}
-  .p-targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-  .p-target{
-    background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);
-    padding:18px 16px;min-width:0;
-  }
-  .p-target b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.35}
-  .p-target p{margin-top:6px;font-size:14px;color:#3B414B;line-height:1.6}
-  .p-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;max-width:640px}
-
-  /* ---------- 07 병원동행 ---------- */
+  /* ---------- 04 돌봄 · 병원동행 ---------- */
   .acc-title small{
     display:inline-block;vertical-align:middle;margin-left:10px;
     font-size:.46em;font-weight:800;letter-spacing:-.02em;line-height:1.2;
     color:var(--blue-deep);background:var(--blue-pale);border:1px solid #C9DBF2;
     padding:6px 12px;white-space:nowrap;
   }
-  .acc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .acc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .acc-card{
-    display:flex;flex-direction:column;gap:10px;min-width:0;
+    display:flex;flex-direction:column;gap:8px;min-width:0;
     border:1px solid var(--line);border-top:3px solid var(--blue);
-    background:#fff;padding:clamp(20px,2.4vw,28px);
+    background:#fff;padding:clamp(18px,2vw,24px);
   }
-  .acc-card h3{font-size:clamp(18px,1.9vw,22px);font-weight:800;letter-spacing:-0.03em;line-height:1.35;word-break:keep-all}
-  .acc-card h3 small{font-size:.72em;font-weight:600;color:var(--sub);letter-spacing:-0.01em}
+  .acc-card h3{font-size:clamp(17px,1.7vw,20px);font-weight:800;letter-spacing:-0.03em;line-height:1.35;word-break:keep-all}
   .acc-price{
     display:flex;align-items:baseline;gap:5px;
-    font-size:clamp(32px,3.6vw,44px);font-weight:800;letter-spacing:-0.04em;line-height:1.05;
+    font-size:clamp(30px,3.2vw,40px);font-weight:800;letter-spacing:-0.04em;line-height:1.05;
   }
   .acc-price small{font-size:.42em;font-weight:800;letter-spacing:-0.02em}
   .acc-list{
-    list-style:none;margin:4px 0 0;padding:14px 0 0;
+    list-style:none;margin:0;padding:12px 0 0;
     border-top:1px solid var(--line);
-    display:flex;flex-direction:column;gap:6px;
+    display:flex;flex-direction:column;gap:5px;
   }
-  .acc-list li{position:relative;padding-left:13px;font-size:15px;line-height:1.6;color:#3B414B;word-break:keep-all}
+  .acc-list li{position:relative;padding-left:13px;font-size:14.5px;line-height:1.55;color:#3B414B;word-break:keep-all}
   .acc-list li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;background:var(--blue)}
   .acc-trust{
-    list-style:none;margin:14px 0 0;padding:0;
+    list-style:none;margin:12px 0 0;padding:0;
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
   }
   .acc-trust li{
     display:flex;gap:10px;align-items:flex-start;min-width:0;
-    background:var(--ink);color:#fff;padding:16px 16px;
-    font-size:15px;font-weight:600;line-height:1.55;letter-spacing:-0.015em;word-break:keep-all;
+    background:var(--ink);color:#fff;padding:13px 14px;
+    font-size:14.5px;font-weight:600;line-height:1.5;letter-spacing:-0.015em;word-break:keep-all;
   }
-  .acc-trust li span{flex:none;color:var(--yellow);font-weight:800;font-size:16px;line-height:1.5}
-  .acc-actions{display:grid;grid-template-columns:1fr;gap:10px;max-width:360px;margin-top:16px}
-  .acc-actions .btn{min-width:0}
+  .acc-trust li span{flex:none;color:var(--yellow);font-weight:800;font-size:15px;line-height:1.5}
+  .acc-actions{display:grid;grid-template-columns:1fr;gap:10px;max-width:360px;margin-top:14px}
+  .acc-actions .btn{padding:15px 20px}
 
-  /* ---------- worklog ---------- */
-  .log-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,28px)}
-  /* 2026-12-11 — 간병일지 양식·작성예시를 카드 1개로 통합 */
-  .log-grid.single{grid-template-columns:1fr}
-  .log .file-acts.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .log .file-acts.two .fbtn{justify-content:center;text-align:center;padding:15px 16px;font-size:16px;line-height:1.3}
-  .log{
-    display:flex;flex-direction:column;
-    border:1px solid var(--line);
-  }
-  .log .shot{
-    aspect-ratio:3/2;overflow:hidden;background:var(--blue-pale);
-    border-bottom:1px solid var(--line);
-  }
-  .log .shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
-  .log .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
-  /* 2026-12-07 — 미리보기 사진 없이 텍스트+버튼만 있는 컴팩트 카드 */
-  .log.compact{border-top:3px solid var(--blue)}
-  .log.compact .body{padding:22px 24px;gap:14px;justify-content:center}
-  .log.compact .file-acts{margin-top:2px}
-  .log.compact .fbtn{width:100%;justify-content:center;padding:13px 15px;font-size:15px}
-  .log h3{font-size:19.5px;font-weight:800;letter-spacing:-0.03em}
-  .log h3 small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:5px;letter-spacing:0}
-  .log .file-acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
-  .fbtn{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:14.5px;font-weight:800;padding:11px 15px;
-    border:1.5px solid var(--ink);
-  }
-  .fbtn.pdf{background:var(--blue);border-color:var(--blue);color:#fff}
-  .fbtn.pdf:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
-  .fbtn.jpg:hover{background:var(--ink);color:#fff}
-  .fbtn i{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.04em;opacity:.8}
-  .log-note{
-    margin-top:24px;font-size:14.5px;color:var(--sub);line-height:1.7;
-    border-left:2px solid var(--yellow);padding-left:14px;
-  }
-
-  .log-note b{font-weight:700;color:var(--ink)}
-
-  /* 2026-12-11 — 설계사·병원 전달용 홍보지 칸 (FAQ 아래·중요 안내 위) */
-  /* 2026-12-14 — 카드 전체를 누르면 여백 있는 미리보기(/flyer-preview.html)로 이동 */
-  .flyer{background:var(--blue-pale);border-top:1px solid var(--line);padding:clamp(22px,2.8vw,34px) 0}
-  .flyer-card{
-    background:#fff;border:1px solid var(--line);
-    padding:20px 24px 16px;
-    max-width:980px;margin:0 auto;   /* 2026-12-15 — 2열 카드가 넓게 퍼지지 않도록 폭 고정 후 가운데 정렬 */
-  }
-  .flyer-card h3{font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.35}
-  .flyer-card h3 small{display:block;font-size:13.5px;font-weight:400;color:var(--sub);margin-top:4px;letter-spacing:0;line-height:1.5}
-  .flyer-card .fc-head{padding-bottom:14px;border-bottom:1px solid var(--line)}
-  /* 2026-12-15 — 2열 고정: A4 컬러/2분할, A4 흑백/2분할, 가족간병안내 간편 컬러/흑백이 짝으로 나란히 */
-  .fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
-  .fc-item{
-    display:flex;flex-direction:column;
-    background:#fff;border:1px solid var(--line);
-    transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
-  }
-  .fc-item:hover{border-color:var(--blue);box-shadow:0 8px 22px rgba(12,24,44,.10);transform:translateY(-2px)}
-  .fc-item:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-  .fc-thumb{
-    display:flex;align-items:center;justify-content:center;
-    height:320px;padding:14px;background:#F5F6F8;border-bottom:1px solid var(--line);
-  }
-  .fc-thumb img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 2px 8px rgba(12,24,44,.10)}
-  .fc-body{display:flex;flex-direction:column;flex:1 1 auto;padding:10px 12px 11px}
-  .fc-name{display:block;font-size:15px;font-weight:800;letter-spacing:-0.03em;line-height:1.3}
-  .fc-desc{display:block;margin-top:3px;font-size:12px;color:var(--sub);line-height:1.4;letter-spacing:0}
-  .fc-more{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:9px;font-size:12px;font-weight:800;color:var(--blue);letter-spacing:0}
-  .fc-more::after{content:"→"}
-  .flyer-card .fc-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);letter-spacing:0;line-height:1.6}
-  .flyer-card .fc-note b{font-weight:800;color:var(--ink)}
-  .flyer-card .fc-note a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
-
-  /* 2026-12-11 — 카카오톡 1:1 상담 배너 (기존 contact 대체) */
-  .kakao-band{
-    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
-    gap:20px 28px;
-    margin-top:clamp(34px,4.4vw,54px);
-    border-top:2px solid var(--ink);
-    padding-top:clamp(22px,2.8vw,30px);
-  }
-  .kb-lab{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
-  .kb-tit{
-    margin-top:8px;font-size:clamp(20px,2.3vw,26px);font-weight:800;
-    letter-spacing:-0.03em;line-height:1.25;
-  }
-  .kb-tit small{display:block;font-size:14.5px;font-weight:400;color:var(--sub);letter-spacing:0;margin-top:6px}
-  .kb-btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;
-    width:min(100%,320px);
-    background:#FEE500;color:#191919;border:1.5px solid #191919;
-    padding:15px 22px;font-size:16px;font-weight:800;letter-spacing:-0.015em;
-    transition:background .15s;
-  }
-  .kb-btn::after{content:"→";font-weight:800;font-size:15px}
-  .kb-btn:hover{background:#F7DE00}
-
-  /* ---------- band ---------- */
-  .band{background:var(--blue);color:#fff;padding:clamp(36px,4.8vw,58px) 0}
-  .band-in{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:30px;flex-wrap:wrap;
-  }
-  .band .t1{font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--yellow)}
-  .band .t2{
-    margin-top:10px;font-size:clamp(24px,3.2vw,37px);font-weight:800;
-    letter-spacing:-0.035em;line-height:1.22;
-  }
-  .band .t3{margin-top:10px;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.88);max-width:44ch}
-  .band .right{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
-  .band .links{display:flex;gap:10px;flex-wrap:wrap}
-  .band .tel{font-size:clamp(26px,3.2vw,36px);font-weight:800;letter-spacing:-0.03em}
-  .band .tel small{display:block;font-size:13px;font-weight:400;letter-spacing:.02em;opacity:.78;text-align:right;margin-top:2px}
-  .band .k{
-    display:inline-flex;align-items:center;gap:10px;
-    border:1.5px solid rgba(255,255,255,.65);padding:13px 20px;
-    font-size:15px;font-weight:800;
-  }
-  .band .k:hover{background:#fff;color:var(--blue);border-color:#fff}
-
-  /* ---------- footer ---------- */
-  footer{padding:clamp(32px,4vw,50px) 0 clamp(42px,5vw,64px)}
-  .ft-in{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
-  .ft-brand{font-size:19.5px;font-weight:800;letter-spacing:-0.03em}
-  .ft-info{margin-top:16px;font-size:15px;color:var(--sub);line-height:1.85}
-  .ft-info b{color:var(--ink);font-weight:600;white-space:nowrap}
-  .ft-info .sep{color:#C9CED6;padding:0 9px}
-  .ft-copy{margin-top:18px;font-size:13px;color:#9AA1AC}
-  .ft-right{text-align:right;font-size:15px;color:var(--sub);line-height:1.85}
-  .ft-right .tik{display:inline-flex;gap:3px;margin-bottom:14px}
-  .ft-right .tik i{display:block;height:3px}
-  .ft-right .tik i:nth-child(1){width:28px;background:var(--blue)}
-  .ft-right .tik i:nth-child(2){width:11px;background:var(--yellow)}
-  .ft-right .tik i:nth-child(3){width:7px;background:var(--orange)}
-  .ft-info .reg,
-  .ft-info .mail{display:inline}
-  .ft-info .hp{color:var(--blue-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-  .ft-info .hp:hover{color:var(--ink)}
-  .ft-menu{
-    display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-end;
-    font-size:13.5px;font-weight:600;color:var(--sub);margin-bottom:12px;
-  }
-  .ft-menu a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-  .ft-links{
-    display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:flex-end;align-items:center;
-    font-size:14.5px;font-weight:600;color:var(--blue-deep);margin-bottom:12px;
-  }
-  .ft-links .bar{color:#C9CED6;font-weight:400}
-  .ft-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-
-  /* ---------- faq (접이식) ---------- */
+  /* ---------- 05 FAQ (접이식) ---------- */
   .faq-hint{
     display:flex;align-items:center;gap:9px;
-    font-size:13.5px;color:var(--sub);margin-bottom:14px;
+    font-size:13.5px;color:var(--sub);margin-bottom:12px;
   }
   .faq-hint i{
     width:16px;height:16px;flex:none;position:relative;
@@ -905,24 +587,24 @@
   .qa .qh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
   .qa .qbtn{
     display:flex;align-items:flex-start;gap:16px;
-    width:100%;margin:0;padding:23px 0;
+    width:100%;margin:0;padding:17px 0;
     background:none;border:0;font:inherit;color:inherit;letter-spacing:inherit;
     text-align:left;cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
   .qa .mk{
     flex:none;min-width:26px;padding-top:3px;
-    font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--blue);
+    font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--blue);
     transition:color .2s;
   }
   .qa .qt{
     flex:1;min-width:0;
-    font-size:clamp(17px,1.85vw,20px);font-weight:800;
+    font-size:clamp(16.5px,1.7vw,19px);font-weight:800;
     letter-spacing:-0.03em;line-height:1.45;
     transition:color .2s;
   }
   .qa .tg{
-    flex:none;position:relative;width:30px;height:30px;margin-top:1px;
+    flex:none;position:relative;width:28px;height:28px;margin-top:1px;
     border:1.5px solid var(--ink);
     transition:background .2s,border-color .2s;
   }
@@ -943,36 +625,31 @@
     max-height:0;overflow:hidden;
     transition:max-height .34s cubic-bezier(.4,0,.2,1);
   }
-  .qa .a-in{display:flex;gap:16px;padding:0 0 26px}
+  .qa .a-in{display:flex;gap:16px;padding:0 0 20px}
   .qa .a-in>.mk{
     flex:none;min-width:26px;padding-top:3px;
-    font-size:13px;font-weight:800;letter-spacing:.1em;color:#AEB6C1;
+    font-size:12.5px;font-weight:800;letter-spacing:.1em;color:#AEB6C1;
   }
-  .qa .tx{flex:1;min-width:0;font-size:16.5px;color:#3B414B;line-height:1.72;max-width:74ch}
+  .qa .tx{flex:1;min-width:0;font-size:16px;color:#3B414B;line-height:1.68;max-width:74ch}
   .qa .tx b{color:var(--ink);font-weight:600}
   .qa .tx .tm{font-weight:600;color:var(--ink);white-space:nowrap}
+  .qa .tx a{color:var(--blue-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
-  .faq-table{
-    width:100%;max-width:760px;table-layout:fixed;
-    border-collapse:collapse;margin-top:16px;
-    font-size:14.5px;line-height:1.55;
+  .faq-more-cta{padding:16px 0 2px;text-align:center}
+  .faq-more-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-width:220px;padding:12px 22px;
+    border:1.5px solid var(--ink);background:#fff;color:var(--ink);
+    font:inherit;font-size:15px;font-weight:800;letter-spacing:-0.02em;
+    cursor:pointer;transition:background .15s,color .15s;
   }
-  .faq-table th{
-    background:var(--blue-pale);color:var(--blue-deep);
-    font-size:12px;font-weight:800;letter-spacing:.06em;
-    text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);
-  }
-  .faq-table td{padding:11px 12px;border-bottom:1px solid var(--line);color:#3B414B;vertical-align:top}
-  .faq-table td:first-child{font-weight:700;color:var(--ink)}
-  .faq-table.q3 th:nth-child(1){width:27%}
-  .faq-table.q3 th:nth-child(2){width:30%}
-  .faq-table.q3 th:nth-child(3){width:43%}
-  .faq-table.q7 th:nth-child(1){width:34%}
-  .faq-table.q7 th:nth-child(2){width:66%}
+  .faq-more-btn::after{content:"＋";font-weight:800;font-size:15px;line-height:1}
+  .faq-more-btn[aria-expanded="true"]::after{content:"－"}
+  .faq-more-btn:hover{background:var(--ink);color:#fff}
 
   .faq-note{
-    margin-top:26px;padding-left:14px;border-left:2px solid var(--yellow);
-    font-size:14px;color:var(--sub);line-height:1.72;max-width:80ch;
+    margin-top:22px;padding-left:14px;border-left:2px solid var(--yellow);
+    font-size:13.5px;color:var(--sub);line-height:1.68;max-width:80ch;
   }
   .faq-note b{color:var(--ink);font-weight:600}
 
@@ -980,143 +657,247 @@
     .qa .a{transition:none}
   }
 
-  /* ---------- responsive ---------- */
-  @media (max-width:1200px){
-    .hd-nav{gap:12px}
-    .hd-nav a.nav-link{font-size:13.5px}
-    .brand span.brand-tag{display:none}
+  /* ---------- 06 제휴 문의 ---------- */
+  .sec.partner{background:var(--blue-pale)}
+  .p-targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .p-target{
+    background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);
+    padding:15px 15px;min-width:0;
   }
-  @media (max-width:1080px){
-    .hd-nav{gap:14px}
-    .hd-nav a.nav-link{font-size:13.5px}
+  .p-target b{display:block;font-size:16px;font-weight:800;letter-spacing:-0.02em;line-height:1.35}
+  .p-target p{margin-top:5px;font-size:13.5px;color:#3B414B;line-height:1.58}
+  .p-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;max-width:560px}
+  .contact-btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    min-width:0;padding:13px 14px;border:1.5px solid var(--ink);
+    background:#fff;color:var(--ink);
+    font-size:15px;font-weight:800;letter-spacing:-0.02em;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .contact-btn i{width:8px;height:8px;background:currentColor;display:block;flex:none}
+  .contact-btn span{line-height:1.3;text-align:center;word-break:keep-all}
+  .contact-btn.kakao{background:#FEE500;border-color:#191919;color:#191919}
+  .contact-btn.kakao:hover{background:#F7DE00}
+  .contact-btn.tel{background:var(--ink);color:#fff}
+  .contact-btn.tel:hover{background:var(--blue);border-color:var(--blue)}
+  .nw{white-space:nowrap}
+
+  /* ---------- worklog (간병일지) ---------- */
+  .log-grid{display:grid;grid-template-columns:1fr}
+  .log{display:flex;flex-direction:column;border:1px solid var(--line)}
+  .log.compact{border-top:3px solid var(--blue)}
+  .log .body{padding:18px 20px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+  .log h3{font-size:18.5px;font-weight:800;letter-spacing:-0.03em}
+  .log h3 small{display:block;font-size:13.5px;font-weight:400;color:var(--sub);margin-top:4px;letter-spacing:0}
+  .log .file-acts{display:flex;flex-wrap:wrap;gap:9px}
+  .log .file-acts.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .log .file-acts.two .fbtn{justify-content:center;text-align:center;padding:14px 15px;font-size:15.5px;line-height:1.3}
+  .fbtn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:14.5px;font-weight:800;padding:11px 15px;
+    border:1.5px solid var(--ink);
+  }
+  .fbtn.pdf{background:var(--blue);border-color:var(--blue);color:#fff}
+  .fbtn.pdf:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+  .fbtn.jpg:hover{background:var(--ink);color:#fff}
+  .log-note{
+    margin-top:16px;font-size:14px;color:var(--sub);line-height:1.65;
+    border-left:2px solid var(--yellow);padding-left:14px;
+  }
+  .log-note b{font-weight:700;color:var(--ink)}
+
+  /* ---------- 홍보지 6종 (접이식 details) ---------- */
+  .flyer{background:var(--blue-pale);border-top:1px solid var(--line);padding:clamp(16px,2.2vw,26px) 0}
+  .flyer-card{background:#fff;border:1px solid var(--line);padding:4px 20px;max-width:980px;margin:0 auto}
+  .flyer-details summary{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px 0;cursor:pointer;list-style:none;
+  }
+  .flyer-details summary::-webkit-details-marker{display:none}
+  .flyer-sum-txt b{display:block;font-size:17.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.35}
+  .flyer-sum-txt small{display:block;margin-top:3px;font-size:13px;color:var(--sub);line-height:1.5}
+  .flyer-sum-tog{flex:none;position:relative;width:30px;height:30px;border:1.5px solid var(--ink)}
+  .flyer-sum-tog::before,.flyer-sum-tog::after{content:"";position:absolute;top:50%;left:50%;background:var(--ink)}
+  .flyer-sum-tog::before{width:12px;height:1.5px;transform:translate(-50%,-50%)}
+  .flyer-sum-tog::after{width:1.5px;height:12px;transform:translate(-50%,-50%)}
+  .flyer-details[open] .flyer-sum-tog{background:var(--blue);border-color:var(--blue)}
+  .flyer-details[open] .flyer-sum-tog::before{background:#fff}
+  .flyer-details[open] .flyer-sum-tog::after{display:none}
+  .flyer-details[open] summary{padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+  .fc-item{
+    display:flex;flex-direction:column;
+    background:#fff;border:1px solid var(--line);
+    transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+  }
+  .fc-item:hover{border-color:var(--blue);box-shadow:0 8px 22px rgba(12,24,44,.10);transform:translateY(-2px)}
+  .fc-item:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .fc-thumb{
+    display:flex;align-items:center;justify-content:center;
+    height:300px;padding:14px;background:#F5F6F8;border-bottom:1px solid var(--line);
+  }
+  .fc-thumb img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 2px 8px rgba(12,24,44,.10)}
+  .fc-body{display:flex;flex-direction:column;flex:1 1 auto;padding:10px 12px 11px}
+  .fc-name{display:block;font-size:15px;font-weight:800;letter-spacing:-0.03em;line-height:1.3}
+  .fc-desc{display:block;margin-top:3px;font-size:12px;color:var(--sub);line-height:1.4;letter-spacing:0}
+  .fc-more{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:9px;font-size:12px;font-weight:800;color:var(--blue);letter-spacing:0}
+  .fc-more::after{content:"→"}
+  .flyer-card .fc-note{margin:14px 0 16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);letter-spacing:0;line-height:1.6}
+  .flyer-card .fc-note b{font-weight:800;color:var(--ink)}
+  .flyer-card .fc-note a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+
+  /* ---------- bottom band ---------- */
+  .band{background:var(--blue);color:#fff;padding:clamp(26px,3.2vw,40px) 0}
+  .band-in{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px 30px;flex-wrap:wrap;
+  }
+  .band .t1{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--yellow)}
+  .band .t2{
+    margin-top:8px;font-size:clamp(20px,2.4vw,28px);font-weight:800;
+    letter-spacing:-0.035em;line-height:1.25;
+  }
+  .band .right{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .band .tel{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-0.03em;line-height:1.15}
+  .band .tel small{display:block;font-size:12.5px;font-weight:400;letter-spacing:.02em;opacity:.8;text-align:right;margin-top:2px}
+  .band .links{display:flex;gap:8px;flex-wrap:wrap}
+  .band .k{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1.5px solid rgba(255,255,255,.65);padding:11px 16px;
+    font-size:14px;font-weight:800;white-space:nowrap;
+  }
+  .band .k:hover{background:#fff;color:var(--blue);border-color:#fff}
+
+  /* ---------- footer ---------- */
+  footer{padding:clamp(28px,3.4vw,44px) 0 clamp(36px,4.4vw,56px)}
+  .ft-in{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+  .ft-brand{font-size:19.5px;font-weight:800;letter-spacing:-0.03em}
+  .ft-info{margin-top:14px;font-size:15px;color:var(--sub);line-height:1.8}
+  .ft-info b{color:var(--ink);font-weight:600;white-space:nowrap}
+  .ft-info .sep{color:#C9CED6;padding:0 9px}
+  .ft-copy{margin-top:16px;font-size:13px;color:#9AA1AC}
+  .ft-right{text-align:right;font-size:14.5px;color:var(--sub);line-height:1.8}
+  .ft-right .tik{display:inline-flex;gap:3px;margin-bottom:12px}
+  .ft-right .tik i{display:block;height:3px}
+  .ft-right .tik i:nth-child(1){width:28px;background:var(--blue)}
+  .ft-right .tik i:nth-child(2){width:11px;background:var(--yellow)}
+  .ft-right .tik i:nth-child(3){width:7px;background:var(--orange)}
+  .ft-info .reg,
+  .ft-info .mail{display:inline}
+  .ft-info .hp{color:var(--blue-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .ft-info .hp:hover{color:var(--ink)}
+  .ft-menu{
+    display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-end;
+    font-size:13.5px;font-weight:600;color:var(--sub);margin-bottom:12px;
+  }
+  .ft-menu a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .ft-links{
+    display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:flex-end;align-items:center;
+    font-size:14px;font-weight:600;color:var(--blue-deep);margin-bottom:12px;
+  }
+  .ft-links .bar{color:#C9CED6;font-weight:400}
+  .ft-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1100px){
     .brand span{display:none}
+    .hd-nav{gap:16px}
   }
   @media (max-width:960px){
-    section[id],div[id]{scroll-margin-top:134px}
-    .cta-row{grid-template-columns:1fr}
-    .sec-head{grid-template-columns:1fr;gap:16px;align-items:start}
-    .docs{grid-template-columns:1fr}
+    section[id],div[id]{scroll-margin-top:124px}
+    .sec-head{grid-template-columns:1fr;gap:12px;align-items:start}
+    .hero-grid{grid-template-columns:1fr;gap:24px}
     .ft-in{grid-template-columns:1fr}
     .ft-right{text-align:left}
     .ft-menu{justify-content:flex-start}
     .hd-nav .nav-link{display:none}
     .m-nav-wrap{display:block}
-    .points{grid-template-columns:1fr 1fr}
-    .point.main{grid-column:1/-1}
     .steps{grid-template-columns:1fr 1fr}
     .step:last-child{grid-column:1/-1}
     .fee-top{grid-template-columns:1fr}
     .fee-note ul{grid-template-columns:1fr}
-    .case-flow{grid-template-columns:1fr 1fr}
     .p-targets{grid-template-columns:1fr 1fr}
     .acc-trust{grid-template-columns:1fr}
   }
   @media (max-width:680px){
     body{font-size:16.5px}
-    .tb-in{padding-top:9px;padding-bottom:10px;gap:4px}
-    .tb-k{font-size:16.5px;gap:8px}
-    .tb-k i{width:7px;height:7px}
-    .tb-t{font-size:12.5px}
-    .hero{padding-top:24px}
-    .hd-in{height:60px}
+    .hero{padding-top:22px;padding-bottom:30px}
+    .hd-in{height:58px}
     .brand b{font-size:19px}
-    .brand span{display:none}
-    .hd-nav{gap:14px}
-    .btn-kakao{padding:9px 13px;font-size:12.5px}
-    .hero-top{flex-direction:column;align-items:flex-start;gap:10px;font-size:13px;padding-bottom:16px}
-    .hero-top .ht-label{font-size:12.5px}
-    .badge{padding:10px 16px;font-size:16.5px;gap:9px}
-    .badge i{width:8px;height:8px;margin-top:6px}
-    .badge .bx em{display:block;margin-left:0;margin-top:2px;font-size:15px}
-    h1{font-size:clamp(30px,8.6vw,40px);margin-bottom:14px;line-height:1.1}
-    .hero-sub{font-size:16.5px}
-    .points{grid-template-columns:1fr;gap:8px;margin-top:30px}
-    .point.main{grid-column:auto}
-    .point{padding:14px 16px 13px;gap:4px}
-    .point b{font-size:17px}
-    .point small{font-size:13.5px}
-    .keynote{grid-template-columns:1fr;gap:10px}
-    .cta-row{grid-template-columns:1fr;margin-top:22px}
-    .btn{width:100%;min-width:0;padding:15px 18px}
-    .btn-hero{padding:24px 16px;gap:9px}
-    .btn-hero span{font-size:23px}
-    .btn-hero span::after{font-size:27px;margin-left:6px}
-    .btn.primary.btn-hero small{font-size:19px;font-weight:800;color:#fff;opacity:1;line-height:1.4;letter-spacing:-0.025em;white-space:nowrap;word-break:keep-all}
-    .cta-sub{gap:8px}
-    .btn.aux{padding:13px 6px;font-size:13.5px;letter-spacing:-0.035em;line-height:1.3}
-    .contact-row{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-    .contact-btn{padding:13px 8px;font-size:13px;gap:6px}
-    .p-actions{grid-template-columns:1fr 1fr;gap:8px}
-    .p-actions .contact-btn{padding:13px 8px;font-size:13px;gap:6px}
-    .micro-row{flex-direction:column;align-items:stretch;gap:12px;margin-top:20px}
-    .micro{flex:none;font-size:14.5px}
-    .cta-more{margin-left:0;align-self:flex-start;margin-top:4px}
+    .hd-nav{gap:10px}
+    .btn-apply{padding:9px 14px;font-size:13px}
+    .hero-eyebrow{font-size:12.5px;padding:6px 10px}
+    h1{font-size:clamp(30px,8.6vw,40px);margin-top:12px;margin-bottom:12px;line-height:1.1}
+    .hero-sub{font-size:16px}
+    .cta-row{margin-top:18px}
+    .btn-hero{padding:20px 14px;gap:7px}
+    .btn-hero span{font-size:22px}
+    .btn.primary.btn-hero small{font-size:15.5px}
+    .hero-links{gap:6px;margin-top:10px}
+    .hero-links a{padding:8px 11px;font-size:13px}
+    .micro{font-size:13.5px}
+    .easy-note{font-size:13px;padding:10px 12px}
+    .hero-panel{padding:16px 14px}
+    .hp-list li{padding:11px 0;gap:11px}
+    .hp-t b{font-size:17px}
+    .hp-t small{font-size:13px}
     .steps{grid-template-columns:1fr;gap:8px}
-    .step{padding:16px 16px 15px;gap:8px}
+    .step{padding:14px 14px 13px}
     .step:last-child{grid-column:auto}
-    .step .s-no b{font-size:26px}
-    .step h3{font-size:16.5px}
-    .step li{font-size:14px}
-    .fee-table{font-size:14.5px}
-    .fee-table th,.fee-table td{padding:8px 10px}
-    .fee-note{padding:16px 16px}
-    .fee-note li{font-size:13.5px}
-    .case-flow{grid-template-columns:1fr;gap:8px}
-    .case-flow li{padding:13px 12px}
+    .fee-table{font-size:13.5px}
+    .fee-table th,.fee-table td{padding:6px 9px}
+    .fee-note{padding:12px 13px}
+    .fee-note li{font-size:13px}
+    .fee-case{font-size:13.5px;padding:10px 12px}
+    .doc-list li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;row-gap:2px;padding:8px 0;align-items:start;font-size:14.5px}
+    .doc-list li span{grid-column:1;grid-row:1;min-width:0;line-height:1.5}
+    .doc-list li em{grid-column:2;grid-row:2;margin:0;text-align:left;font-size:12px;color:#7C8593;line-height:1.45}
     .p-targets{grid-template-columns:1fr;gap:8px}
+    .p-actions{grid-template-columns:1fr 1fr;gap:8px}
+    .p-actions .contact-btn{padding:12px 8px;font-size:13px;gap:6px}
     .acc-title small{margin-left:6px;padding:4px 9px}
     .acc-cards{grid-template-columns:1fr;gap:8px}
-    .acc-card{padding:18px 16px 16px;gap:8px}
-    .acc-list li{font-size:14.5px}
+    .acc-card{padding:16px 14px 14px}
+    .acc-list li{font-size:14px}
     .acc-trust{gap:8px}
-    .acc-trust li{padding:13px 14px;font-size:14.5px}
-    .acc-actions{grid-template-columns:1fr;gap:8px;margin-top:14px}
-    .log-grid{grid-template-columns:1fr}
-    .flyer{padding:20px 0}
-    .flyer-card{padding:16px 15px 14px}
-    .flyer-card h3{font-size:17.5px}
-    .flyer-card h3 small{font-size:12.5px;margin-top:3px}
-    .flyer-card .fc-head{padding-bottom:11px}
+    .acc-trust li{padding:12px 13px;font-size:14px}
+    .acc-actions .btn{padding:14px 16px}
+    .faq-hint{font-size:12.5px;margin-bottom:9px}
+    .qa .qbtn{padding:15px 0;gap:10px}
+    .qa .mk{min-width:22px;padding-top:2px;font-size:12px}
+    .qa .qt{font-size:16px;line-height:1.42}
+    .qa .tg{width:24px;height:24px;margin-top:0}
+    .qa .tg::before{width:10px;height:1.5px}
+    .qa .tg::after{width:1.5px;height:10px}
+    .qa .a-in{gap:10px;padding:0 0 18px}
+    .qa .a-in>.mk{min-width:22px;padding-top:2px;font-size:12px}
+    .qa .tx{font-size:15px;line-height:1.65}
+    .faq-more-btn{width:100%;min-width:0}
+    .faq-note{margin-top:18px;font-size:13px}
+    .log .file-acts.two{grid-template-columns:1fr;gap:8px}
+    .log .file-acts.two .fbtn{padding:13px 14px;font-size:15px}
+    .flyer-card{padding:2px 14px}
+    .flyer-details summary{padding:14px 0}
+    .flyer-sum-txt b{font-size:16px}
+    .flyer-sum-txt small{font-size:12px}
     .fc-grid{grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
     .fc-thumb{height:146px;padding:8px}
     .fc-body{padding:9px 9px 10px}
     .fc-name{font-size:12.5px;line-height:1.32}
     .fc-desc{margin-top:2px;font-size:11px;line-height:1.38}
     .fc-more{padding-top:8px;font-size:11px}
-    .flyer-card .fc-note{margin-top:12px;padding-top:10px;font-size:11.5px;line-height:1.55}
-    .log .file-acts.two{grid-template-columns:1fr;gap:8px}
-    .log .file-acts.two .fbtn{padding:14px 15px;font-size:15.5px}
-    .kakao-band{flex-direction:column;align-items:stretch;gap:16px}
-    .kb-btn{width:100%;padding:15px 18px;font-size:16px}
+    .flyer-card .fc-note{margin:12px 0 14px;padding-top:10px;font-size:11.5px;line-height:1.55}
     .band-in{flex-direction:column;align-items:flex-start}
-    .band .right{gap:16px;width:100%;align-items:flex-start}
+    .band .right{gap:12px;width:100%;align-items:flex-start}
     .band .tel small{text-align:left}
     .band .links{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .band .links .k{padding:13px 8px;font-size:13.5px;justify-content:center;white-space:nowrap}
+    .band .links .k{padding:11px 8px;font-size:13px;justify-content:center}
     .band .links .k.wide{grid-column:1/-1}
-    .doc-list li{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:2px;padding:11px 0;align-items:start}
-    .doc-list li span{grid-column:1;grid-row:1;min-width:0;line-height:1.5}
-    .doc-list li em{grid-column:2;grid-row:2;margin:0;text-align:left;font-size:12.5px;color:#7C8593;line-height:1.45}
     .ft-info .sep{padding:0 6px}
     .ft-info .reg,
     .ft-info .mail{display:block;margin-top:3px}
     .ft-info .reg .sep,
     .ft-info .mail .sep{display:none}
-    .faq-hint{font-size:13px;margin-bottom:11px}
-    .qa .qbtn{padding:19px 0;gap:11px}
-    .qa .mk{min-width:22px;padding-top:2px;font-size:12px}
-    .qa .qt{font-size:16.5px;line-height:1.42}
-    .qa .tg{width:25px;height:25px;margin-top:0}
-    .qa .tg::before{width:10px;height:1.5px}
-    .qa .tg::after{width:1.5px;height:10px}
-    .qa .a-in{gap:11px;padding:0 0 22px}
-    .qa .a-in>.mk{min-width:22px;padding-top:2px;font-size:12px}
-    .qa .tx{font-size:15.5px;line-height:1.68}
-    .faq-table{font-size:13px;line-height:1.5;margin-top:14px}
-    .faq-table th{font-size:11px;padding:8px 8px}
-    .faq-table td{padding:9px 8px}
-    .faq-table th.col3,.faq-table td.col3{padding-left:6px;padding-right:6px}
-    .faq-note{margin-top:22px;font-size:13.5px;line-height:1.68}
     .ft-links{justify-content:flex-start}
   }
 </style>
@@ -1127,110 +908,79 @@
   <div class="wrap hd-in">
     <a class="brand" href="#top">
       <b>효효간병</b>
-      <span class="brand-tag">가족간병서류발급 <i>|</i> 병원동행</span>
+      <span>전국 가족간병 서류발급 · 창원 병원동행</span>
     </a>
     <nav class="hd-nav" aria-label="주요 메뉴">
-      <a class="nav-link nav-care" href="#top">가족간병서류발급</a>
-      <a class="nav-link nav-new" href="#accompany">병원동행</a>
-      <a class="nav-link" href="#steps">이용 절차</a>
-      <a class="nav-link" href="#fee">이용 수수료</a>
-      <a class="nav-link" href="#docs">서류 안내</a>
-      <a class="nav-link" href="#cases">이용 사례</a>
-      <a class="nav-link" href="#faq">자주 묻는 질문</a>
+      <a class="nav-link" href="#top">가족간병서류</a>
+      <a class="nav-link" href="#accompany">병원동행</a>
+      <a class="nav-link" href="#fee">요금</a>
+      <a class="nav-link" href="#faq">FAQ</a>
       <a class="nav-link" href="#partner">제휴 문의</a>
-      <a class="btn-kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널</a>
+      <a class="btn-apply" href="/apply/">접수하기</a>
     </nav>
   </div>
   <div class="wrap m-nav-wrap">
     <nav class="m-nav" aria-label="모바일 메뉴">
-      <a class="m-care" href="#top">가족간병서류발급</a>
+      <a class="m-hot" href="#top">가족간병서류</a>
       <a class="m-new" href="#accompany">병원동행</a>
       <a href="#steps">이용 절차</a>
-      <a href="#fee">이용 수수료</a>
-      <a href="#docs">서류 안내</a>
-      <a href="#cases">이용 사례</a>
-      <a href="#faq">자주 묻는 질문</a>
-      <a class="m-hot" href="#partner">제휴 문의</a>
+      <a href="#fee">요금</a>
+      <a href="#docs">서류</a>
+      <a href="#faq">FAQ</a>
+      <a href="#partner">제휴</a>
+      <a href="#worklog">간병일지</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
 
-  <div class="topband">
-    <div class="wrap tb-in">
-      <span class="tb-k"><i></i>가족간병서류발급 <em>|</em> 병원동행</span>
-      <span class="tb-t">발급 공식업체 · 입원 전 등록부터 퇴원 접수까지</span>
-    </div>
-  </div>
-
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
-      <div class="hero-top">
-        <span class="ht-label">효효간병 — 가족간병 서류</span>
-        <div class="badge"><i></i><span class="bx">전국 정식등록 유료직업소개소<em>(가족간병서류발급 공식업체)</em></span></div>
-      </div>
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+        <span class="hero-eyebrow"><i></i>전국 정식등록 유료직업소개소 · 가족간병 서류발급</span>
+        <h1>가족이 직접 간병할 때,<br><span class="dot">시작부터 제대로.</span></h1>
+        <p class="hero-sub">입원 전 간병인 등록부터 실제 간병 확인, 퇴원 후 증빙서류까지. 효효간병이 가족간병 절차를 함께합니다.</p>
 
-      <h1>가족이 직접 간병할 때,<br><span class="dot">시작부터 제대로.</span></h1>
-      <p class="hero-sub">입원 전 간병인 등록부터 실제 간병 확인, 퇴원 후 증빙서류까지. 효효간병이 가족간병 절차를 함께합니다.</p>
+        <div class="cta-row">
+          <a class="btn primary btn-hero" href="/apply/">
+            <span>가족간병 접수하기</span>
+            <small>여기 클릭해서 바로 접수하기</small>
+          </a>
+        </div>
 
-      <!-- 2026-12-18 — 접수 CTA를 01~04 카드 위로 올려 모바일 첫 화면에 노출 -->
-      <div class="cta-row">
-        <a class="btn primary btn-hero" href="/apply/">
-          <span>가족간병 접수하기</span>
-          <small>여기 클릭해서 바로 접수하기</small>
-        </a>
-        <div class="cta-sub">
-          <a class="btn aux" href="/apply/?mode=check"><span>내 접수 확인 · 병실 수정</span></a>
-          <a class="btn aux" href="/settle/"><span>퇴원 접수 바로가기</span></a>
+        <div class="hero-links" aria-label="바로가기와 상담">
+          <a href="/apply/?mode=check"><i aria-hidden="true"></i>내 접수 확인 · 병실 수정</a>
+          <a href="/settle/"><i aria-hidden="true"></i>퇴원 접수</a>
+          <a href="#worklog"><i aria-hidden="true"></i>간병일지</a>
+          <a class="kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener"><i aria-hidden="true"></i>카카오톡 1:1 상담</a>
+          <a href="tel:01084772264"><i aria-hidden="true"></i>전화 010-8477-2264</a>
+        </div>
+
+        <div class="micro-row">
+          <p class="micro">
+            실제 간병비는 간병인 계좌로 직접 이체하시고, 효효간병은 서류 발급 수수료만 받습니다.
+            보내주신 <b>입·퇴원확인서</b>와 <b>간병비 계좌이체증</b>을 확인해 <em class="hl">서류 4종 세트</em>를 발급하고, 이메일로 보내 드립니다.
+          </p>
+        </div>
+
+        <div class="easy-note">
+          <b>온라인 접수가 어려우신 분</b> — 입원 전 문자 신청만 해 주시면 친절하게 전화로 안내해 드립니다.
+          스마트폰 사용이 서툴러도 문제없어요. 종이에 수기 작성 후 사진 찍어 카카오톡 채널 또는 문자로 보내 주세요.
+          <a href="/files/수기작성_예시.jpg" target="_blank" rel="noopener">📄 수기 작성 예시 보기 (JPG)</a>
         </div>
       </div>
 
-      <div class="contact-row" aria-label="상담 연결">
-        <a class="contact-btn kakao" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>카카오톡 1:1 상담</span></a>
-        <a class="contact-btn tel" href="tel:01084772264"><i aria-hidden="true"></i><span>전화 010-8477-2264</span></a>
-      </div>
-
-      <div class="points" aria-label="효효간병 핵심 안내">
-        <div class="point main">
-          <div class="p-top"><span class="p-no">01</span><em class="p-tag">가장 먼저</em></div>
-          <b>입원 전 사전 등록</b>
-          <small>입원 전에 먼저 등록해야 첫날부터 빠짐없이 확인됩니다.</small>
-        </div>
-        <div class="point">
-          <div class="p-top"><span class="p-no">02</span></div>
-          <b>실제 간병 사실 확인</b>
-          <small>실제 간병한 기간과 내용을 증빙자료로 확인합니다.</small>
-        </div>
-        <div class="point">
-          <div class="p-top"><span class="p-no">03</span></div>
-          <b>퇴원 후 증빙서류 안내 및 발급</b>
-          <small>입퇴원확인서·이체확인증을 확인해 서류 4종을 발급합니다.</small>
-        </div>
-        <div class="point">
-          <div class="p-top"><span class="p-no">04</span></div>
-          <b>전국 비대면 접수</b>
-          <small>온라인·카카오톡·문자로 어디서나 접수하실 수 있습니다.</small>
-        </div>
-      </div>
-
-      <div class="keynote">
-        <div class="kn-lab"><i></i>온라인 접수가 어려우신 분</div>
-        <p class="kn-txt">
-          입원 전 <b class="kn-tel">문자 신청만</b> 해 주시면 친절하게 전화로 안내해 드립니다.
-          <span class="kn-sub"><b class="kn-easy">스마트폰 사용이 서툴러도 문제없어요.</b> 종이에 수기 작성 후 사진 찍어 <span class="kn-kakao">카카오톡 채널 ↗</span> 또는 문자로 보내 주세요.</span>
-          <a class="kn-ex" href="/files/수기작성_예시.jpg" target="_blank" rel="noopener">📄 수기 작성 예시 보기 (JPG)</a>
-        </p>
-      </div>
-
-      <div class="micro-row">
-        <p class="micro">
-          실제 간병비는 간병인 계좌로 직접 이체하시고, 효효간병은 서류 발급 수수료만 받습니다.
-          보내주신 <b>입·퇴원확인서</b>와 <b>간병비 계좌이체증</b>을 확인해 <em class="hl">서류 4종 세트</em>를 발급하고, 이메일로 보내 드립니다.
-        </p>
-        <a class="cta-more" href="#fee">이용 수수료 보기</a>
-      </div>
+      <aside class="hero-panel" aria-label="효효간병 핵심 안내">
+        <div class="hp-label"><i></i>효효간병 한눈에</div>
+        <ul class="hp-list">
+          <li><span class="hp-no">01</span><div class="hp-t"><b>전국 비대면</b><small>어디서나 온라인·카카오톡·문자로 접수</small></div></li>
+          <li><span class="hp-no">02</span><div class="hp-t"><b>1일 5,000원 × 실제 입원일수</b><small>예: 3일 입원 → 15,000원 · 실제 간병비는 간병인에게 직접 이체</small></div></li>
+          <li><span class="hp-no">03</span><div class="hp-t"><b>서류 4종 발급</b><small>회원가입 확인서 · 영수증 · 간병인 사용 확인서 · 사업자등록증</small></div></li>
+        </ul>
+        <p class="hp-foot"><b>입원 전에 먼저 등록</b>해야 첫날부터 빠짐없이 확인됩니다.</p>
+      </aside>
     </div>
   </section>
 
@@ -1337,6 +1087,8 @@
         </div>
       </div>
 
+      <p class="fee-case">사례 · 아버지 입원, 어머니가 직접 간병하실 때 → 5일 입원 시 이용 수수료 <b>25,000원</b> (실제 간병비는 간병인 계좌로 직접 이체)</p>
+
       <div class="fee-note">
         <h3><i></i>실제 입원일수 산정 기준 및 예외사항</h3>
         <ul>
@@ -1408,39 +1160,52 @@
     </div>
   </section>
 
-  <!-- 04 실제 이용 사례 -->
-  <section class="sec" id="cases">
+  <!-- 04 돌봄 · 병원동행 -->
+  <section class="sec" id="accompany">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>04</em> 실제 이용 사례</div>
-          <h2>아버지가 입원하고,<br>어머니가 직접 간병하실 때.</h2>
+          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>04</em> 돌봄 · 병원동행</div>
+          <h2 class="acc-title">창원 병원동행 <small>초·중·고 학생</small></h2>
         </div>
         <p class="sec-sub">
-          가족이 직접 간병하시는 경우, 효효간병 이용은 <b>이렇게 진행됩니다.</b>
-          내 상황과 비교해 보시며 준비해 보세요.
+          <b>창원 지역 초·중·고 학생 전용</b> · <b>전염병 입원이나 맞벌이</b>로 보호자가 함께하기 어려울 때 대신 곁을 지킵니다.
         </p>
       </div>
 
-      <div class="case-card">
-        <div class="case-top">
-          <h3>사례 · 아버지 입원, 어머니 직접 간병</h3>
-          <span class="case-fee">예: 5일 입원 시 이용 수수료 25,000원</span>
-        </div>
-        <ol class="case-flow">
-          <li><span class="c-no">1</span><div><b>입원 전 가족간병 등록</b><p>아버지(환자)와 어머니(간병인) 정보를 입원 전에 미리 등록합니다.</p></div></li>
-          <li><span class="c-no">2</span><div><b>어머니가 실제 간병 진행</b><p>실제 간병한 날과 시간을 간병일지에 기록합니다.</p></div></li>
-          <li><span class="c-no">3</span><div><b>아버지 또는 가족이 간병비 이체</b><p>어머니(간병인) 계좌로 간병비를 이체하고 이체확인증을 저장합니다.</p></div></li>
-          <li><span class="c-no">4</span><div><b>퇴원 후 서류 준비</b><p>입·퇴원확인서와 간병비 이체확인증(계좌이체증)을 준비합니다.</p></div></li>
-          <li><span class="c-no">5</span><div><b>효효간병에 서류 접수</b><p>퇴원일로부터 2주 안에 퇴원 접수 또는 카톡·문자로 보내 주세요.</p></div></li>
-          <li><span class="c-no">6</span><div><b>확인 후 관련 서류 발급</b><p>확인 후 서류 4종을 이메일로 보내 드립니다.</p></div></li>
-        </ol>
-        <p class="case-note">※ 실제 이용 사실과 증빙자료를 기준으로 진행하며, 보험금 지급 여부는 보험사의 약관과 심사에 따릅니다.</p>
+      <div class="acc-cards">
+        <article class="acc-card">
+          <h3>8시간 종일 돌봄·동행</h3>
+          <div class="acc-price">150,000<small>원</small></div>
+          <ul class="acc-list">
+            <li>07~15시 · 08~16시 · 09~17시</li>
+            <li>시간 초과 시 30분당 10,000원</li>
+          </ul>
+        </article>
+        <article class="acc-card">
+          <h3>4시간 단시간 돌봄·동행</h3>
+          <div class="acc-price">80,000<small>원</small></div>
+          <ul class="acc-list">
+            <li>오전·오후·외래 집중 동행</li>
+            <li>시간 초과 시 30분당 10,000원</li>
+            <li>진료비·교통비 별도 실비 정산</li>
+          </ul>
+        </article>
+      </div>
+
+      <ul class="acc-trust" aria-label="병원동행 신뢰 포인트">
+        <li><span>①</span>시작·종료 도착 인증 사진 실시간 전달</li>
+        <li><span>②</span>의사 회진·진료 내용 사실 메모 전달</li>
+        <li><span>③</span>도보 · 버스 · 택시 (선생님 자차 불가)</li>
+      </ul>
+
+      <div class="acc-actions">
+        <a class="btn primary" href="/care/"><span>병원동행 신청하기</span></a>
       </div>
     </div>
   </section>
 
-  <!-- 05 자주 묻는 질문 (접이식) -->
+  <!-- 05 자주 묻는 질문 (접이식 · 핵심 8개 + 더 보기 9개) -->
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec-head">
@@ -1600,6 +1365,8 @@
             </div>
           </div>
         </article>
+
+        <div id="faq-more" hidden>
 
         <article class="qa">
           <h3 class="qh"><button class="qbtn" type="button" aria-expanded="false" aria-controls="faq-a9" id="faq-q9">
@@ -1778,6 +1545,11 @@
           </div>
         </article>
 
+        </div>
+
+        <div class="faq-more-cta">
+          <button class="faq-more-btn" type="button" id="faq-more-btn" aria-expanded="false" aria-controls="faq-more">질문 더 보기 (9개)</button>
+        </div>
       </div>
 
       <p class="faq-note">
@@ -1816,51 +1588,6 @@
     </div>
   </section>
 
-  <!-- 07 병원동행 -->
-  <section class="sec" id="accompany">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow"><span class="tick"><i></i><i></i><i></i></span><em>07</em> 돌봄 · 병원동행</div>
-          <h2 class="acc-title">창원 병원동행 <small>초·중·고 학생</small></h2>
-        </div>
-        <p class="sec-sub">
-          <b>창원 지역 초·중·고 학생 전용</b> · <b>전염병 입원이나 맞벌이</b>로 보호자가 함께하기 어려울 때 대신 곁을 지킵니다.
-        </p>
-      </div>
-
-      <div class="acc-cards">
-        <article class="acc-card">
-          <h3>8시간 종일 돌봄·동행</h3>
-          <div class="acc-price">150,000<small>원</small></div>
-          <ul class="acc-list">
-            <li>07~15시 · 08~16시 · 09~17시</li>
-            <li>시간 초과 시 30분당 10,000원</li>
-          </ul>
-        </article>
-        <article class="acc-card">
-          <h3>4시간 단시간 돌봄·동행</h3>
-          <div class="acc-price">80,000<small>원</small></div>
-          <ul class="acc-list">
-            <li>오전·오후·외래 집중 동행</li>
-            <li>시간 초과 시 30분당 10,000원</li>
-            <li>진료비·교통비 별도 실비 정산</li>
-          </ul>
-        </article>
-      </div>
-
-      <ul class="acc-trust" aria-label="병원동행 신뢰 포인트">
-        <li><span>①</span>시작·종료 도착 인증 사진 실시간 전달</li>
-        <li><span>②</span>의사 회진·진료 내용 사실 메모 전달</li>
-        <li><span>③</span>도보 · 버스 · 택시 (선생님 자차 불가)</li>
-      </ul>
-
-      <div class="acc-actions">
-        <a class="btn primary" href="/care/"><span>병원동행 신청하기</span></a>
-      </div>
-    </div>
-  </section>
-
   <!-- 간병일지 -->
   <section class="sec" id="worklog">
     <div class="wrap">
@@ -1890,25 +1617,20 @@
         <b>프린터가 없으시면 카톡·문자(010-8477-2264)로 병원 팩스 번호를 알려 주세요. 팩스로 보내드립니다.</b>
       </p>
 
-      <div class="kakao-band">
-        <div>
-          <span class="kb-lab">카카오톡 1:1 상담</span>
-          <p class="kb-tit">채널 <b>효효간병</b> 추가<small>수기 작성 후 사진 찍어 전송 가능 · 24시간 접수</small></p>
-        </div>
-        <a class="kb-btn" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 상담 바로가기</a>
-      </div>
     </div>
   </section>
 
-  <!-- 홍보지 6종 (A4 컬러·2분할, A4 흑백·2분할, 가족간병안내 간편 컬러·흑백 B5) + 미리보기 -->
+  <!-- 홍보지 6종 (접이식) -->
   <section class="flyer" id="flyer">
     <div class="wrap">
       <div class="flyer-card">
-        <div class="fc-head">
-          <h3>홍보지<small>보호자·고객님께 바로 전달하거나 인쇄해서 쓰실 수 있는 안내지입니다.</small></h3>
-        </div>
+        <details class="flyer-details" id="flyer-details">
+          <summary>
+            <span class="flyer-sum-txt"><b>홍보지 6종</b><small>보호자·고객님께 바로 전달하거나 인쇄해서 쓰실 수 있는 안내지입니다. 눌러서 펼치기</small></span>
+            <i class="flyer-sum-tog" aria-hidden="true"></i>
+          </summary>
 
-        <div class="fc-grid">
+<div class="fc-grid">
 
         <a class="fc-item" href="/flyer-preview.html?img=/files/%ED%9A%A8%ED%9A%A8%EA%B0%84%EB%B3%91_%ED%99%8D%EB%B3%B4%EC%A7%80_A4_%EC%BB%AC%EB%9F%AC.jpg&amp;title=A4%20%EC%BB%AC%EB%9F%AC">
           <span class="fc-thumb"><img src="/files/thumbs/t-a4-color.jpg" alt="A4 컬러 홍보지" loading="lazy" decoding="async"></span>
@@ -1966,11 +1688,12 @@
 
         </div>
 
-        <p class="fc-note">
+          <p class="fc-note">
           카드를 누르면 사방 여백이 있는 미리보기로 열립니다. 폰으로 캡처해 바로 보내실 수 있어요.<br>
           인쇄하실 때는 용지 크기를 카드에 적힌 규격대로(A4 또는 B5), 배율 ‘실제 크기 100%’로 설정해 주세요. 2분할은 반으로 잘라 쓰시면 됩니다.<br>
           <b>고화질 원본 파일이 필요하시면 <a href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널</a> 또는 <a href="tel:01084772264">전화(010-8477-2264)</a>로 요청해 주세요.</b>
         </p>
+        </details>
       </div>
     </div>
   </section>
@@ -1980,15 +1703,15 @@
     <div class="wrap band-in">
       <div>
         <div class="t1">중요 안내</div>
-        <div class="t2">입원 전에 등록하는 게<br>가장 중요합니다.</div>
-        <p class="t3">간병인 등록 시 입력한 정보와 퇴원 접수 정보가 같으면, 정산 서류가 자동으로 발송됩니다. 폼이 어려우시면 카카오톡·문자로 접수해 주세요.</p>
+        <div class="t2">입원 전에 등록하는 게 가장 중요합니다.</div>
       </div>
       <div class="right">
         <a class="tel" href="tel:01084772264">010-8477-2264<small>전화 · 문자 24시간 접수</small></a>
         <div class="links">
+          <a class="k" href="/apply/">가족간병 접수하기 →</a>
           <a class="k" href="https://pf.kakao.com/_CNtNX/friend" target="_blank" rel="noopener">카카오톡 채널 →</a>
           <a class="k" href="https://m.place.naver.com/place/3825599777/home" target="_blank" rel="noopener">네이버 플레이스 →</a>
-          <a class="k wide" href="https://www.instagram.com/hyohyo3458/" target="_blank" rel="noopener">인스타그램 바로가기 →</a>
+          <a class="k" href="https://www.instagram.com/hyohyo3458/" target="_blank" rel="noopener">인스타그램 →</a>
         </div>
       </div>
     </div>
@@ -2013,7 +1736,7 @@
           <a href="#steps">이용 절차</a>
           <a href="#fee">이용 수수료</a>
           <a href="#docs">서류 안내</a>
-          <a href="#cases">이용 사례</a>
+          <a href="#accompany">병원동행</a>
           <a href="#faq">자주 묻는 질문</a>
           <a href="#partner">제휴 문의</a>
           <a href="#worklog">간병일지</a>
@@ -2078,6 +1801,32 @@
       });
     }, 150);
   });
+  // FAQ 질문 더 보기 / 접기
+  var moreBtn = document.getElementById('faq-more-btn');
+  var moreBox = document.getElementById('faq-more');
+  if(moreBtn && moreBox){
+    var moreCount = moreBox.querySelectorAll('.qa').length;
+    moreBtn.addEventListener('click', function(){
+      var willOpen = moreBox.hasAttribute('hidden');
+      if(willOpen){
+        moreBox.removeAttribute('hidden');
+        moreBtn.textContent = '질문 접기 (' + moreCount + '개)';
+      } else {
+        moreBox.setAttribute('hidden', '');
+        moreBtn.textContent = '질문 더 보기 (' + moreCount + '개)';
+      }
+      moreBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  }
+
+  // 홍보지 접이식: #flyer 주소로 들어오면 펼치기
+  var flyerDetails = document.getElementById('flyer-details');
+  if(flyerDetails){
+    var openFlyer = function(){ if(location.hash === '#flyer') flyerDetails.open = true; };
+    window.addEventListener('hashchange', openFlyer);
+    openFlyer();
+  }
+
 })();
 </script>
 </body>
